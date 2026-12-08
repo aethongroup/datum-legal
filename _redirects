@@ -1,0 +1,5 @@
+# The IDENT page was renamed from SENTRIX and still links to /ident/privacy and /ident/terms,
+# while the pages live under /sentrix/. A permanent redirect keeps every old-name link working
+# instead of editing the page. Added 2026-12-08.
+/ident /sentrix 301
+/ident/* /sentrix/:splat 301
