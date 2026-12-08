@@ -1,0 +1,126 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>REDLINE privacy</title>
+<style>
+body{margin:0;background:#070b16;color:#e8ecf7;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.65}
+main{max-width:720px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:18px;margin-top:28px}
+p,li{color:#c4cce0;font-size:15px}
+a{color:#8fa4ff}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.lang{border:1px solid #2a3555;background:#0d1426;color:#c9d3ea;border-radius:99px;padding:6px 14px;font-size:13px;cursor:pointer;font-family:inherit}
+.gov{border-inline-start:3px solid #5b7cfa;background:#0d1426;border-radius:8px;padding:10px 14px;margin:16px 0 4px}
+.gov p{margin:0;font-size:14px;color:#aab6d4}
+html[dir="rtl"] .en{display:none}
+html[dir="ltr"] .ar{display:none}
+html[dir="rtl"] .only-ltr{display:none}
+html[dir="ltr"] .only-rtl{display:none}
+[hidden]{display:none!important}
+html[dir="rtl"] body{font-family:system-ui,-apple-system,'Segoe UI','Noto Naskh Arabic',Tahoma,sans-serif}
+html[dir="rtl"] ul{padding-inline-start:20px}
+code{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em;background:#111a2e;border:1px solid #1e2a44;border-radius:4px;padding:0 4px}
+</style>
+<script>
+(function(){
+  var keys=["redline-tl","sx-lang"];
+  var q=new URLSearchParams(location.search).get('lang'), saved=null;
+  function fromKey(k){
+    try{
+      if(k && typeof k==='object' && k.json){
+        var raw=localStorage.getItem(k.json); if(!raw) return null;
+        var o=JSON.parse(raw); return o && o[k.field] ? String(o[k.field]) : null;
+      }
+      return localStorage.getItem(k);
+    }catch(e){ return null }
+  }
+  for(var i=0;i<keys.length;i++){ var v=fromKey(keys[i]); if(v){saved=v;break} }
+  if(!saved){ try{ saved=navigator.language||null }catch(e){} }
+  var ar = q ? q==='ar' : /^ar/i.test(saved||'');
+  function paint(){
+    var h=document.documentElement; h.lang=ar?'ar':'en'; h.dir=ar?'rtl':'ltr';
+    document.title=ar?"سياسة الخصوصية في REDLINE":"REDLINE privacy policy";
+  }
+  paint();
+  window.__toggleLang=function(){
+    ar=!ar; paint();
+    try{ localStorage.setItem("redline-tl", ar?'ar':'en') }catch(e){}
+  };
+})();
+</script><style id="datum-frame-css">
+html[data-datum-embed] .top,html[data-datum-embed] .bar,html[data-datum-embed] main>nav{display:none!important}
+html[data-datum-embed] main{padding-top:18px}
+html[data-datum-theme="light"]{color-scheme:light}
+html[data-datum-theme="light"] body{background:#ffffff;color:#14161c}
+html[data-datum-theme="light"] h1,html[data-datum-theme="light"] h2,html[data-datum-theme="light"] h3,html[data-datum-theme="light"] strong{color:#14161c}
+html[data-datum-theme="light"] p,html[data-datum-theme="light"] li{color:#2b3040}
+html[data-datum-theme="light"] a{color:#2740c8}
+html[data-datum-theme="light"] #sub{color:#5b6376}
+html[data-datum-theme="light"] .lang,html[data-datum-theme="light"] #lang{background:#fff;color:#2b3040;border-color:#c9cfdd}
+html[data-datum-theme="light"] .gov{background:#f2f4fb;border-inline-start-color:#2740c8}
+html[data-datum-theme="light"] .gov p{color:#3a4157}
+html[data-datum-theme="light"] code{background:#f2f4fb;border-color:#d8ddea;color:#14161c}
+html[data-datum-theme="light"] hr{border-color:#e2e6ef}
+html[data-datum-theme="light"] footer{color:#5b6376}
+</style>
+<script>
+(function(){try{
+ var q=new URLSearchParams(location.search),h=document.documentElement;
+ var e=q.get("embed");
+ if(e==="1"||e==="true"||e==="yes") h.setAttribute("data-datum-embed","");
+ var t=(q.get("theme")||"").toLowerCase();
+ if(t==="light"||t==="dark") h.setAttribute("data-datum-theme",t);
+}catch(x){}})();
+</script>
+</head><body><main>
+<div class="top">
+  <span style="font-size:13px;color:#7d89a8">REDLINE · DATUM</span>
+  <button class="lang" id="lg" type="button"><span class="only-ltr">العربية</span><span class="only-rtl">English</span></button>
+</div>
+<nav style="display:flex;gap:14px;font-size:13px;margin:0 0 18px"><a href="https://datum-legal.pages.dev/redline/privacy"><span class="only-ltr">Privacy</span><span class="only-rtl">الخصوصية</span></a><a href="https://datum-legal.pages.dev/redline/terms"><span class="only-ltr">Terms</span><span class="only-rtl">الشروط</span></a><a href="https://datum-legal.pages.dev/"><span class="only-ltr">All DATUM policies</span><span class="only-rtl">كل سياسات DATUM</span></a></nav>
+<section class="en" lang="en">
+<h1>REDLINE privacy policy</h1>
+<p>Last updated: 6 December 2026. Published by DATUM, operated by Abdelrahman Kotb.</p>
+<div class="gov"><p>The English version of this page governs. If the two versions ever differ, the English text applies.</p></div>
+<p>REDLINE shows what your machine is doing: live CPU, GPU, memory, disk and network readings, an FPS overlay, a benchmark and one-click profiles. It runs on Windows and Linux, with an Android build.</p>
+<h2>Nothing about your machine is uploaded, and that is enforced</h2>
+<p>This is the strongest promise we can make, because the operating system enforces it. The Android app is built without the internet permission at all, so the system does not let it open a connection to anything. On Windows and Linux there is no auto-updater, no crash reporter, no analytics or crash-reporting library and no HTTP client in the app's source. Everything it shows is read on your own machine, from PresentMon, the Windows performance counters, or /proc and sysfs. The only thing that looks outward is the button that opens the Windows permissions page: it hands the address to your own browser and sends nothing itself.</p><p>There is no account and no sign-in, and readings, profiles, overlay styles and settings stay on your device.</p>
+<h2>The one request it makes</h2>
+<p>One request, and it comes from this web page rather than from the app: the page asks GitHub for the newest release so the download buttons point at the current installer. The apps themselves have no auto-updater and ask nothing. That request goes to GitHub, and GitHub sees it as any download does.</p>
+<h2>What we do not do</h2>
+<p>No advertising, no trackers, no analytics SDKs, no telemetry upload, and we do not sell anything about you.</p>
+<h2>Security</h2>
+<p>Downloads and update checks use HTTPS. The installers are not code-signed yet, so Windows may warn on first run; that warning is about the signature, not about what the app sends.</p>
+<h2>Deleting</h2>
+<p>Uninstalling removes the install folder, the shortcuts and the Add/Remove Programs entry. Some things stay, on purpose, and here is the whole list so nothing looks like an accident: <code>%APPDATA%\REDLINE</code> stays with your settings, profiles, logs and the browser caches the app keeps; <code>%APPDATA%\OVERDRIVE</code> stays if this machine ever ran the pre-rename build, because the app keeps using that folder on purpose; session CSV files stay in <code>Documents\REDLINE</code> if you started session logging; and a start-at-login value stays in your own user registry key if you ticked that option. Delete those yourself if you want them gone.</p>
+<h2>Children</h2>
+<p>REDLINE is not meant for children under 13 and we do not knowingly collect their data.</p>
+<h2>Changes</h2>
+<p>If this policy changes, the date above changes with it.</p>
+<h2>What an uninstall leaves behind</h2>
+<p>Uninstalling removes the app and what it wrote inside its own folder. Anything you exported or saved somewhere else stays where you put it, because it is yours and we cannot know where it went.</p>
+<p><a href="https://redline-monitor.pages.dev/" target="_top">Back to REDLINE</a> · <a href="mailto:aethontechgroup@gmail.com">aethontechgroup@gmail.com</a></p>
+</section>
+<section class="ar" lang="ar" dir="rtl">
+<h1>سياسة الخصوصية في REDLINE</h1>
+<p>آخر تحديث: 6 ديسمبر 2026. منشورة بواسطة DATUM، يديرها عبدالرحمن قطب.</p>
+<div class="gov"><p>النسخة الإنجليزية من الصفحة دي هي المرجع. لو حصل اختلاف بين النسختين في أي وقت، النص الإنجليزي هو اللي بيتطبّق.</p></div>
+<p>REDLINE بيوريك جهازك بيعمل إيه: قراءات مباشرة للمعالج والكارت والرام والديسك والشبكة، وأوفرلاي FPS، وبنشمارك، وبروفايلات بضغطة. بيشتغل على ويندوز ولينكس، وفيه نسخة أندرويد.</p>
+<h2>مفيش حاجة عن جهازك بتترفع، وده مفروض مش مجرد وعد</h2>
+<p>ده أقوى وعد نقدر نقدّمه، لأن نظام التشغيل هو اللي بيفرضه. تطبيق أندرويد مبني من غير صلاحية الإنترنت أصلًا، فالنظام ما بيسمحلوش يفتح اتصال بأي حاجة. وعلى ويندوز ولينكس مفيش محدّث تلقائي، ولا مراسل أعطال، ولا مكتبة تحليلات أو تقارير أعطال، ولا HTTP client في كود التطبيق. وكل اللي بيعرضه بيتقري على جهازك انت، من PresentMon أو عدّادات أداء ويندوز أو /proc و sysfs. والحاجة الوحيدة اللي بتبص برة هي الزرار اللي بيفتح صفحة صلاحيات ويندوز: بيسلّم العنوان للمتصفح بتاعك وما بيبعتش حاجة بنفسه.</p><p>ومفيش حساب ولا تسجيل دخول، والقراءات والبروفايلات وأنماط الأوفرلاي والإعدادات بتفضل على جهازك.</p>
+<h2>الطلب الوحيد اللي بيعمله</h2>
+<p>طلب واحد، وجاي من الصفحة دي مش من التطبيق: الصفحة بتسأل GitHub عن أحدث إصدار عشان أزرار التحميل تشاور على المثبّت الحالي. أما التطبيقات نفسها فمفيش فيها محدّث تلقائي وبتسأل ولا حاجة. والطلب ده بيروح لـ GitHub، وGitHub بيشوفه زي أي تحميل عادي.</p>
+<h2>إيه اللي مش بنعمله</h2>
+<p>مفيش إعلانات، ولا أدوات تتبّع، ولا أدوات تحليلات، ولا رفع للقياسات، وما بنبيعش أي حاجة عنك.</p>
+<h2>الأمان</h2>
+<p>التحميل وفحص التحديثات بيمروا على HTTPS. المثبّتات لسه مش موقّعة، فممكن ويندوز يحذّر أول مرة؛ التحذير ده عن التوقيع، مش عن حاجة التطبيق بيبعتها.</p>
+<h2>الحذف</h2>
+<p>شيل التطبيق بيشيل فولدر التثبيت، والاختصارات، وسطر البرنامج في قائمة الإضافة والإزالة. وفيه حاجات بتفضل، بقصد، وده القائمة كلها عشان مفيش حاجة تبان كأنها اتسابت بالغلط: <code>%APPDATA%\REDLINE</code> بيفضل وفيه إعداداتك وبروفايلاتك واللوجات وكاش المتصفح اللي التطبيق بيحتفظ بيه؛ و<code>%APPDATA%\OVERDRIVE</code> بيفضل لو الجهاز ده شغّل نسخة الاسم القديم قبل كده، لأن التطبيق بيستخدم الفولدر ده بقصد؛ وملفات CSV بتاعة الجلسات بتفضل في <code>Documents\REDLINE</code> لو انت بدأت تسجيل الجلسات؛ وقيمة التشغيل مع بدء التشغيل بتفضل في مفتاح الريجستري بتاعك لو علّمت على الاختيار ده. امسحهم بنفسك لو عايزهم يروحوا.</p>
+<h2>الأطفال</h2>
+<p>REDLINE مش مخصص للأطفال تحت 13 سنة، وإحنا ما بنجمعش بياناتهم عن قصد.</p>
+<h2>التغييرات</h2>
+<p>لو السياسة دي اتغيّرت، التاريخ اللي فوق بيتغيّر معاها.</p>
+<h2>التسطيب العكسي بيسيب إيه</h2>
+<p>لما تشيل التطبيق بيتشال هو واللي كتبه جوه مجلده. أي حاجة إنت صدّرتها أو حفظتها في مكان تاني بتفضل مكانها، لأنها بتاعتك وإحنا مش عارفين إنت حطّتها فين.</p>
+<p><a href="https://redline-monitor.pages.dev/" target="_top">رجوع لـ REDLINE</a> · <a href="mailto:aethontechgroup@gmail.com">aethontechgroup@gmail.com</a></p>
+</section>
+<script>document.getElementById('lg').onclick=function(){ window.__toggleLang(); };</script>
+<script>(function(){function sync(){var ar=document.documentElement.dir==="rtl";document.querySelectorAll(".en,.ar").forEach(function(el){el.hidden=(el.classList.contains("en")===ar)});}var mo=new MutationObserver(sync);mo.observe(document.documentElement,{attributes:true,attributeFilter:["dir"]});sync();})();</script></body></html>

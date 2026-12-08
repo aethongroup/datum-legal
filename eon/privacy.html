@@ -1,0 +1,130 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EON privacy</title>
+<style>
+body{margin:0;background:#070b16;color:#e8ecf7;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.65}
+main{max-width:720px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:18px;margin-top:28px}
+p,li{color:#c4cce0;font-size:15px}
+a{color:#8fa4ff}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.lang{border:1px solid #2a3555;background:#0d1426;color:#c9d3ea;border-radius:99px;padding:6px 14px;font-size:13px;cursor:pointer;font-family:inherit}
+.gov{border-inline-start:3px solid #5b7cfa;background:#0d1426;border-radius:8px;padding:10px 14px;margin:16px 0 4px}
+.gov p{margin:0;font-size:14px;color:#aab6d4}
+html[dir="rtl"] .en{display:none}
+html[dir="ltr"] .ar{display:none}
+html[dir="rtl"] .only-ltr{display:none}
+html[dir="ltr"] .only-rtl{display:none}
+[hidden]{display:none!important}
+html[dir="rtl"] body{font-family:system-ui,-apple-system,'Segoe UI','Noto Naskh Arabic',Tahoma,sans-serif}
+html[dir="rtl"] ul{padding-inline-start:20px}
+code{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em;background:#111a2e;border:1px solid #1e2a44;border-radius:4px;padding:0 4px}
+</style>
+<script>
+(function(){
+  var keys=["eon_lang","sx-lang"];
+  var q=new URLSearchParams(location.search).get('lang'), saved=null;
+  function fromKey(k){
+    try{
+      if(k && typeof k==='object' && k.json){
+        var raw=localStorage.getItem(k.json); if(!raw) return null;
+        var o=JSON.parse(raw); return o && o[k.field] ? String(o[k.field]) : null;
+      }
+      return localStorage.getItem(k);
+    }catch(e){ return null }
+  }
+  for(var i=0;i<keys.length;i++){ var v=fromKey(keys[i]); if(v){saved=v;break} }
+  if(!saved){ try{ saved=navigator.language||null }catch(e){} }
+  var ar = q ? q==='ar' : /^ar/i.test(saved||'');
+  function paint(){
+    var h=document.documentElement; h.lang=ar?'ar':'en'; h.dir=ar?'rtl':'ltr';
+    document.title=ar?"سياسة الخصوصية في EON":"EON privacy policy";
+  }
+  paint();
+  window.__toggleLang=function(){
+    ar=!ar; paint();
+    try{ localStorage.setItem("eon_lang", ar?'ar':'en') }catch(e){}
+  };
+})();
+</script><style id="datum-frame-css">
+html[data-datum-embed] .top,html[data-datum-embed] .bar,html[data-datum-embed] main>nav{display:none!important}
+html[data-datum-embed] main{padding-top:18px}
+html[data-datum-theme="light"]{color-scheme:light}
+html[data-datum-theme="light"] body{background:#ffffff;color:#14161c}
+html[data-datum-theme="light"] h1,html[data-datum-theme="light"] h2,html[data-datum-theme="light"] h3,html[data-datum-theme="light"] strong{color:#14161c}
+html[data-datum-theme="light"] p,html[data-datum-theme="light"] li{color:#2b3040}
+html[data-datum-theme="light"] a{color:#2740c8}
+html[data-datum-theme="light"] #sub{color:#5b6376}
+html[data-datum-theme="light"] .lang,html[data-datum-theme="light"] #lang{background:#fff;color:#2b3040;border-color:#c9cfdd}
+html[data-datum-theme="light"] .gov{background:#f2f4fb;border-inline-start-color:#2740c8}
+html[data-datum-theme="light"] .gov p{color:#3a4157}
+html[data-datum-theme="light"] code{background:#f2f4fb;border-color:#d8ddea;color:#14161c}
+html[data-datum-theme="light"] hr{border-color:#e2e6ef}
+html[data-datum-theme="light"] footer{color:#5b6376}
+</style>
+<script>
+(function(){try{
+ var q=new URLSearchParams(location.search),h=document.documentElement;
+ var e=q.get("embed");
+ if(e==="1"||e==="true"||e==="yes") h.setAttribute("data-datum-embed","");
+ var t=(q.get("theme")||"").toLowerCase();
+ if(t==="light"||t==="dark") h.setAttribute("data-datum-theme",t);
+}catch(x){}})();
+</script>
+</head><body><main>
+<div class="top">
+  <span style="font-size:13px;color:#7d89a8">EON · DATUM</span>
+  <button class="lang" id="lg" type="button"><span class="only-ltr">العربية</span><span class="only-rtl">English</span></button>
+</div>
+<nav style="display:flex;gap:14px;font-size:13px;margin:0 0 18px"><a href="https://datum-legal.pages.dev/eon/privacy"><span class="only-ltr">Privacy</span><span class="only-rtl">الخصوصية</span></a><a href="https://datum-legal.pages.dev/eon/terms"><span class="only-ltr">Terms</span><span class="only-rtl">الشروط</span></a><a href="https://datum-legal.pages.dev/"><span class="only-ltr">All DATUM policies</span><span class="only-rtl">كل سياسات DATUM</span></a></nav>
+<section class="en" lang="en">
+<h1>EON privacy policy</h1>
+<p>Last updated: 7 December 2026. Published by DATUM, operated by Abdelrahman Kotb.</p>
+<div class="gov"><p>The English version of this page governs. If the two versions ever differ, the English text applies.</p></div>
+<p>EON is a web app for persistent digital entities: they keep an identity, a memory and a set of relations, and you can connect them to other people.</p>
+<h2>What we store for you</h2>
+<p>Your entities, the messages they send and receive, their relations, their governance settings and anything you list on the marketplace are stored in our database on Cloudflare, tied to your DATUM account so that the same entities open on every device you sign in from.</p>
+<h2>Using it without an account</h2>
+<p>You can use EON without signing in, with a lower daily message limit. An entity you create while signed out stays on that device: the sync push is refused without a session, so nothing is stored for you on our side. There is one exception, and it is worth knowing about: if you draft an entity's genome with "describe it", the description you type is sent to our server and to Gemini to be turned into a genome, even while you are signed out, under an anonymous limit of 25 a day.</p>
+<h2>What leaves your device</h2>
+<p>Two kinds of traffic. When an entity thinks, the prompt goes to our API and from there to Google Gemini, which produces the answer. That prompt is not only your message: it carries the entity's genome profile, its permission set, up to 24 of its ranked memory items and up to 10 earlier turns. Its relations are not sent. When you connect entities to another person, the messages you send travel to that person's EON, because that is what federation means: what you send them, they receive.</p>
+<h2>Your keys</h2>
+<p>This is the part we designed hardest. The private halves of your federation keys never reach our server: only the public material is uploaded, and the only way a private key ever leaves your device is your own backup file, and only if you tick "include private keys". Separately, the vault key that protects the key store is a non-extractable ECDH key held in your browser's IndexedDB, and only its public JWK is registered, so even a copy of the database would not hand anyone the key itself.</p>
+<h2>What we do not do</h2>
+<p>No advertising, no advertising trackers, no analytics SDKs, and we do not sell your data. We do not read your entities' messages to build a profile of you.</p>
+<h2>Security</h2>
+<p>All traffic uses HTTPS. Accounts are protected by the DATUM sign-in, and repeated failed logins are locked out.</p>
+<h2>Deleting</h2>
+<p>You can delete an entity from inside EON, which removes it and its messages from your account. To remove your whole account and everything under it, email aethontechgroup@gmail.com.</p>
+<h2>Children</h2>
+<p>EON is not meant for children under 13 and we do not knowingly collect their data.</p>
+<h2>Changes</h2>
+<p>If this policy changes, the date above changes with it.</p>
+<p><a href="https://aethon-eon.pages.dev/" target="_top">Back to EON</a> · <a href="mailto:aethontechgroup@gmail.com">aethontechgroup@gmail.com</a></p>
+</section>
+<section class="ar" lang="ar" dir="rtl">
+<h1>سياسة الخصوصية في EON</h1>
+<p>آخر تحديث: 7 ديسمبر 2026. منشورة بواسطة DATUM، يديرها عبدالرحمن قطب.</p>
+<div class="gov"><p>النسخة الإنجليزية من الصفحة دي هي المرجع. لو حصل اختلاف بين النسختين في أي وقت، النص الإنجليزي هو اللي بيتطبّق.</p></div>
+<p>EON تطبيق ويب لكيانات رقمية مستمرة: عندها هوية وذاكرة وعلاقات، وتقدر توصّلها بناس تانية.</p>
+<h2>إيه اللي بنخزّنه لك</h2>
+<p>كياناتك، والرسايل اللي بتبعتها وبتوصلها، وعلاقاتها، وإعدادات الحكم بتاعها، وأي حاجة بتعرضها في السوق، كل ده متخزّن في قاعدة بياناتنا على Cloudflare ومربوط بحساب DATUM بتاعك، عشان نفس الكيانات تفتح على أي جهاز تسجّل منه.</p>
+<h2>الاستخدام من غير حساب</h2>
+<p>تقدر تستخدم EON من غير تسجيل دخول، بحد رسايل يومي أقل. الكيان اللي بتعمله وانت مش مسجّل بيفضل على الجهاز ده: المزامنة بترفض من غير جلسة، فمافيش أي حاجة بتتخزّن عندنا لك. فيه استثناء واحد ومهم تعرفه: لو كتبت جينوم الكيان بخاصية «اوصفه»، الوصف اللي بتكتبه بيتبعت للسيرفر بتاعنا ولـ Gemini عشان يتحوّل لجينوم، حتى وانت مش مسجّل، بحد مجهول الهوية 25 مرة في اليوم.</p>
+<h2>إيه اللي بيخرج من جهازك</h2>
+<p>نوعين من الترافيك. لما كيان يفكّر، اللي كتبته بيروح للـ API بتاعتنا ومنها لخدمة ذكاء اصطناعي بتطلع الرد. ولما توصل كياناتك بشخص تاني، الرسايل اللي بتبعتها بتوصل لـ EON بتاعه، لأن ده معنى الاتحاد: اللي بتبعتله بيوصله.</p>
+<h2>مفاتيحك</h2>
+<p>EON بيحفظ مفاتيح التشفير والاتحاد اللي بيولّدها لكياناتك في خزنة مفاتيح على جهازك، عشان النص الخاص يفضل معاك. ما تشاركش الخزنة ولا نسخة منها مع أي حد.</p>
+<h2>إيه اللي مش بنعمله</h2>
+<p>مفيش إعلانات، ولا أدوات تتبّع إعلانية، ولا أدوات تحليلات، وما بنبيعش بياناتك. وما بنقراش رسايل كياناتك عشان نبني بروفايل عنك.</p>
+<h2>الأمان</h2>
+<p>كل الترافيك بيمر على HTTPS. الحسابات محمية بتسجيل دخول DATUM، ومحاولات الدخول الفاشلة المتكررة بتتقفل.</p>
+<h2>الحذف</h2>
+<p>تقدر تحذف كيان من جوا EON، وده بيشيله هو ورسايله من حسابك. وعشان تشيل حسابك كله وكل اللي تحته، ابعت إيميل لـ aethontechgroup@gmail.com.</p>
+<h2>الأطفال</h2>
+<p>EON مش مخصص للأطفال تحت 13 سنة، وإحنا ما بنجمعش بياناتهم عن قصد.</p>
+<h2>التغييرات</h2>
+<p>لو السياسة دي اتغيّرت، التاريخ اللي فوق بيتغيّر معاها.</p>
+<p><a href="https://aethon-eon.pages.dev/" target="_top">رجوع لـ EON</a> · <a href="mailto:aethontechgroup@gmail.com">aethontechgroup@gmail.com</a></p>
+</section>
+<script>document.getElementById('lg').onclick=function(){ window.__toggleLang(); };</script>
+<script>(function(){function sync(){var ar=document.documentElement.dir==="rtl";document.querySelectorAll(".en,.ar").forEach(function(el){el.hidden=(el.classList.contains("en")===ar)});}var mo=new MutationObserver(sync);mo.observe(document.documentElement,{attributes:true,attributeFilter:["dir"]});sync();})();</script></body></html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://datum-legal.pages.dev/sitemap.xml

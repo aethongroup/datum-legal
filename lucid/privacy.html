@@ -1,0 +1,154 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lucid privacy</title>
+<style>
+body{margin:0;background:#070b16;color:#e8ecf7;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.65}
+main{max-width:720px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:18px;margin-top:28px}
+p,li{color:#c4cce0;font-size:15px}
+a{color:#8fa4ff}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.lang{border:1px solid #2a3555;background:#0d1426;color:#c9d3ea;border-radius:99px;padding:6px 14px;font-size:13px;cursor:pointer;font-family:inherit}
+.gov{border-inline-start:3px solid #5b7cfa;background:#0d1426;border-radius:8px;padding:10px 14px;margin:16px 0 4px}
+.gov p{margin:0;font-size:14px;color:#aab6d4}
+html[dir="rtl"] .en{display:none}
+html[dir="ltr"] .ar{display:none}
+html[dir="rtl"] .only-ltr{display:none}
+html[dir="ltr"] .only-rtl{display:none}
+[hidden]{display:none!important}
+html[dir="rtl"] body{font-family:system-ui,-apple-system,'Segoe UI','Noto Naskh Arabic',Tahoma,sans-serif}
+html[dir="rtl"] ul{padding-inline-start:20px}
+code{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em;background:#111a2e;border:1px solid #1e2a44;border-radius:4px;padding:0 4px}
+</style>
+<script>
+(function(){
+  var keys=[{"json":"lucid.v1","field":"lang"},"sx-lang"];
+  var q=new URLSearchParams(location.search).get('lang'), saved=null;
+  function fromKey(k){
+    try{
+      if(k && typeof k==='object' && k.json){
+        var raw=localStorage.getItem(k.json); if(!raw) return null;
+        var o=JSON.parse(raw); return o && o[k.field] ? String(o[k.field]) : null;
+      }
+      return localStorage.getItem(k);
+    }catch(e){ return null }
+  }
+  for(var i=0;i<keys.length;i++){ var v=fromKey(keys[i]); if(v){saved=v;break} }
+  if(!saved){ try{ saved=navigator.language||null }catch(e){} }
+  var ar = q ? q==='ar' : /^ar/i.test(saved||'');
+  function paint(){
+    var h=document.documentElement; h.lang=ar?'ar':'en'; h.dir=ar?'rtl':'ltr';
+    document.title=ar?"سياسة الخصوصية في Lucid":"Lucid privacy policy";
+  }
+  paint();
+  window.__toggleLang=function(){
+    ar=!ar; paint();
+    try{ localStorage.setItem("sx-lang", ar?'ar':'en') }catch(e){}
+  };
+})();
+</script><style id="datum-frame-css">
+html[data-datum-embed] .top,html[data-datum-embed] .bar,html[data-datum-embed] main>nav{display:none!important}
+html[data-datum-embed] main{padding-top:18px}
+html[data-datum-theme="light"]{color-scheme:light}
+html[data-datum-theme="light"] body{background:#ffffff;color:#14161c}
+html[data-datum-theme="light"] h1,html[data-datum-theme="light"] h2,html[data-datum-theme="light"] h3,html[data-datum-theme="light"] strong{color:#14161c}
+html[data-datum-theme="light"] p,html[data-datum-theme="light"] li{color:#2b3040}
+html[data-datum-theme="light"] a{color:#2740c8}
+html[data-datum-theme="light"] #sub{color:#5b6376}
+html[data-datum-theme="light"] .lang,html[data-datum-theme="light"] #lang{background:#fff;color:#2b3040;border-color:#c9cfdd}
+html[data-datum-theme="light"] .gov{background:#f2f4fb;border-inline-start-color:#2740c8}
+html[data-datum-theme="light"] .gov p{color:#3a4157}
+html[data-datum-theme="light"] code{background:#f2f4fb;border-color:#d8ddea;color:#14161c}
+html[data-datum-theme="light"] hr{border-color:#e2e6ef}
+html[data-datum-theme="light"] footer{color:#5b6376}
+</style>
+<script>
+(function(){try{
+ var q=new URLSearchParams(location.search),h=document.documentElement;
+ var e=q.get("embed");
+ if(e==="1"||e==="true"||e==="yes") h.setAttribute("data-datum-embed","");
+ var t=(q.get("theme")||"").toLowerCase();
+ if(t==="light"||t==="dark") h.setAttribute("data-datum-theme",t);
+}catch(x){}})();
+</script>
+</head><body><main>
+<div class="top">
+  <span style="font-size:13px;color:#7d89a8">Lucid · DATUM</span>
+  <button class="lang" id="lg" type="button"><span class="only-ltr">العربية</span><span class="only-rtl">English</span></button>
+</div>
+<nav style="display:flex;gap:14px;font-size:13px;margin:0 0 18px"><a href="https://datum-legal.pages.dev/lucid/privacy"><span class="only-ltr">Privacy</span><span class="only-rtl">الخصوصية</span></a><a href="https://datum-legal.pages.dev/lucid/terms"><span class="only-ltr">Terms</span><span class="only-rtl">الشروط</span></a><a href="https://datum-legal.pages.dev/"><span class="only-ltr">All DATUM policies</span><span class="only-rtl">كل سياسات DATUM</span></a></nav>
+<section class="en" lang="en">
+<h1>Lucid privacy policy</h1>
+<p>Last updated: 6 December 2026. Published by DATUM, operated by Abdelrahman Kotb.</p>
+<div class="gov"><p>The English version of this page governs. If the two versions ever differ, the English text applies.</p></div>
+<p>Lucid is an AI assistant for chat, images, voice and web previews, on the web and in the Android, Windows, macOS and Linux apps.</p>
+<h2>What stays on your device</h2>
+<p>Your conversations and your settings are kept in your browser's local storage on your device, under the key <code>lucid.v1</code>. There is no chat database of yours on our side by default. If you clear the site's data or uninstall the app, those conversations are gone.</p>
+<h2>What leaves your device</h2>
+<p>When you send a message, attach a picture, ask for an image, use voice, or ask Lucid to look something up, that content goes to our API and from there to the AI providers we use to produce the answer. Our API also handles speech to text for the call screen; the voice that reads replies out loud is handled separately, and the next section says where it goes. Nothing else is sent: no contacts, no files from your device, no location.</p>
+<h2>Who processes it</h2>
+<p>The chat models behind Lucid are combined from several providers with fallbacks, so a message may be handled by any of them depending on which one answers; today those are Gemini, Groq and OpenRouter. Images, voice and vision run on Workers AI inside our own Cloudflare account, with the exceptions named in the next section.</p>
+<h2>Where each feature sends it</h2>
+<p>Most of what Lucid does stays inside our own account. Where a feature leaves it, this is the full list:</p>
+<ul>
+<li><b>Images.</b> Workers AI in our account runs first, so normally your prompt never leaves it. If that is unavailable, the prompt goes to pollinations.ai as a POST body, not in the URL. Nothing is stored on our side either way.</li>
+<li><b>Reading a reply out loud.</b> English and Spanish are voiced by Workers AI in our account. Arabic and every other language go to <code>translate.google.com</code>, because Workers AI has no Arabic voice. Arabic speech is synthesised by Google's translate endpoint, and nothing is stored on our side.</li>
+<li><b>Looking something up.</b> Your query goes to Bing, Google News and Wikipedia, which return what they find. Nothing is stored on our side.</li>
+<li><b>Pictures you send and speech to text.</b> Workers AI only, inside our account.</li>
+</ul>
+<p>Treat what you type into the Google, pollinations, Bing, Google News or Wikipedia paths as handed to that company under their terms, not ours.</p>
+<h2>How long we keep it</h2>
+<p>Nothing. Our worker is built from Workers AI and the static files and nothing else: no key-value store, no database, no object storage, no queue, and nowhere to send a log. It does not log a request or a response body. The one thing it writes to cache is GitHub release metadata, which is not your content and never contains it.</p>
+<p>The honest limit of that sentence: it describes what our own code writes. It cannot speak for what Cloudflare, the platform the worker runs on, keeps at its own level.</p>
+<h2>Accounts</h2>
+<p>Signing in with a DATUM account is optional. It identifies you to the app; your conversations stay on your device. We do not use your account to build a profile of you.</p>
+<h2>What we do not do</h2>
+<p>No advertising, no advertising trackers, no analytics SDKs, and we do not sell or rent your data. We do not train our own models on your conversations.</p>
+<h2>Security</h2>
+<p>All traffic between the app and our API uses HTTPS. Because your conversations live in your browser's storage, anyone who can use your unlocked device or browser profile can read them.</p>
+<h2>Deleting</h2>
+<p>Delete a conversation inside Lucid and it is removed from your device. Clearing the site's data removes all of it.</p>
+<h2>Children</h2>
+<p>Lucid is not meant for children under 13 and we do not knowingly collect their data.</p>
+<h2>Changes</h2>
+<p>If this policy changes, the date above changes with it.</p>
+<p><a href="https://lucid-aethon.pages.dev/" target="_top">Back to Lucid</a> · <a href="mailto:aethontechgroup@gmail.com">aethontechgroup@gmail.com</a></p>
+</section>
+<section class="ar" lang="ar" dir="rtl">
+<h1>سياسة الخصوصية في Lucid</h1>
+<p>آخر تحديث: 6 ديسمبر 2026. منشورة بواسطة DATUM، يديرها عبدالرحمن قطب.</p>
+<div class="gov"><p>النسخة الإنجليزية من الصفحة دي هي المرجع. لو حصل اختلاف بين النسختين في أي وقت، النص الإنجليزي هو اللي بيتطبّق.</p></div>
+<p>Lucid مساعد ذكاء اصطناعي للشات والصور والصوت ومعاينات الويب، على الويب وفي تطبيقات أندرويد وويندوز وماك ولينكس.</p>
+<h2>إيه اللي بيفضل على جهازك</h2>
+<p>محادثاتك وإعداداتك متخزّنة في local storage على جهازك تحت المفتاح <code>lucid.v1</code>. مفيش قاعدة بيانات لمحادثاتك عندنا بشكل افتراضي. لو مسحت بيانات الموقع أو شلت التطبيق، المحادثات دي بتروح.</p>
+<h2>إيه اللي بيخرج من جهازك</h2>
+<p>لما تبعت رسالة، أو ترفق صورة، أو تطلب صورة، أو تستخدم الصوت، أو تطلب من Lucid يدوّر على حاجة، المحتوى ده بيروح للـ API بتاعتنا ومنها لمزوّدي الذكاء الاصطناعي اللي بنستخدمهم عشان نطلع الرد. الـ API كمان بتعمل تحويل الكلام لنص في شاشة المكالمة؛ والصوت اللي بيقرا الردود بصوت عالي بيتعمل في مكان تاني، والقسم اللي بعده بيقول فين. مفيش حاجة تانية بتتبعت: لا جهات اتصال، ولا ملفات من جهازك، ولا موقع.</p>
+<h2>مين بيعالج البيانات</h2>
+<p>موديلات الشات اللي ورا Lucid متجمّعة من أكتر من مزوّد ومعاها بدائل، فممكن رسالتك تتعالج عند أي واحد منهم حسب مين اللي بيرد؛ ودلوقتي هما Gemini وGroq وOpenRouter. الصور والصوت والرؤية بيشتغلوا على Workers AI جوه حسابنا على Cloudflare، ما عدا الاستثناءات اللي في القسم اللي بعده.</p>
+<h2>كل ميزة بتبعت بياناتها فين</h2>
+<p>معظم اللي Lucid بيعمله بيفضل جوه حسابنا. وأي ميزة بتخرج بره، دي القايمة الكاملة:</p>
+<ul>
+<li><b>الصور.</b> Workers AI في حسابنا بيشتغل الأول، فعادةً البرومبت بتاعك عمره ما بيخرج. لو مش متاح، البرومبت بيروح لـ pollinations.ai في جسم الطلب POST، مش في اللينك. وفي الحالتين مفيش حاجة بتتخزّن عندنا.</li>
+<li><b>قراءة الرد بصوت عالي.</b> الإنجليزي والإسباني بيتنطقوا بـ Workers AI في حسابنا. العربي وأي لغة تانية بيروحوا لـ <code>translate.google.com</code>، لأن Workers AI ماعندهاش صوت عربي. الكلام العربي بيتصنّع صوته عند خدمة الترجمة بتاعة Google، ومفيش حاجة بتتخزّن عندنا.</li>
+<li><b>البحث.</b> الاستعلام بتاعك بيروح لـ Bing وGoogle News وWikipedia، وهما بيرجّعوا اللي لقيوه. مفيش حاجة بتتخزّن عندنا.</li>
+<li><b>الصور اللي بتبعتها وتحويل الكلام لنص.</b> Workers AI بس، جوه حسابنا.</li>
+</ul>
+<p>اتعامل مع اللي بتكتبه في مسارات Google أو pollinations أو Bing أو Google News أو Wikipedia على إنك سلّمته للشركة دي تحت شروطهم، مش شروطنا.</p>
+<h2>بنحفظه قد إيه</h2>
+<p>ولا حاجة. الـ worker بتاعتنا مبنيّة من Workers AI والملفات الثابتة وبس: مفيش مخزن مفتاح وقيمة، ولا قاعدة بيانات، ولا تخزين ملفات، ولا طابور، ولا مكان نبعت له لوج. وما بتسجّلش لا الطلب ولا الرد. الحاجة الوحيدة اللي بتتكتب في الكاش هي بيانات إصدارات GitHub، ودي مش محتواك وعمرها ما بتحتويه.</p>
+<p>الحد الأمين للكلام ده: هو بيوصف اللي كودنا بيكتبه. وما يقدرش يتكلم عن اللي Cloudflare، كمنصّة الـ worker شغّال عليها، بتحفظه عندها.</p>
+<h2>الحسابات</h2>
+<p>تسجيل الدخول بحساب DATUM اختياري. بيعرّف التطبيق عليك؛ ومحادثاتك بتفضل على جهازك. إحنا ما بنستخدمش حسابك عشان نبني بروفايل عنك.</p>
+<h2>إيه اللي مش بنعمله</h2>
+<p>مفيش إعلانات، ولا أدوات تتبّع إعلانية، ولا أدوات تحليلات، وما بنبيعش بياناتك ولا بنأجّرها. وما بندرّبش موديلات خاصة بينا على محادثاتك.</p>
+<h2>الأمان</h2>
+<p>كل الترافيك بين التطبيق والـ API بيمر على HTTPS. وبما إن محادثاتك متخزّنة في متصفحك، أي حد يقدر يستخدم جهازك المفتوح أو بروفايل المتصفح بتاعك يقدر يقراها.</p>
+<h2>الحذف</h2>
+<p>احذف المحادثة من جوا Lucid وهتتشال من جهازك. ومسح بيانات الموقع بيشيل كل حاجة.</p>
+<h2>الأطفال</h2>
+<p>Lucid مش مخصص للأطفال تحت 13 سنة، وإحنا ما بنجمعش بياناتهم عن قصد.</p>
+<h2>التغييرات</h2>
+<p>لو السياسة دي اتغيّرت، التاريخ اللي فوق بيتغيّر معاها.</p>
+<p><a href="https://lucid-aethon.pages.dev/" target="_top">رجوع لـ Lucid</a> · <a href="mailto:aethontechgroup@gmail.com">aethontechgroup@gmail.com</a></p>
+</section>
+<script>document.getElementById('lg').onclick=function(){ window.__toggleLang(); };</script>
+<script>(function(){function sync(){var ar=document.documentElement.dir==="rtl";document.querySelectorAll(".en,.ar").forEach(function(el){el.hidden=(el.classList.contains("en")===ar)});}var mo=new MutationObserver(sync);mo.observe(document.documentElement,{attributes:true,attributeFilter:["dir"]});sync();})();</script></body></html>

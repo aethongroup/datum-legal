@@ -1,0 +1,142 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FORGE terms</title>
+<style>
+body{margin:0;background:#070b16;color:#e8ecf7;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.65}
+main{max-width:720px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:18px;margin-top:28px}
+p,li{color:#c4cce0;font-size:15px}
+a{color:#8fa4ff}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.lang{border:1px solid #2a3555;background:#0d1426;color:#c9d3ea;border-radius:99px;padding:6px 14px;font-size:13px;cursor:pointer;font-family:inherit}
+.gov{border-inline-start:3px solid #5b7cfa;background:#0d1426;border-radius:8px;padding:10px 14px;margin:16px 0 4px}
+.gov p{margin:0;font-size:14px;color:#aab6d4}
+html[dir="rtl"] .en{display:none}
+html[dir="ltr"] .ar{display:none}
+html[dir="rtl"] .only-ltr{display:none}
+html[dir="ltr"] .only-rtl{display:none}
+[hidden]{display:none!important}
+html[dir="rtl"] body{font-family:system-ui,-apple-system,'Segoe UI','Noto Naskh Arabic',Tahoma,sans-serif}
+html[dir="rtl"] ul{padding-inline-start:20px}
+code{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em;background:#111a2e;border:1px solid #1e2a44;border-radius:4px;padding:0 4px}
+</style>
+<script>
+(function(){
+  var keys=["forge-tl","sx-lang"];
+  var q=new URLSearchParams(location.search).get('lang'), saved=null;
+  function fromKey(k){
+    try{
+      if(k && typeof k==='object' && k.json){
+        var raw=localStorage.getItem(k.json); if(!raw) return null;
+        var o=JSON.parse(raw); return o && o[k.field] ? String(o[k.field]) : null;
+      }
+      return localStorage.getItem(k);
+    }catch(e){ return null }
+  }
+  for(var i=0;i<keys.length;i++){ var v=fromKey(keys[i]); if(v){saved=v;break} }
+  if(!saved){ try{ saved=navigator.language||null }catch(e){} }
+  var ar = q ? q==='ar' : /^ar/i.test(saved||'');
+  function paint(){
+    var h=document.documentElement; h.lang=ar?'ar':'en'; h.dir=ar?'rtl':'ltr';
+    document.title=ar?"شروط استخدام FORGE":"FORGE terms of service";
+  }
+  paint();
+  window.__toggleLang=function(){
+    ar=!ar; paint();
+    try{ localStorage.setItem("forge-tl", ar?'ar':'en') }catch(e){}
+  };
+})();
+</script><style id="datum-frame-css">
+html[data-datum-embed] .top,html[data-datum-embed] .bar,html[data-datum-embed] main>nav{display:none!important}
+html[data-datum-embed] main{padding-top:18px}
+html[data-datum-theme="light"]{color-scheme:light}
+html[data-datum-theme="light"] body{background:#ffffff;color:#14161c}
+html[data-datum-theme="light"] h1,html[data-datum-theme="light"] h2,html[data-datum-theme="light"] h3,html[data-datum-theme="light"] strong{color:#14161c}
+html[data-datum-theme="light"] p,html[data-datum-theme="light"] li{color:#2b3040}
+html[data-datum-theme="light"] a{color:#2740c8}
+html[data-datum-theme="light"] #sub{color:#5b6376}
+html[data-datum-theme="light"] .lang,html[data-datum-theme="light"] #lang{background:#fff;color:#2b3040;border-color:#c9cfdd}
+html[data-datum-theme="light"] .gov{background:#f2f4fb;border-inline-start-color:#2740c8}
+html[data-datum-theme="light"] .gov p{color:#3a4157}
+html[data-datum-theme="light"] code{background:#f2f4fb;border-color:#d8ddea;color:#14161c}
+html[data-datum-theme="light"] hr{border-color:#e2e6ef}
+html[data-datum-theme="light"] footer{color:#5b6376}
+</style>
+<script>
+(function(){try{
+ var q=new URLSearchParams(location.search),h=document.documentElement;
+ var e=q.get("embed");
+ if(e==="1"||e==="true"||e==="yes") h.setAttribute("data-datum-embed","");
+ var t=(q.get("theme")||"").toLowerCase();
+ if(t==="light"||t==="dark") h.setAttribute("data-datum-theme",t);
+}catch(x){}})();
+</script>
+</head><body><main>
+<div class="top">
+  <span style="font-size:13px;color:#7d89a8">FORGE · DATUM</span>
+  <button class="lang" id="lg" type="button"><span class="only-ltr">العربية</span><span class="only-rtl">English</span></button>
+</div>
+<nav style="display:flex;gap:14px;font-size:13px;margin:0 0 18px"><a href="https://datum-legal.pages.dev/forge/privacy"><span class="only-ltr">Privacy</span><span class="only-rtl">الخصوصية</span></a><a href="https://datum-legal.pages.dev/forge/terms"><span class="only-ltr">Terms</span><span class="only-rtl">الشروط</span></a><a href="https://datum-legal.pages.dev/"><span class="only-ltr">All DATUM policies</span><span class="only-rtl">كل سياسات DATUM</span></a></nav>
+<section class="en" lang="en">
+<h1>FORGE terms of service</h1>
+<p>Last updated: 6 December 2026. Published by DATUM, operated by Abdelrahman Kotb.</p>
+<div class="gov"><p>The English version of this page governs. If the two versions ever differ, the English text applies.</p></div>
+<p>These terms cover your use of FORGE on the web and in its apps.</p>
+<h2>The service</h2>
+<p>FORGE builds what you describe: an app, a page or a small site. It follows your description, and where a number or a fact is missing it may leave a placeholder for you to fill rather than invent one.</p>
+<h2>Your work stays yours</h2>
+<p>What FORGE builds for you is yours to use, change and publish. We do not claim ownership of your projects.</p>
+<h2>What you publish is yours to answer for</h2>
+<p>You are responsible for the content of what you publish and for the claims a built site makes, including prices, offers and legal text. FORGE writes what you ask it to write; it does not check whether a statement is true or lawful.</p>
+<h2>Acceptable use</h2>
+<p>Do not publish sites that break the law, that pretend to be someone else's business, that phish or collect people's details deceptively, or that host malware.</p>
+<h2>Free of charge</h2>
+<p>FORGE is free and we do not take payment.</p>
+<h2>AI output</h2>
+<p>Built apps can have bugs, and generated text can be wrong. Test what you publish before you rely on it, especially anything that takes orders, payments or personal details.</p>
+<h2>Changes and availability</h2>
+<p>We may change FORGE or pause it. If we stop offering it, we will say so on the site and give you time to take your projects out.</p>
+<h2>No warranty</h2>
+<p>FORGE is provided as it is, free of charge, without warranties of any kind.</p>
+<h2>Liability</h2>
+<p>To the extent the law allows, DATUM is not liable for loss arising from what you build or publish with FORGE.</p>
+<h2>Contact</h2>
+<p>Questions about these terms: aethontechgroup@gmail.com.</p>
+<h2>Sites you publish</h2>
+<p>What you publish is yours and you answer for it. If someone reports a published site as unlawful or as infringing their rights, we may take it down and we will tell you that we did. We do not review sites before they go live.</p>
+<h2>Governing law and who you are dealing with</h2>
+<p>These terms are between you and DATUM, operated by Abdelrahman Kotb. DATUM is not yet a registered company; when it becomes one, this paragraph changes to name it and no other part of these terms has to change. These terms are governed by the laws of the Arab Republic of Egypt, and a dispute that we cannot settle by talking is heard by the courts of Cairo.</p>
+<p><a href="https://aethonforge.pages.dev/" target="_top">Back to FORGE</a> · <a href="mailto:aethontechgroup@gmail.com">aethontechgroup@gmail.com</a></p>
+</section>
+<section class="ar" lang="ar" dir="rtl">
+<h1>شروط استخدام FORGE</h1>
+<p>آخر تحديث: 6 ديسمبر 2026. منشورة بواسطة DATUM، يديرها عبدالرحمن قطب.</p>
+<div class="gov"><p>النسخة الإنجليزية من الصفحة دي هي المرجع. لو حصل اختلاف بين النسختين في أي وقت، النص الإنجليزي هو اللي بيتطبّق.</p></div>
+<p>الشروط دي بتنظم استخدامك لـ FORGE على الويب وفي تطبيقاته.</p>
+<h2>الخدمة</h2>
+<p>FORGE بيبني اللي بتوصفه: تطبيق أو صفحة أو موقع صغير. بيمشي على وصفك، ولو فيه رقم أو معلومة ناقصة ممكن يسيب مكان فاضي تكمله بدل ما يخترع.</p>
+<h2>شغلك بيفضل بتاعك</h2>
+<p>اللي FORGE بيبنيه لك بتاعك تستخدمه وتغيّره وتنشره. إحنا ما بنطالبش بملكية مشاريعك.</p>
+<h2>اللي بتنشره انت مسؤول عنه</h2>
+<p>انت مسؤول عن محتوى اللي بتنشره وعن أي كلام في الموقع اللي اتبنى، بما في ذلك الأسعار والعروض والنصوص القانونية. FORGE بيكتب اللي بتطلبه؛ وما بيتحققش إن الكلام صح ولا قانوني.</p>
+<h2>الاستخدام المقبول</h2>
+<p>ما تنشرش مواقع مخالفة للقانون، ولا مواقع بتنتحل شغل حد تاني، ولا صفحات بتصطاد بيانات الناس بالخداع، ولا حاجة فيها برمجيات ضارة.</p>
+<h2>مجاني</h2>
+<p>FORGE مجاني وإحنا ما بناخدش فلوس.</p>
+<h2>مخرجات الذكاء الاصطناعي</h2>
+<p>التطبيقات المبنية ممكن يكون فيها أخطاء، والنص المتولّد ممكن يطلع غلط. جرّب اللي بتنشره قبل ما تعتمد عليه، خصوصًا أي حاجة بتاخد طلبات أو مدفوعات أو بيانات شخصية.</p>
+<h2>التغييرات والتوفّر</h2>
+<p>ممكن نغيّر FORGE أو نوقفه. ولو وقفناه خالص، هنقول ده على الموقع وهنسيبلك وقت تطلع مشاريعك.</p>
+<h2>من غير ضمان</h2>
+<p>FORGE متقدّم زي ما هو، مجانًا، من غير أي ضمانات.</p>
+<h2>المسؤولية</h2>
+<p>في حدود اللي القانون بيسمح بيه، DATUM مش مسؤولة عن أي خسارة من اللي بتبنيه أو بتنشره بـ FORGE.</p>
+<h2>التواصل</h2>
+<p>أي سؤال عن الشروط دي: aethontechgroup@gmail.com.</p>
+<h2>المواقع اللي بتنشرها</h2>
+<p>اللي بتنشره بتاعك وإنت المسؤول عنه. لو حد بلّغ إن موقع منشور مخالف للقانون أو بيعتدي على حقوقه، ممكن نشيله وهنقولك إننا شلناه. إحنا مش بنراجع المواقع قبل ما تنزل.</p>
+<h2>القانون اللي بيحكم الاتفاق ومين الطرف التاني</h2>
+<p>الشروط دي بينك وبين DATUM، واللي يديرها عبدالرحمن قطب. DATUM لسه مش شركة مسجّلة، وأول ما تتسجّل هيتغيّر السطر ده بس عشان يذكر اسمها، ومش هيحتاج أي جزء تاني من الشروط يتغيّر. الشروط دي محكومة بقوانين جمهورية مصر العربية، وأي خلاف مش بنقدر نحلّه بالكلام بيتحكم فيه محاكم القاهرة.</p>
+<p><a href="https://aethonforge.pages.dev/" target="_top">رجوع لـ FORGE</a> · <a href="mailto:aethontechgroup@gmail.com">aethontechgroup@gmail.com</a></p>
+</section>
+<script>document.getElementById('lg').onclick=function(){ window.__toggleLang(); };</script>
+<script>(function(){function sync(){var ar=document.documentElement.dir==="rtl";document.querySelectorAll(".en,.ar").forEach(function(el){el.hidden=(el.classList.contains("en")===ar)});}var mo=new MutationObserver(sync);mo.observe(document.documentElement,{attributes:true,attributeFilter:["dir"]});sync();})();</script></body></html>

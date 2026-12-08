@@ -1,0 +1,126 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ORION privacy</title>
+<style>
+body{margin:0;background:#070b16;color:#e8ecf7;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.65}
+main{max-width:720px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:18px;margin-top:28px}
+p,li{color:#c4cce0;font-size:15px}
+a{color:#8fa4ff}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.lang{border:1px solid #2a3555;background:#0d1426;color:#c9d3ea;border-radius:99px;padding:6px 14px;font-size:13px;cursor:pointer;font-family:inherit}
+.gov{border-inline-start:3px solid #5b7cfa;background:#0d1426;border-radius:8px;padding:10px 14px;margin:16px 0 4px}
+.gov p{margin:0;font-size:14px;color:#aab6d4}
+html[dir="rtl"] .en{display:none}
+html[dir="ltr"] .ar{display:none}
+html[dir="rtl"] .only-ltr{display:none}
+html[dir="ltr"] .only-rtl{display:none}
+[hidden]{display:none!important}
+html[dir="rtl"] body{font-family:system-ui,-apple-system,'Segoe UI','Noto Naskh Arabic',Tahoma,sans-serif}
+html[dir="rtl"] ul{padding-inline-start:20px}
+code{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em;background:#111a2e;border:1px solid #1e2a44;border-radius:4px;padding:0 4px}
+</style>
+<script>
+(function(){
+  var keys=["sx-lang","prism-lang","omni.lang","forge-tl","redline-tl","lang"];
+  var q=new URLSearchParams(location.search).get('lang'), saved=null;
+  function fromKey(k){
+    try{
+      if(k && typeof k==='object' && k.json){
+        var raw=localStorage.getItem(k.json); if(!raw) return null;
+        var o=JSON.parse(raw); return o && o[k.field] ? String(o[k.field]) : null;
+      }
+      return localStorage.getItem(k);
+    }catch(e){ return null }
+  }
+  for(var i=0;i<keys.length;i++){ var v=fromKey(keys[i]); if(v){saved=v;break} }
+  if(!saved){ try{ saved=navigator.language||null }catch(e){} }
+  var ar = q ? q==='ar' : /^ar/i.test(saved||'');
+  function paint(){
+    var h=document.documentElement; h.lang=ar?'ar':'en'; h.dir=ar?'rtl':'ltr';
+    document.title=ar?"سياسة الخصوصية في ORION":"ORION privacy policy";
+  }
+  paint();
+  window.__toggleLang=function(){
+    ar=!ar; paint();
+    try{ localStorage.setItem("sx-lang", ar?'ar':'en') }catch(e){}
+  };
+})();
+</script><style id="datum-frame-css">
+html[data-datum-embed] .top,html[data-datum-embed] .bar,html[data-datum-embed] main>nav{display:none!important}
+html[data-datum-embed] main{padding-top:18px}
+html[data-datum-theme="light"]{color-scheme:light}
+html[data-datum-theme="light"] body{background:#ffffff;color:#14161c}
+html[data-datum-theme="light"] h1,html[data-datum-theme="light"] h2,html[data-datum-theme="light"] h3,html[data-datum-theme="light"] strong{color:#14161c}
+html[data-datum-theme="light"] p,html[data-datum-theme="light"] li{color:#2b3040}
+html[data-datum-theme="light"] a{color:#2740c8}
+html[data-datum-theme="light"] #sub{color:#5b6376}
+html[data-datum-theme="light"] .lang,html[data-datum-theme="light"] #lang{background:#fff;color:#2b3040;border-color:#c9cfdd}
+html[data-datum-theme="light"] .gov{background:#f2f4fb;border-inline-start-color:#2740c8}
+html[data-datum-theme="light"] .gov p{color:#3a4157}
+html[data-datum-theme="light"] code{background:#f2f4fb;border-color:#d8ddea;color:#14161c}
+html[data-datum-theme="light"] hr{border-color:#e2e6ef}
+html[data-datum-theme="light"] footer{color:#5b6376}
+</style>
+<script>
+(function(){try{
+ var q=new URLSearchParams(location.search),h=document.documentElement;
+ var e=q.get("embed");
+ if(e==="1"||e==="true"||e==="yes") h.setAttribute("data-datum-embed","");
+ var t=(q.get("theme")||"").toLowerCase();
+ if(t==="light"||t==="dark") h.setAttribute("data-datum-theme",t);
+}catch(x){}})();
+</script>
+</head><body><main>
+<div class="top">
+  <span style="font-size:13px;color:#7d89a8">ORION · DATUM</span>
+  <button class="lang" id="lg" type="button"><span class="only-ltr">العربية</span><span class="only-rtl">English</span></button>
+</div>
+<nav style="display:flex;gap:14px;font-size:13px;margin:0 0 18px"><a href="https://datum-legal.pages.dev/orion/privacy"><span class="only-ltr">Privacy</span><span class="only-rtl">الخصوصية</span></a><a href="https://datum-legal.pages.dev/orion/terms"><span class="only-ltr">Terms</span><span class="only-rtl">الشروط</span></a><a href="https://datum-legal.pages.dev/"><span class="only-ltr">All DATUM policies</span><span class="only-rtl">كل سياسات DATUM</span></a></nav>
+<section class="en" lang="en">
+<h1>ORION privacy policy</h1>
+<p>Last updated: 6 December 2026. Published by DATUM, operated by Abdelrahman Kotb.</p>
+<div class="gov"><p>The English version of this page governs. If the two versions ever differ, the English text applies.</p></div>
+<p>ORION is a preview of an operating-layer experience: onboarding, a licence step, and system screens you can walk through.</p>
+<h2>What is stored, and where</h2>
+<p>Your choices in onboarding and your settings are kept in your browser's local storage on your device, under the key <code>orion.v1</code>. We hold no copy and there is no account.</p>
+<h2>Nothing leaves your device</h2>
+<p>The published preview makes no network requests of its own. It does not read your files, your contacts or your location.</p>
+<h2>What it is not</h2>
+<p>The preview simulates system behaviour. The network screen lists sample networks and does not change your device's Wi-Fi, and the licence step is part of the experience rather than a signed agreement with a carrier.</p>
+<h2>What we do not do</h2>
+<p>No advertising, no trackers, no analytics, and we do not sell anything about you.</p>
+<h2>Deleting</h2>
+<p>Clearing the site's data removes everything ORION stored on your device.</p>
+<h2>Children</h2>
+<p>ORION is not meant for children under 13 and we do not knowingly collect their data.</p>
+<h2>Changes</h2>
+<p>If this policy changes, the date above changes with it.</p>
+<h2>This is a preview</h2>
+<p>ORION is published as a preview. When ORION ships with accounts or sync, this page is replaced before that release, not after it.</p>
+<p><a href="https://orion-2t5.pages.dev/" target="_top">Back to ORION</a> · <a href="mailto:aethontechgroup@gmail.com">aethontechgroup@gmail.com</a></p>
+</section>
+<section class="ar" lang="ar" dir="rtl">
+<h1>سياسة الخصوصية في ORION</h1>
+<p>آخر تحديث: 6 ديسمبر 2026. منشورة بواسطة DATUM، يديرها عبدالرحمن قطب.</p>
+<div class="gov"><p>النسخة الإنجليزية من الصفحة دي هي المرجع. لو حصل اختلاف بين النسختين في أي وقت، النص الإنجليزي هو اللي بيتطبّق.</p></div>
+<p>ORION معاينة لتجربة طبقة نظام: ترحيب، وخطوة ترخيص، وشاشات نظام تقدر تمشي فيها.</p>
+<h2>إيه اللي بيتخزّن وفين</h2>
+<p>اختياراتك في الترحيب وإعداداتك متخزّنة في local storage على جهازك تحت المفتاح <code>orion.v1</code>. إحنا معانا ولا نسخة، ومفيش حساب.</p>
+<h2>مفيش حاجة بتخرج من جهازك</h2>
+<p>المعاينة المنشورة ما بتعملش أي طلبات شبكة من عندها. وما بتقراش ملفاتك ولا جهات اتصالك ولا موقعك.</p>
+<h2>هو مش إيه</h2>
+<p>المعاينة بتحاكي سلوك النظام. شاشة الشبكة بتعرض شبكات تجريبية وما بتغيّرش واي فاي جهازك، وخطوة الترخيص جزء من التجربة مش اتفاق موقّع مع شركة اتصالات.</p>
+<h2>إيه اللي مش بنعمله</h2>
+<p>مفيش إعلانات، ولا أدوات تتبّع، ولا تحليلات، وما بنبيعش أي حاجة عنك.</p>
+<h2>الحذف</h2>
+<p>مسح بيانات الموقع بيشيل كل حاجة ORION خزّنها على جهازك.</p>
+<h2>الأطفال</h2>
+<p>ORION مش مخصص للأطفال تحت 13 سنة، وإحنا ما بنجمعش بياناتهم عن قصد.</p>
+<h2>التغييرات</h2>
+<p>لو السياسة دي اتغيّرت، التاريخ اللي فوق بيتغيّر معاها.</p>
+<h2>دي نسخة معاينة</h2>
+<p>ORION منشور كنسخة معاينة. لما ORION ينزل بحسابات أو مزامنة، الصفحة دي هتتبدّل قبل ما النسخة دي تنزل، مش بعدها.</p>
+<p><a href="https://orion-2t5.pages.dev/" target="_top">رجوع لـ ORION</a> · <a href="mailto:aethontechgroup@gmail.com">aethontechgroup@gmail.com</a></p>
+</section>
+<script>document.getElementById('lg').onclick=function(){ window.__toggleLang(); };</script>
+<script>(function(){function sync(){var ar=document.documentElement.dir==="rtl";document.querySelectorAll(".en,.ar").forEach(function(el){el.hidden=(el.classList.contains("en")===ar)});}var mo=new MutationObserver(sync);mo.observe(document.documentElement,{attributes:true,attributeFilter:["dir"]});sync();})();</script></body></html>

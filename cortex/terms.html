@@ -1,0 +1,138 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CORTEX terms</title>
+<style>
+body{margin:0;background:#070b16;color:#e8ecf7;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.65}
+main{max-width:720px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:18px;margin-top:28px}
+p,li{color:#c4cce0;font-size:15px}
+a{color:#8fa4ff}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.lang{border:1px solid #2a3555;background:#0d1426;color:#c9d3ea;border-radius:99px;padding:6px 14px;font-size:13px;cursor:pointer;font-family:inherit}
+.gov{border-inline-start:3px solid #5b7cfa;background:#0d1426;border-radius:8px;padding:10px 14px;margin:16px 0 4px}
+.gov p{margin:0;font-size:14px;color:#aab6d4}
+html[dir="rtl"] .en{display:none}
+html[dir="ltr"] .ar{display:none}
+html[dir="rtl"] .only-ltr{display:none}
+html[dir="ltr"] .only-rtl{display:none}
+[hidden]{display:none!important}
+html[dir="rtl"] body{font-family:system-ui,-apple-system,'Segoe UI','Noto Naskh Arabic',Tahoma,sans-serif}
+html[dir="rtl"] ul{padding-inline-start:20px}
+code{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em;background:#111a2e;border:1px solid #1e2a44;border-radius:4px;padding:0 4px}
+</style>
+<script>
+(function(){
+  var keys=["omni.lang","sx-lang"];
+  var q=new URLSearchParams(location.search).get('lang'), saved=null;
+  function fromKey(k){
+    try{
+      if(k && typeof k==='object' && k.json){
+        var raw=localStorage.getItem(k.json); if(!raw) return null;
+        var o=JSON.parse(raw); return o && o[k.field] ? String(o[k.field]) : null;
+      }
+      return localStorage.getItem(k);
+    }catch(e){ return null }
+  }
+  for(var i=0;i<keys.length;i++){ var v=fromKey(keys[i]); if(v){saved=v;break} }
+  if(!saved){ try{ saved=navigator.language||null }catch(e){} }
+  var ar = q ? q==='ar' : /^ar/i.test(saved||'');
+  function paint(){
+    var h=document.documentElement; h.lang=ar?'ar':'en'; h.dir=ar?'rtl':'ltr';
+    document.title=ar?"شروط استخدام CORTEX":"CORTEX terms of service";
+  }
+  paint();
+  window.__toggleLang=function(){
+    ar=!ar; paint();
+    try{ localStorage.setItem("omni.lang", ar?'ar':'en') }catch(e){}
+  };
+})();
+</script><style id="datum-frame-css">
+html[data-datum-embed] .top,html[data-datum-embed] .bar,html[data-datum-embed] main>nav{display:none!important}
+html[data-datum-embed] main{padding-top:18px}
+html[data-datum-theme="light"]{color-scheme:light}
+html[data-datum-theme="light"] body{background:#ffffff;color:#14161c}
+html[data-datum-theme="light"] h1,html[data-datum-theme="light"] h2,html[data-datum-theme="light"] h3,html[data-datum-theme="light"] strong{color:#14161c}
+html[data-datum-theme="light"] p,html[data-datum-theme="light"] li{color:#2b3040}
+html[data-datum-theme="light"] a{color:#2740c8}
+html[data-datum-theme="light"] #sub{color:#5b6376}
+html[data-datum-theme="light"] .lang,html[data-datum-theme="light"] #lang{background:#fff;color:#2b3040;border-color:#c9cfdd}
+html[data-datum-theme="light"] .gov{background:#f2f4fb;border-inline-start-color:#2740c8}
+html[data-datum-theme="light"] .gov p{color:#3a4157}
+html[data-datum-theme="light"] code{background:#f2f4fb;border-color:#d8ddea;color:#14161c}
+html[data-datum-theme="light"] hr{border-color:#e2e6ef}
+html[data-datum-theme="light"] footer{color:#5b6376}
+</style>
+<script>
+(function(){try{
+ var q=new URLSearchParams(location.search),h=document.documentElement;
+ var e=q.get("embed");
+ if(e==="1"||e==="true"||e==="yes") h.setAttribute("data-datum-embed","");
+ var t=(q.get("theme")||"").toLowerCase();
+ if(t==="light"||t==="dark") h.setAttribute("data-datum-theme",t);
+}catch(x){}})();
+</script>
+</head><body><main>
+<div class="top">
+  <span style="font-size:13px;color:#7d89a8">CORTEX · DATUM</span>
+  <button class="lang" id="lg" type="button"><span class="only-ltr">العربية</span><span class="only-rtl">English</span></button>
+</div>
+<nav style="display:flex;gap:14px;font-size:13px;margin:0 0 18px"><a href="https://datum-legal.pages.dev/cortex/privacy"><span class="only-ltr">Privacy</span><span class="only-rtl">الخصوصية</span></a><a href="https://datum-legal.pages.dev/cortex/terms"><span class="only-ltr">Terms</span><span class="only-rtl">الشروط</span></a><a href="https://datum-legal.pages.dev/"><span class="only-ltr">All DATUM policies</span><span class="only-rtl">كل سياسات DATUM</span></a></nav>
+<section class="en" lang="en">
+<h1>CORTEX terms of service</h1>
+<p>Last updated: 6 December 2026. Published by DATUM, operated by Abdelrahman Kotb.</p>
+<div class="gov"><p>The English version of this page governs. If the two versions ever differ, the English text applies.</p></div>
+<p>These terms cover your use of CORTEX on the web and as an Android launcher.</p>
+<h2>The service</h2>
+<p>CORTEX gives you a home screen with built-in apps: notes, tasks, files, a calculator, a clock, a converter, a store and a browser entry point. It runs on top of your device; it is not a replacement operating system.</p>
+<h2>Android limits</h2>
+<p>Android does not let any app fully replace the system notification shade, and some phone makers restrict background permissions. Some features may behave differently on your phone; that is the platform, not a promise we can keep.</p>
+<h2>Free of charge</h2>
+<p>CORTEX is free and we do not take payment.</p>
+<h2>Your content</h2>
+<p>Your notes, tasks and files stay yours and stay on your device. Keep your own backup of anything you cannot lose, because clearing the app's data deletes it.</p>
+<h2>Acceptable use</h2>
+<p>Do not use CORTEX to break the law or to interfere with other people's devices or accounts. Do not present it as your own product or resell it as if it were.</p>
+<h2>Sites and services you open</h2>
+<p>The shortcuts and the browser take you to sites we do not run. Those sites have their own terms and their own privacy practices.</p>
+<h2>Changes and availability</h2>
+<p>We may change or remove apps, wallpapers or features, and we may pause the service.</p>
+<h2>No warranty</h2>
+<p>CORTEX is provided as it is, free of charge, without warranties of any kind.</p>
+<h2>Liability</h2>
+<p>To the extent the law allows, DATUM is not liable for loss of data or for loss arising from your use of CORTEX.</p>
+<h2>Contact</h2>
+<p>Questions about these terms: aethontechgroup@gmail.com.</p>
+<h2>Governing law and who you are dealing with</h2>
+<p>These terms are between you and DATUM, operated by Abdelrahman Kotb. DATUM is not yet a registered company; when it becomes one, this paragraph changes to name it and no other part of these terms has to change. These terms are governed by the laws of the Arab Republic of Egypt, and a dispute that we cannot settle by talking is heard by the courts of Cairo.</p>
+<p><a href="https://omniverse-6av.pages.dev/" target="_top">Back to CORTEX</a> · <a href="mailto:aethontechgroup@gmail.com">aethontechgroup@gmail.com</a></p>
+</section>
+<section class="ar" lang="ar" dir="rtl">
+<h1>شروط استخدام CORTEX</h1>
+<p>آخر تحديث: 6 ديسمبر 2026. منشورة بواسطة DATUM، يديرها عبدالرحمن قطب.</p>
+<div class="gov"><p>النسخة الإنجليزية من الصفحة دي هي المرجع. لو حصل اختلاف بين النسختين في أي وقت، النص الإنجليزي هو اللي بيتطبّق.</p></div>
+<p>الشروط دي بتنظم استخدامك لـ CORTEX على الويب وكـ launcher على أندرويد.</p>
+<h2>الخدمة</h2>
+<p>CORTEX بيديك شاشة رئيسية بتطبيقات جاهزة: ملاحظات، مهام، ملفات، آلة حاسبة، ساعة، محوّل، متجر، ومدخل للمتصفح. بيشتغل فوق جهازك؛ وهو مش نظام تشغيل بديل.</p>
+<h2>حدود أندرويد</h2>
+<p>أندرويد ما بيسمحش لأي تطبيق إنه يستبدل شريط الإشعارات بالكامل، وبعض مصنّعي الموبايلات بيقيدوا صلاحيات الخلفية. ممكن بعض الميزات تتصرف بشكل مختلف على موبايلك؛ ده النظام، ومش وعد نقدر نحققه.</p>
+<h2>مجاني</h2>
+<p>CORTEX مجاني وإحنا ما بناخدش فلوس.</p>
+<h2>المحتوى بتاعك</h2>
+<p>ملاحظاتك ومهامك وملفاتك بتفضل بتاعتك وبتفضل على جهازك. خلي عندك نسخة احتياطية لأي حاجة مش قادر تخسرها، لأن مسح بيانات التطبيق بيحذفها.</p>
+<h2>الاستخدام المقبول</h2>
+<p>ما تستخدمش CORTEX في حاجة مخالفة للقانون ولا للتدخل في أجهزة أو حسابات ناس تانية. وما تعرضهوش كمنتج بتاعك ولا تبيعه على إنه كده.</p>
+<h2>المواقع والخدمات اللي بتفتحها</h2>
+<p>الاختصارات والمتصفح بيودوك لمواقع إحنا مش مشغّلينها. المواقع دي ليها شروطها وممارسات الخصوصية بتاعتها.</p>
+<h2>التغييرات والتوفّر</h2>
+<p>ممكن نغيّر أو نشيل تطبيقات أو خلفيات أو ميزات، وممكن نوقف الخدمة.</p>
+<h2>من غير ضمان</h2>
+<p>CORTEX متقدّم زي ما هو، مجانًا، من غير أي ضمانات.</p>
+<h2>المسؤولية</h2>
+<p>في حدود اللي القانون بيسمح بيه، DATUM مش مسؤولة عن ضياع بيانات ولا عن أي خسارة من استخدامك لـ CORTEX.</p>
+<h2>التواصل</h2>
+<p>أي سؤال عن الشروط دي: aethontechgroup@gmail.com.</p>
+<h2>القانون اللي بيحكم الاتفاق ومين الطرف التاني</h2>
+<p>الشروط دي بينك وبين DATUM، واللي يديرها عبدالرحمن قطب. DATUM لسه مش شركة مسجّلة، وأول ما تتسجّل هيتغيّر السطر ده بس عشان يذكر اسمها، ومش هيحتاج أي جزء تاني من الشروط يتغيّر. الشروط دي محكومة بقوانين جمهورية مصر العربية، وأي خلاف مش بنقدر نحلّه بالكلام بيتحكم فيه محاكم القاهرة.</p>
+<p><a href="https://omniverse-6av.pages.dev/" target="_top">رجوع لـ CORTEX</a> · <a href="mailto:aethontechgroup@gmail.com">aethontechgroup@gmail.com</a></p>
+</section>
+<script>document.getElementById('lg').onclick=function(){ window.__toggleLang(); };</script>
+<script>(function(){function sync(){var ar=document.documentElement.dir==="rtl";document.querySelectorAll(".en,.ar").forEach(function(el){el.hidden=(el.classList.contains("en")===ar)});}var mo=new MutationObserver(sync);mo.observe(document.documentElement,{attributes:true,attributeFilter:["dir"]});sync();})();</script></body></html>

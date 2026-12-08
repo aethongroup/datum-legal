@@ -1,0 +1,146 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IDENT terms</title>
+<style>
+body{margin:0;background:#070b16;color:#e8ecf7;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.65}
+main{max-width:720px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:18px;margin-top:28px}
+p,li{color:#c4cce0;font-size:15px}
+a{color:#8fa4ff}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.lang{border:1px solid #2a3555;background:#0d1426;color:#c9d3ea;border-radius:99px;padding:6px 14px;font-size:13px;cursor:pointer;font-family:inherit}
+.gov{border-inline-start:3px solid #5b7cfa;background:#0d1426;border-radius:8px;padding:10px 14px;margin:16px 0 4px}
+.gov p{margin:0;font-size:14px;color:#aab6d4}
+html[dir="rtl"] .en{display:none}
+html[dir="ltr"] .ar{display:none}
+html[dir="rtl"] .only-ltr{display:none}
+html[dir="ltr"] .only-rtl{display:none}
+[hidden]{display:none!important}
+html[dir="rtl"] body{font-family:system-ui,-apple-system,'Segoe UI','Noto Naskh Arabic',Tahoma,sans-serif}
+html[dir="rtl"] ul{padding-inline-start:20px}
+code{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em;background:#111a2e;border:1px solid #1e2a44;border-radius:4px;padding:0 4px}
+</style>
+<script>
+(function(){
+  var keys=["sx-lang","sx-lang"];
+  var q=new URLSearchParams(location.search).get('lang'), saved=null;
+  function fromKey(k){
+    try{
+      if(k && typeof k==='object' && k.json){
+        var raw=localStorage.getItem(k.json); if(!raw) return null;
+        var o=JSON.parse(raw); return o && o[k.field] ? String(o[k.field]) : null;
+      }
+      return localStorage.getItem(k);
+    }catch(e){ return null }
+  }
+  for(var i=0;i<keys.length;i++){ var v=fromKey(keys[i]); if(v){saved=v;break} }
+  if(!saved){ try{ saved=navigator.language||null }catch(e){} }
+  var ar = q ? q==='ar' : /^ar/i.test(saved||'');
+  function paint(){
+    var h=document.documentElement; h.lang=ar?'ar':'en'; h.dir=ar?'rtl':'ltr';
+    document.title=ar?"شروط استخدام IDENT":"IDENT terms of service";
+  }
+  paint();
+  window.__toggleLang=function(){
+    ar=!ar; paint();
+    try{ localStorage.setItem("sx-lang", ar?'ar':'en') }catch(e){}
+  };
+})();
+</script><style id="datum-frame-css">
+html[data-datum-embed] .top,html[data-datum-embed] .bar,html[data-datum-embed] main>nav{display:none!important}
+html[data-datum-embed] main{padding-top:18px}
+html[data-datum-theme="light"]{color-scheme:light}
+html[data-datum-theme="light"] body{background:#ffffff;color:#14161c}
+html[data-datum-theme="light"] h1,html[data-datum-theme="light"] h2,html[data-datum-theme="light"] h3,html[data-datum-theme="light"] strong{color:#14161c}
+html[data-datum-theme="light"] p,html[data-datum-theme="light"] li{color:#2b3040}
+html[data-datum-theme="light"] a{color:#2740c8}
+html[data-datum-theme="light"] #sub{color:#5b6376}
+html[data-datum-theme="light"] .lang,html[data-datum-theme="light"] #lang{background:#fff;color:#2b3040;border-color:#c9cfdd}
+html[data-datum-theme="light"] .gov{background:#f2f4fb;border-inline-start-color:#2740c8}
+html[data-datum-theme="light"] .gov p{color:#3a4157}
+html[data-datum-theme="light"] code{background:#f2f4fb;border-color:#d8ddea;color:#14161c}
+html[data-datum-theme="light"] hr{border-color:#e2e6ef}
+html[data-datum-theme="light"] footer{color:#5b6376}
+</style>
+<script>
+(function(){try{
+ var q=new URLSearchParams(location.search),h=document.documentElement;
+ var e=q.get("embed");
+ if(e==="1"||e==="true"||e==="yes") h.setAttribute("data-datum-embed","");
+ var t=(q.get("theme")||"").toLowerCase();
+ if(t==="light"||t==="dark") h.setAttribute("data-datum-theme",t);
+}catch(x){}})();
+</script>
+</head><body><main>
+<div class="top">
+  <span style="font-size:13px;color:#7d89a8">IDENT · DATUM</span>
+  <button class="lang" id="lg" type="button"><span class="only-ltr">العربية</span><span class="only-rtl">English</span></button>
+</div>
+<nav style="display:flex;gap:14px;font-size:13px;margin:0 0 18px"><a href="https://datum-legal.pages.dev/sentrix/privacy"><span class="only-ltr">Privacy</span><span class="only-rtl">الخصوصية</span></a><a href="https://datum-legal.pages.dev/sentrix/terms"><span class="only-ltr">Terms</span><span class="only-rtl">الشروط</span></a><a href="https://datum-legal.pages.dev/"><span class="only-ltr">All DATUM policies</span><span class="only-rtl">كل سياسات DATUM</span></a></nav>
+<section class="en" lang="en">
+<h1>IDENT terms of service</h1>
+<p>Last updated: 6 December 2026. Published by DATUM, operated by Abdelrahman Kotb.</p>
+<div class="gov"><p>The English version of this page governs. If the two versions ever differ, the English text applies.</p></div>
+<p>These terms cover your use of IDENT, the web console and the apps for Android, Windows and Linux.</p>
+<h2>The service</h2>
+<p>IDENT runs the steps you set up: you build a workflow, and IDENT runs it when you tell it to, on the schedule you set, or from a trigger you choose. You decide what each workflow does and which services it talks to.</p>
+<h2>Free of charge</h2>
+<p>IDENT is free. We do not take payment and we do not ask for card details. We apply usage limits to keep the service running for everyone, the app shows the current limits, and we may change them.</p>
+<h2>Your account</h2>
+<p>Keep your password to yourself and use an address you control. You are responsible for what happens under your account, including workflows that someone else runs after you give them access to a workspace.</p>
+<h2>Your content</h2>
+<p>What you build stays yours. We do not claim ownership of your workflows or your data. You are responsible for the content you put in and for what your workflows send to other services.</p>
+<h2>Acceptable use</h2>
+<p>Do not use IDENT to break the law, to attack or overload other systems, to send spam, or to reach into accounts that are not yours. Do not try to get around the limits or into other people's workspaces.</p>
+<h2>Services you connect</h2>
+<p>When a workflow uses Slack, Discord, an email provider or anything else, it uses the keys you add and that service's own terms apply. If a key is revoked or the service changes, the workflow stops working and that is between you and the service.</p>
+<h2>AI output</h2>
+<p>Automations written by the AI features can be wrong or incomplete. Read what it produced before you run it, especially anything that deletes data, sends messages or spends money.</p>
+<h2>Changes and availability</h2>
+<p>We may add, change or remove features, and we may pause the service for maintenance. If we stop offering IDENT, we will say so on the site and give you time to export your workflows.</p>
+<h2>No warranty</h2>
+<p>IDENT is provided as it is, free of charge, without warranties of any kind. We do not promise it will be uninterrupted or that every run will succeed, because it depends on your network, your browser and the services you connect.</p>
+<h2>Liability</h2>
+<p>To the extent the law allows, DATUM is not liable for indirect or consequential loss, lost data or lost profit arising from your use of IDENT. Keep your own backup of anything a workflow cannot rebuild.</p>
+<h2>Contact</h2>
+<p>Questions about these terms: aethontechgroup@gmail.com.</p>
+<h2>Usage limits</h2>
+<p>The app shows your current limits on your account page. We can change those limits, and when we do the app shows the new ones; we do not cut an account that is inside its limits without telling you first.</p>
+<h2>Governing law and who you are dealing with</h2>
+<p>These terms are between you and DATUM, operated by Abdelrahman Kotb. DATUM is not yet a registered company; when it becomes one, this paragraph changes to name it and no other part of these terms has to change. These terms are governed by the laws of the Arab Republic of Egypt, and a dispute that we cannot settle by talking is heard by the courts of Cairo.</p>
+<p><a href="https://sentrix.aethongroup.workers.dev/" target="_top">Back to IDENT</a> · <a href="mailto:aethontechgroup@gmail.com">aethontechgroup@gmail.com</a></p>
+</section>
+<section class="ar" lang="ar" dir="rtl">
+<h1>شروط استخدام IDENT</h1>
+<p>آخر تحديث: 6 ديسمبر 2026. منشورة بواسطة DATUM، يديرها عبدالرحمن قطب.</p>
+<div class="gov"><p>النسخة الإنجليزية من الصفحة دي هي المرجع. لو حصل اختلاف بين النسختين في أي وقت، النص الإنجليزي هو اللي بيتطبّق.</p></div>
+<p>الشروط دي بتنظم استخدامك لـ IDENT: الكونسول على الويب وتطبيقات أندرويد وويندوز ولينكس.</p>
+<h2>الخدمة</h2>
+<p>IDENT بينفّذ الخطوات اللي انت بتظبطها: بتبني سير عمل، وIDENT بيشغّله لما تقوله، أو في الميعاد اللي حددته، أو من مُشغّل انت اخترته. انت اللي بتقرر كل سير عمل بيعمل إيه وبيكلّم أنهي خدمات.</p>
+<h2>مجاني</h2>
+<p>IDENT مجاني. إحنا ما بناخدش فلوس وما بنطلبش بيانات كارت. فيه حدود استخدام عشان الخدمة تفضل شغالة للكل، والتطبيق بيوضّح الحدود الحالية، وممكن نغيّرها.</p>
+<h2>حسابك</h2>
+<p>خلي كلمة السر لنفسك واستخدم بريد بتملكه. انت مسؤول عن اللي بيحصل تحت حسابك، بما في ذلك سير العمل اللي حد تاني بيشغّله بعد ما تديه صلاحية على مساحة عمل.</p>
+<h2>المحتوى بتاعك</h2>
+<p>اللي بتبنيه بيفضل بتاعك. إحنا ما بنطالبش بملكية سير العمل ولا بياناتك. انت مسؤول عن المحتوى اللي بتدخله وعن اللي سير العمل بيبعته لخدمات تانية.</p>
+<h2>الاستخدام المقبول</h2>
+<p>ما تستخدمش IDENT في حاجة مخالفة للقانون، ولا لمهاجمة أو إغراق أنظمة تانية، ولا لبعث سبام، ولا للدخول على حسابات مش بتاعتك. وما تحاولش تتخطى الحدود ولا تدخل على مساحات عمل ناس تانية.</p>
+<h2>الخدمات اللي بتوصلها</h2>
+<p>لما سير عمل يستخدم Slack أو Discord أو مزوّد بريد أو أي حاجة تانية، بيستخدم المفاتيح اللي بتضيفها وشروط الخدمة دي هي اللي بتنطبق. لو المفتاح اتلغى أو الخدمة اتغيّرت، سير العمل بيقف، والموضوع ده بينك وبين الخدمة.</p>
+<h2>مخرجات الذكاء الاصطناعي</h2>
+<p>الأتمتة اللي بتكتبها ميزات الذكاء الاصطناعي ممكن تطلع غلط أو ناقصة. اقرا اللي كتبه قبل ما تشغّله، خصوصًا أي حاجة بتحذف بيانات أو بتبعت رسايل أو بتصرف فلوس.</p>
+<h2>التغييرات والتوفّر</h2>
+<p>ممكن نضيف أو نغيّر أو نشيل ميزات، وممكن نوقف الخدمة للصيانة. ولو وقفنا IDENT خالص، هنقول ده على الموقع وهنسيبلك وقت تصدّر سير العمل بتاعك.</p>
+<h2>من غير ضمان</h2>
+<p>IDENT متقدّم زي ما هو، مجانًا، من غير أي ضمانات. إحنا ما بنوعدش إنه هيشتغل من غير انقطاع ولا إن كل تشغيل هينجح، لأن ده بيعتمد على شبكتك ومتصفحك والخدمات اللي بتوصلها.</p>
+<h2>المسؤولية</h2>
+<p>في حدود اللي القانون بيسمح بيه، DATUM مش مسؤولة عن أي خسارة غير مباشرة أو تبعية، ولا عن ضياع بيانات أو أرباح بسبب استخدامك لـ IDENT. خلي عندك نسخة احتياطية لأي حاجة سير العمل مش قادر يعيد بناءها.</p>
+<h2>التواصل</h2>
+<p>أي سؤال عن الشروط دي: aethontechgroup@gmail.com.</p>
+<h2>حدود الاستخدام</h2>
+<p>التطبيق بيعرض حدودك الحالية في صفحة حسابك. إحنا ممكن نغيّر الحدود دي، ولما نغيّرها التطبيق بيعرض الجديدة، ومش بنقطع حساب لسه جوه حدوده من غير ما نقولك الأول.</p>
+<h2>القانون اللي بيحكم الاتفاق ومين الطرف التاني</h2>
+<p>الشروط دي بينك وبين DATUM، واللي يديرها عبدالرحمن قطب. DATUM لسه مش شركة مسجّلة، وأول ما تتسجّل هيتغيّر السطر ده بس عشان يذكر اسمها، ومش هيحتاج أي جزء تاني من الشروط يتغيّر. الشروط دي محكومة بقوانين جمهورية مصر العربية، وأي خلاف مش بنقدر نحلّه بالكلام بيتحكم فيه محاكم القاهرة.</p>
+<p><a href="https://sentrix.aethongroup.workers.dev/" target="_top">رجوع لـ IDENT</a> · <a href="mailto:aethontechgroup@gmail.com">aethontechgroup@gmail.com</a></p>
+</section>
+<script>document.getElementById('lg').onclick=function(){ window.__toggleLang(); };</script>
+<script>(function(){function sync(){var ar=document.documentElement.dir==="rtl";document.querySelectorAll(".en,.ar").forEach(function(el){el.hidden=(el.classList.contains("en")===ar)});}var mo=new MutationObserver(sync);mo.observe(document.documentElement,{attributes:true,attributeFilter:["dir"]});sync();})();</script></body></html>

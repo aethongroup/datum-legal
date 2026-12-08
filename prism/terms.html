@@ -1,0 +1,140 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PRISM terms</title>
+<style>
+body{margin:0;background:#070b16;color:#e8ecf7;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.65}
+main{max-width:720px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:18px;margin-top:28px}
+p,li{color:#c4cce0;font-size:15px}
+a{color:#8fa4ff}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.lang{border:1px solid #2a3555;background:#0d1426;color:#c9d3ea;border-radius:99px;padding:6px 14px;font-size:13px;cursor:pointer;font-family:inherit}
+.gov{border-inline-start:3px solid #5b7cfa;background:#0d1426;border-radius:8px;padding:10px 14px;margin:16px 0 4px}
+.gov p{margin:0;font-size:14px;color:#aab6d4}
+html[dir="rtl"] .en{display:none}
+html[dir="ltr"] .ar{display:none}
+html[dir="rtl"] .only-ltr{display:none}
+html[dir="ltr"] .only-rtl{display:none}
+[hidden]{display:none!important}
+html[dir="rtl"] body{font-family:system-ui,-apple-system,'Segoe UI','Noto Naskh Arabic',Tahoma,sans-serif}
+html[dir="rtl"] ul{padding-inline-start:20px}
+code{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em;background:#111a2e;border:1px solid #1e2a44;border-radius:4px;padding:0 4px}
+</style>
+<script>
+(function(){
+  var keys=["prism-lang","sx-lang"];
+  var q=new URLSearchParams(location.search).get('lang'), saved=null;
+  function fromKey(k){
+    try{
+      if(k && typeof k==='object' && k.json){
+        var raw=localStorage.getItem(k.json); if(!raw) return null;
+        var o=JSON.parse(raw); return o && o[k.field] ? String(o[k.field]) : null;
+      }
+      return localStorage.getItem(k);
+    }catch(e){ return null }
+  }
+  for(var i=0;i<keys.length;i++){ var v=fromKey(keys[i]); if(v){saved=v;break} }
+  if(!saved){ try{ saved=navigator.language||null }catch(e){} }
+  var ar = q ? q==='ar' : /^ar/i.test(saved||'');
+  function paint(){
+    var h=document.documentElement; h.lang=ar?'ar':'en'; h.dir=ar?'rtl':'ltr';
+    document.title=ar?"شروط استخدام PRISM":"PRISM terms of service";
+  }
+  paint();
+  window.__toggleLang=function(){
+    ar=!ar; paint();
+    try{ localStorage.setItem("prism-lang", ar?'ar':'en') }catch(e){}
+  };
+})();
+</script><style id="datum-frame-css">
+html[data-datum-embed] .top,html[data-datum-embed] .bar,html[data-datum-embed] main>nav{display:none!important}
+html[data-datum-embed] main{padding-top:18px}
+html[data-datum-theme="light"]{color-scheme:light}
+html[data-datum-theme="light"] body{background:#ffffff;color:#14161c}
+html[data-datum-theme="light"] h1,html[data-datum-theme="light"] h2,html[data-datum-theme="light"] h3,html[data-datum-theme="light"] strong{color:#14161c}
+html[data-datum-theme="light"] p,html[data-datum-theme="light"] li{color:#2b3040}
+html[data-datum-theme="light"] a{color:#2740c8}
+html[data-datum-theme="light"] #sub{color:#5b6376}
+html[data-datum-theme="light"] .lang,html[data-datum-theme="light"] #lang{background:#fff;color:#2b3040;border-color:#c9cfdd}
+html[data-datum-theme="light"] .gov{background:#f2f4fb;border-inline-start-color:#2740c8}
+html[data-datum-theme="light"] .gov p{color:#3a4157}
+html[data-datum-theme="light"] code{background:#f2f4fb;border-color:#d8ddea;color:#14161c}
+html[data-datum-theme="light"] hr{border-color:#e2e6ef}
+html[data-datum-theme="light"] footer{color:#5b6376}
+</style>
+<script>
+(function(){try{
+ var q=new URLSearchParams(location.search),h=document.documentElement;
+ var e=q.get("embed");
+ if(e==="1"||e==="true"||e==="yes") h.setAttribute("data-datum-embed","");
+ var t=(q.get("theme")||"").toLowerCase();
+ if(t==="light"||t==="dark") h.setAttribute("data-datum-theme",t);
+}catch(x){}})();
+</script>
+</head><body><main>
+<div class="top">
+  <span style="font-size:13px;color:#7d89a8">PRISM · DATUM</span>
+  <button class="lang" id="lg" type="button"><span class="only-ltr">العربية</span><span class="only-rtl">English</span></button>
+</div>
+<nav style="display:flex;gap:14px;font-size:13px;margin:0 0 18px"><a href="https://datum-legal.pages.dev/prism/privacy"><span class="only-ltr">Privacy</span><span class="only-rtl">الخصوصية</span></a><a href="https://datum-legal.pages.dev/prism/terms"><span class="only-ltr">Terms</span><span class="only-rtl">الشروط</span></a><a href="https://datum-legal.pages.dev/"><span class="only-ltr">All DATUM policies</span><span class="only-rtl">كل سياسات DATUM</span></a></nav>
+<section class="en" lang="en">
+<h1>PRISM terms of service</h1>
+<p>Last updated: 6 December 2026. Published by DATUM, operated by Abdelrahman Kotb.</p>
+<div class="gov"><p>The English version of this page governs. If the two versions ever differ, the English text applies.</p></div>
+<p>These terms cover your use of PRISM on the web and in its apps.</p>
+<h2>The service</h2>
+<p>PRISM edits video, photos and audio on your device: a timeline, keyframes, transitions, chroma key, effects, a photo studio and screen recording. What it produces depends on the media you give it.</p>
+<h2>Your media and your rights</h2>
+<p>You must have the right to edit and publish everything you put into PRISM: footage, music, photos and fonts. Exporting something does not make it yours, and responsibility for what you publish stays with you.</p>
+<p>Saving an export to your own Google Drive is a permission you grant to Google, on your Google account, for the files PRISM creates or the files you pick. Google's own terms cover that account. Declining the permission leaves the rest of PRISM working, and revoking it in your Google account takes the access away.</p>
+<h2>Built-in music and effects</h2>
+<p>PRISM ships sound effects, music styles and templates. You may use them inside the videos you make with PRISM; you may not redistribute them on their own as a library.</p>
+<h2>Free of charge</h2>
+<p>PRISM is free and we do not take payment.</p>
+<h2>Acceptable use</h2>
+<p>Do not use PRISM to make or publish content that breaks the law, harms people, or uses someone else's work without permission.</p>
+<h2>Keep your own backup</h2>
+<p>Your projects live in your browser's storage on your device. Clearing site data, changing browser or uninstalling the app can remove them, so export anything you cannot lose.</p>
+<h2>No warranty</h2>
+<p>PRISM is provided as it is, free of charge, without warranties of any kind. Rendering time and export quality depend on your device.</p>
+<h2>Liability</h2>
+<p>To the extent the law allows, DATUM is not liable for lost media, lost projects or loss arising from your use of PRISM.</p>
+<h2>Contact</h2>
+<p>Questions about these terms: aethontechgroup@gmail.com.</p>
+<h2>Music, sound effects and templates included with PRISM</h2>
+<p>Music, sound effects and templates that come with PRISM may be used in the videos you make with PRISM, including videos you publish commercially. They may not be taken out of PRISM and redistributed or sold as standalone assets.</p>
+<h2>Governing law and who you are dealing with</h2>
+<p>These terms are between you and DATUM, operated by Abdelrahman Kotb. DATUM is not yet a registered company; when it becomes one, this paragraph changes to name it and no other part of these terms has to change. These terms are governed by the laws of the Arab Republic of Egypt, and a dispute that we cannot settle by talking is heard by the courts of Cairo.</p>
+<p><a href="https://prism-axd.pages.dev/" target="_top">Back to PRISM</a> · <a href="mailto:aethontechgroup@gmail.com">aethontechgroup@gmail.com</a></p>
+</section>
+<section class="ar" lang="ar" dir="rtl">
+<h1>شروط استخدام PRISM</h1>
+<p>آخر تحديث: 6 ديسمبر 2026. منشورة بواسطة DATUM، يديرها عبدالرحمن قطب.</p>
+<div class="gov"><p>النسخة الإنجليزية من الصفحة دي هي المرجع. لو حصل اختلاف بين النسختين في أي وقت، النص الإنجليزي هو اللي بيتطبّق.</p></div>
+<p>الشروط دي بتنظم استخدامك لـ PRISM على الويب وفي تطبيقاته.</p>
+<h2>الخدمة</h2>
+<p>PRISM بيعدّل فيديو وصور وصوت على جهازك: تايم لاين، وكي فريمز، وانتقالات، وكروما كي، ومؤثرات، واستوديو صور، وتسجيل شاشة. واللي بيطلعه بيعتمد على الوسائط اللي بتديها له.</p>
+<h2>وسائطك وحقوقك</h2>
+<p>لازم يكون من حقك تعدّل وتنشر كل حاجة بتحطها في PRISM: فيديو، ومزيكا، وصور، وخطوط. التصدير ما بيخلّيش الحاجة بتاعتك، والمسؤولية عن اللي بتنشره بتفضل عليك.</p>
+<p>حفظ التصدير على جوجل درايف بتاعك صلاحية بتديها لجوجل، على حساب جوجل بتاعك، للملفات اللي PRISM بيعملها أو الملفات اللي إنت بتختارها. وشروط جوجل نفسها هي اللي بتحكم الحساب ده. لو رفضت الصلاحية، باقي PRISM بيفضل شغال، ولو لغيتها من حساب جوجل، الوصول بيتشال.</p>
+<h2>المزيكا والمؤثرات الجاهزة</h2>
+<p>PRISM فيه مؤثرات صوتية وأنماط مزيكا وقوالب. تقدر تستخدمها في الفيديوهات اللي بتعملها بـ PRISM؛ وما ينفعش تعيد توزيعها لوحدها كـ library.</p>
+<h2>مجاني</h2>
+<p>PRISM مجاني وإحنا ما بناخدش فلوس.</p>
+<h2>الاستخدام المقبول</h2>
+<p>ما تستخدمش PRISM في عمل أو نشر محتوى مخالف للقانون، أو بيأذي ناس، أو بيستخدم شغل حد تاني من غير إذن.</p>
+<h2>خلي عندك نسخة احتياطية</h2>
+<p>مشاريعك عايشة في تخزين المتصفح على جهازك. مسح بيانات الموقع أو تغيير المتصفح أو شيل التطبيق ممكن يشيلها، فصدّر أي حاجة مش قادر تخسرها.</p>
+<h2>من غير ضمان</h2>
+<p>PRISM متقدّم زي ما هو، مجانًا، من غير أي ضمانات. وقت الرندر وجودة التصدير بيعتمدوا على جهازك.</p>
+<h2>المسؤولية</h2>
+<p>في حدود اللي القانون بيسمح بيه، DATUM مش مسؤولة عن ضياع وسائط أو مشاريع أو أي خسارة من استخدامك لـ PRISM.</p>
+<h2>التواصل</h2>
+<p>أي سؤال عن الشروط دي: aethontechgroup@gmail.com.</p>
+<h2>الموسيقى والمؤثرات والقوالب اللي جوه PRISM</h2>
+<p>الموسيقى والمؤثرات والقوالب اللي بتيجي مع PRISM ممكن تستخدمها في الفيديوهات اللي بتعملها بـ PRISM، بما فيها فيديوهات بتنشرها بشكل تجاري. مش مسموح تطلّعها من PRISM وتوزّعها أو تبيعها لوحدها.</p>
+<h2>القانون اللي بيحكم الاتفاق ومين الطرف التاني</h2>
+<p>الشروط دي بينك وبين DATUM، واللي يديرها عبدالرحمن قطب. DATUM لسه مش شركة مسجّلة، وأول ما تتسجّل هيتغيّر السطر ده بس عشان يذكر اسمها، ومش هيحتاج أي جزء تاني من الشروط يتغيّر. الشروط دي محكومة بقوانين جمهورية مصر العربية، وأي خلاف مش بنقدر نحلّه بالكلام بيتحكم فيه محاكم القاهرة.</p>
+<p><a href="https://prism-axd.pages.dev/" target="_top">رجوع لـ PRISM</a> · <a href="mailto:aethontechgroup@gmail.com">aethontechgroup@gmail.com</a></p>
+</section>
+<script>document.getElementById('lg').onclick=function(){ window.__toggleLang(); };</script>
+<script>(function(){function sync(){var ar=document.documentElement.dir==="rtl";document.querySelectorAll(".en,.ar").forEach(function(el){el.hidden=(el.classList.contains("en")===ar)});}var mo=new MutationObserver(sync);mo.observe(document.documentElement,{attributes:true,attributeFilter:["dir"]});sync();})();</script></body></html>

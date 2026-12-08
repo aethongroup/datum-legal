@@ -1,0 +1,94 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DATUM legal</title>
+<style>
+:root{color-scheme:dark}
+body{margin:0;background:#08090c;color:#e8eaf0;font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:560px;margin:0 auto;padding:48px 20px 64px}
+h1{font-size:15px;letter-spacing:.28em;text-transform:uppercase;font-weight:600;color:#8f95a6;margin:0}
+h2{font-size:19px;font-weight:600;margin:0 0 10px}
+section{margin:0 0 30px}
+ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+a{display:inline-block;padding:7px 13px;border:1px solid #23262f;border-radius:8px;color:#dfe3ec;text-decoration:none;font-size:14px}
+a:hover,a:focus{border-color:#4a5164;color:#fff}
+footer{margin-top:40px;font-size:12px;letter-spacing:.12em;opacity:.5}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 10px}
+#sub{margin:0 0 36px;font-size:13px;color:#8f95a6;letter-spacing:0}
+#lang{font:inherit;font-size:12px;letter-spacing:.06em;background:transparent;color:#8f95a6;border:1px solid #23262f;border-radius:999px;padding:5px 12px;cursor:pointer}
+#lang:hover,#lang:focus{border-color:#4a5164;color:#fff}
+.only-rtl{display:none}
+html[dir="rtl"] .only-rtl{display:inline}
+html[dir="rtl"] .only-ltr{display:none}
+html[dir="rtl"] body{font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",system-ui,sans-serif}
+[hidden]{display:none!important}
+</style>
+<script>
+(function(){
+ var q=null,s=null;
+ try{q=new URLSearchParams(location.search).get("lang")}catch(e){}
+ try{s=localStorage.getItem("sx-lang")}catch(e){}
+ var ar = q ? String(q).toLowerCase().indexOf("ar")===0 : s==="ar";
+ function apply(a){
+  var h=document.documentElement;
+  h.setAttribute("lang", a?"ar":"en");
+  h.setAttribute("dir", a?"rtl":"ltr");
+  document.title = a?"سياسات DATUM":"DATUM legal";
+  var sub=document.getElementById("sub");
+  if(sub) sub.textContent = a?"سياسات الخصوصية والشروط لكل برنامج من برامج DATUM":"Privacy policies and terms for every DATUM product";
+  var f=document.getElementById("foot");
+  if(f) f.textContent = a?"بواسطة DATUM":"by DATUM";
+  var b=document.getElementById("lang");
+  if(b){ b.textContent = a?"English":"العربية"; b.setAttribute("aria-label", a?"التبديل إلى الإنجليزية":"Switch to Arabic"); }
+  var links=document.querySelectorAll("a[data-path]");
+  for(var i=0;i<links.length;i++){ links[i].setAttribute("href", links[i].getAttribute("data-path") + (a?"?lang=ar":"")); }
+ }
+ apply(ar);
+ function wire(){
+  apply(ar);
+  var b=document.getElementById("lang");
+  if(b) b.addEventListener("click", function(){
+   ar=!ar;
+   try{localStorage.setItem("sx-lang", ar?"ar":"en")}catch(e){}
+   apply(ar);
+  });
+ }
+ if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", wire); else wire();
+})();
+</script>
+<style id="datum-frame-css">
+html[data-datum-embed] .top,html[data-datum-embed] .bar,html[data-datum-embed] main>nav{display:none!important}
+html[data-datum-embed] main{padding-top:18px}
+html[data-datum-theme="light"]{color-scheme:light}
+html[data-datum-theme="light"] body{background:#ffffff;color:#14161c}
+html[data-datum-theme="light"] h1,html[data-datum-theme="light"] h2,html[data-datum-theme="light"] h3,html[data-datum-theme="light"] strong{color:#14161c}
+html[data-datum-theme="light"] p,html[data-datum-theme="light"] li{color:#2b3040}
+html[data-datum-theme="light"] a{color:#2740c8}
+html[data-datum-theme="light"] #sub{color:#5b6376}
+html[data-datum-theme="light"] .lang,html[data-datum-theme="light"] #lang{background:#fff;color:#2b3040;border-color:#c9cfdd}
+html[data-datum-theme="light"] .gov{background:#f2f4fb;border-inline-start-color:#2740c8}
+html[data-datum-theme="light"] .gov p{color:#3a4157}
+html[data-datum-theme="light"] code{background:#f2f4fb;border-color:#d8ddea;color:#14161c}
+html[data-datum-theme="light"] hr{border-color:#e2e6ef}
+html[data-datum-theme="light"] footer{color:#5b6376}
+</style>
+<script>
+(function(){try{
+ var q=new URLSearchParams(location.search),h=document.documentElement;
+ var e=q.get("embed");
+ if(e==="1"||e==="true"||e==="yes") h.setAttribute("data-datum-embed","");
+ var t=(q.get("theme")||"").toLowerCase();
+ if(t==="light"||t==="dark") h.setAttribute("data-datum-theme",t);
+}catch(x){}})();
+</script>
+</head><body><main>
+<div class="bar"><h1>DATUM</h1><button id="lang" type="button" aria-label="Switch to English">العربية</button></div>
+<p id="sub">Privacy policies and terms for every DATUM product</p>
+<section><h2>IDENT</h2><ul><li><a data-path="/sentrix/privacy" href="/sentrix/privacy"><span class="only-ltr">Privacy policy</span><span class="only-rtl">الخصوصية</span></a></li><li><a data-path="/sentrix/terms" href="/sentrix/terms"><span class="only-ltr">Terms</span><span class="only-rtl">الشروط</span></a></li></ul></section>
+<section><h2>Lucid</h2><ul><li><a data-path="/lucid/privacy" href="/lucid/privacy"><span class="only-ltr">Privacy policy</span><span class="only-rtl">الخصوصية</span></a></li><li><a data-path="/lucid/terms" href="/lucid/terms"><span class="only-ltr">Terms</span><span class="only-rtl">الشروط</span></a></li></ul></section>
+<section><h2>Eon</h2><ul><li><a data-path="/eon/privacy" href="/eon/privacy"><span class="only-ltr">Privacy policy</span><span class="only-rtl">الخصوصية</span></a></li><li><a data-path="/eon/terms" href="/eon/terms"><span class="only-ltr">Terms</span><span class="only-rtl">الشروط</span></a></li></ul></section>
+<section><h2>Cortex</h2><ul><li><a data-path="/cortex/privacy" href="/cortex/privacy"><span class="only-ltr">Privacy policy</span><span class="only-rtl">الخصوصية</span></a></li><li><a data-path="/cortex/terms" href="/cortex/terms"><span class="only-ltr">Terms</span><span class="only-rtl">الشروط</span></a></li></ul></section>
+<section><h2>Prism</h2><ul><li><a data-path="/prism/privacy" href="/prism/privacy"><span class="only-ltr">Privacy policy</span><span class="only-rtl">الخصوصية</span></a></li><li><a data-path="/prism/terms" href="/prism/terms"><span class="only-ltr">Terms</span><span class="only-rtl">الشروط</span></a></li></ul></section>
+<section><h2>Forge</h2><ul><li><a data-path="/forge/privacy" href="/forge/privacy"><span class="only-ltr">Privacy policy</span><span class="only-rtl">الخصوصية</span></a></li><li><a data-path="/forge/terms" href="/forge/terms"><span class="only-ltr">Terms</span><span class="only-rtl">الشروط</span></a></li></ul></section>
+<section><h2>Redline</h2><ul><li><a data-path="/redline/privacy" href="/redline/privacy"><span class="only-ltr">Privacy policy</span><span class="only-rtl">الخصوصية</span></a></li><li><a data-path="/redline/terms" href="/redline/terms"><span class="only-ltr">Terms</span><span class="only-rtl">الشروط</span></a></li></ul></section>
+<section><h2>Orion</h2><ul><li><a data-path="/orion/privacy" href="/orion/privacy"><span class="only-ltr">Privacy policy</span><span class="only-rtl">الخصوصية</span></a></li><li><a data-path="/orion/terms" href="/orion/terms"><span class="only-ltr">Terms</span><span class="only-rtl">الشروط</span></a></li></ul></section>
+<section><h2><span class="only-ltr">Al-Mahdi yard app</span><span class="only-rtl">تطبيق تشوينة المهدي</span></h2><ul><li><a data-path="/mahdy/privacy" href="/mahdy/privacy"><span class="only-ltr">Privacy policy</span><span class="only-rtl">الخصوصية</span></a></li><li><a data-path="/mahdy/terms" href="/mahdy/terms"><span class="only-ltr">Terms</span><span class="only-rtl">الشروط</span></a></li></ul></section>
+<section><h2>DATUM site</h2><ul><li><a data-path="/datum-site/privacy" href="/datum-site/privacy"><span class="only-ltr">Privacy policy</span><span class="only-rtl">الخصوصية</span></a></li><li><a data-path="/datum-site/terms" href="/datum-site/terms"><span class="only-ltr">Terms</span><span class="only-rtl">الشروط</span></a></li></ul></section>
+<footer id="foot">by DATUM</footer></main></body></html>

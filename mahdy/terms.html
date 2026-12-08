@@ -1,0 +1,134 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Al-Mahdi yard app terms</title>
+<style>
+body{margin:0;background:#070b16;color:#e8ecf7;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.65}
+main{max-width:720px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:18px;margin-top:28px}
+p,li{color:#c4cce0;font-size:15px}
+a{color:#8fa4ff}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.lang{border:1px solid #2a3555;background:#0d1426;color:#c9d3ea;border-radius:99px;padding:6px 14px;font-size:13px;cursor:pointer;font-family:inherit}
+.gov{border-inline-start:3px solid #5b7cfa;background:#0d1426;border-radius:8px;padding:10px 14px;margin:16px 0 4px}
+.gov p{margin:0;font-size:14px;color:#aab6d4}
+html[dir="rtl"] .en{display:none}
+html[dir="ltr"] .ar{display:none}
+html[dir="rtl"] .only-ltr{display:none}
+html[dir="ltr"] .only-rtl{display:none}
+[hidden]{display:none!important}
+html[dir="rtl"] body{font-family:system-ui,-apple-system,'Segoe UI','Noto Naskh Arabic',Tahoma,sans-serif}
+html[dir="rtl"] ul{padding-inline-start:20px}
+code{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em;background:#111a2e;border:1px solid #1e2a44;border-radius:4px;padding:0 4px}
+</style>
+<script>
+(function(){
+  var keys=["sx-lang","prism-lang","omni.lang","forge-tl","redline-tl","lang"];
+  var q=new URLSearchParams(location.search).get('lang'), saved=null;
+  function fromKey(k){
+    try{
+      if(k && typeof k==='object' && k.json){
+        var raw=localStorage.getItem(k.json); if(!raw) return null;
+        var o=JSON.parse(raw); return o && o[k.field] ? String(o[k.field]) : null;
+      }
+      return localStorage.getItem(k);
+    }catch(e){ return null }
+  }
+  for(var i=0;i<keys.length;i++){ var v=fromKey(keys[i]); if(v){saved=v;break} }
+  if(!saved){ try{ saved=navigator.language||null }catch(e){} }
+  var ar = q ? q==='ar' : /^ar/i.test(saved||'');
+  function paint(){
+    var h=document.documentElement; h.lang=ar?'ar':'en'; h.dir=ar?'rtl':'ltr';
+    document.title=ar?"شروط استخدام تطبيق تشوينة المهدي":"Al-Mahdi yard app terms of service";
+  }
+  paint();
+  window.__toggleLang=function(){
+    ar=!ar; paint();
+    try{ localStorage.setItem("sx-lang", ar?'ar':'en') }catch(e){}
+  };
+})();
+</script><style id="datum-frame-css">
+html[data-datum-embed] .top,html[data-datum-embed] .bar,html[data-datum-embed] main>nav{display:none!important}
+html[data-datum-embed] main{padding-top:18px}
+html[data-datum-theme="light"]{color-scheme:light}
+html[data-datum-theme="light"] body{background:#ffffff;color:#14161c}
+html[data-datum-theme="light"] h1,html[data-datum-theme="light"] h2,html[data-datum-theme="light"] h3,html[data-datum-theme="light"] strong{color:#14161c}
+html[data-datum-theme="light"] p,html[data-datum-theme="light"] li{color:#2b3040}
+html[data-datum-theme="light"] a{color:#2740c8}
+html[data-datum-theme="light"] #sub{color:#5b6376}
+html[data-datum-theme="light"] .lang,html[data-datum-theme="light"] #lang{background:#fff;color:#2b3040;border-color:#c9cfdd}
+html[data-datum-theme="light"] .gov{background:#f2f4fb;border-inline-start-color:#2740c8}
+html[data-datum-theme="light"] .gov p{color:#3a4157}
+html[data-datum-theme="light"] code{background:#f2f4fb;border-color:#d8ddea;color:#14161c}
+html[data-datum-theme="light"] hr{border-color:#e2e6ef}
+html[data-datum-theme="light"] footer{color:#5b6376}
+</style>
+<script>
+(function(){try{
+ var q=new URLSearchParams(location.search),h=document.documentElement;
+ var e=q.get("embed");
+ if(e==="1"||e==="true"||e==="yes") h.setAttribute("data-datum-embed","");
+ var t=(q.get("theme")||"").toLowerCase();
+ if(t==="light"||t==="dark") h.setAttribute("data-datum-theme",t);
+}catch(x){}})();
+</script>
+</head><body><main>
+<div class="top">
+  <span style="font-size:13px;color:#7d89a8">Al-Mahdi yard app · DATUM</span>
+  <button class="lang" id="lg" type="button"><span class="only-ltr">العربية</span><span class="only-rtl">English</span></button>
+</div>
+<nav style="display:flex;gap:14px;font-size:13px;margin:0 0 18px"><a href="https://datum-legal.pages.dev/mahdy/privacy"><span class="only-ltr">Privacy</span><span class="only-rtl">الخصوصية</span></a><a href="https://datum-legal.pages.dev/mahdy/terms"><span class="only-ltr">Terms</span><span class="only-rtl">الشروط</span></a><a href="https://datum-legal.pages.dev/"><span class="only-ltr">All DATUM policies</span><span class="only-rtl">كل سياسات DATUM</span></a></nav>
+<section class="en" lang="en">
+<h1>Al-Mahdi yard app terms of service</h1>
+<p>Last updated: 6 December 2026. Published by DATUM, operated by Abdelrahman Kotb.</p>
+<div class="gov"><p>The English version of this page governs. If the two versions ever differ, the English text applies.</p></div>
+<p>These terms cover the use of the Al-Mahdi app by the yard and the people who work in it.</p>
+<h2>The service</h2>
+<p>The app records what happens in the yard: what comes in, what is sold, what is paid and what is owed. It is a record-keeping tool; it does not move money and it does not replace the yard's own books.</p>
+<h2>Accounts and roles</h2>
+<p>The manager decides who gets a manager or worker account. Each person uses their own account and keeps their password to themselves. Actions taken under an account are attributed to it in the activity log.</p>
+<h2>Your data</h2>
+<p>The yard's records are the yard's. We keep them for the yard and do not sell them or use them for advertising. Keep your own backup of anything you cannot afford to lose.</p>
+<h2>Reading prices from photos</h2>
+<p>The photo reader can misread a name, a price or a quantity. Check the values before you approve a record, because an approved record is what the yard reports.</p>
+<h2>Free of charge</h2>
+<p>The app is free and we do not take payment from the yard or from the workers.</p>
+<h2>Acceptable use</h2>
+<p>Do not share an account between people, do not enter records you know to be false, and do not use the app to hide stock or money.</p>
+<h2>No warranty</h2>
+<p>The app is provided as it is, free of charge, without warranties of any kind. It depends on a connection and on a phone that works.</p>
+<h2>Liability</h2>
+<p>To the extent the law allows, DATUM is not liable for losses in the yard's business, including stock or money differences, arising from use of the app.</p>
+<h2>Contact</h2>
+<p>Questions about these terms: aethontechgroup@gmail.com.</p>
+<h2>Governing law and who you are dealing with</h2>
+<p>These terms are between you and DATUM, operated by Abdelrahman Kotb. DATUM is not yet a registered company; when it becomes one, this paragraph changes to name it and no other part of these terms has to change. These terms are governed by the laws of the Arab Republic of Egypt, and a dispute that we cannot settle by talking is heard by the courts of Cairo.</p>
+<p><a href="https://almahdy-store.pages.dev/" target="_top">Back to Al-Mahdi yard app</a> · <a href="mailto:aethontechgroup@gmail.com">aethontechgroup@gmail.com</a></p>
+</section>
+<section class="ar" lang="ar" dir="rtl">
+<h1>شروط استخدام تطبيق تشوينة المهدي</h1>
+<p>آخر تحديث: 6 ديسمبر 2026. منشورة بواسطة DATUM، يديرها عبدالرحمن قطب.</p>
+<div class="gov"><p>النسخة الإنجليزية من الصفحة دي هي المرجع. لو حصل اختلاف بين النسختين في أي وقت، النص الإنجليزي هو اللي بيتطبّق.</p></div>
+<p>الشروط دي بتنظم استخدام تطبيق المهدي من التشوينة والناس اللي بتشتغل فيها.</p>
+<h2>الخدمة</h2>
+<p>التطبيق بيسجّل اللي بيحصل في التشوينة: اللي داخل، واللي اتباع، واللي اتدفع، واللي فاضل. هو أداة تسجيل؛ ما بينقلش فلوس وما بيغنيش عن دفاتر التشوينة.</p>
+<h2>الحسابات والصلاحيات</h2>
+<p>المدير هو اللي بيقرر مين ياخد حساب مدير أو عامل. كل واحد بيستخدم حسابه وبيخلي كلمة السر لنفسه. وأي حركة بتتعمل بحساب بتتسجّل باسمه في سجل الحركة.</p>
+<h2>بياناتك</h2>
+<p>سجلات التشوينة بتاعة التشوينة. إحنا بنحفظها للتشوينة وما بنبيعهاش ولا بنستخدمها في إعلانات. خلي عندك نسخة احتياطية لأي حاجة مش قادر تخسرها.</p>
+<h2>قراءة الأسعار من الصور</h2>
+<p>قارئ الصور ممكن يقرا اسم أو سعر أو كمية غلط. راجع الأرقام قبل ما توافق على السجل، لأن السجل الموافق عليه هو اللي التشوينة بتتحاسب عليه.</p>
+<h2>مجاني</h2>
+<p>التطبيق مجاني وإحنا ما بناخدش فلوس من التشوينة ولا من العمال.</p>
+<h2>الاستخدام المقبول</h2>
+<p>ما تشاركش حساب بين أكتر من واحد، وما تدخّلش سجلات انت عارف إنها غلط، وما تستخدمش التطبيق في إخفاء مخزون أو فلوس.</p>
+<h2>من غير ضمان</h2>
+<p>التطبيق متقدّم زي ما هو، مجانًا، من غير أي ضمانات. بيعتمد على نت وعلى موبايل شغال.</p>
+<h2>المسؤولية</h2>
+<p>في حدود اللي القانون بيسمح بيه، DATUM مش مسؤولة عن خسائر في شغل التشوينة، بما في ذلك فروق مخزون أو فلوس، ناتجة عن استخدام التطبيق.</p>
+<h2>التواصل</h2>
+<p>أي سؤال عن الشروط دي: aethontechgroup@gmail.com.</p>
+<h2>القانون اللي بيحكم الاتفاق ومين الطرف التاني</h2>
+<p>الشروط دي بينك وبين DATUM، واللي يديرها عبدالرحمن قطب. DATUM لسه مش شركة مسجّلة، وأول ما تتسجّل هيتغيّر السطر ده بس عشان يذكر اسمها، ومش هيحتاج أي جزء تاني من الشروط يتغيّر. الشروط دي محكومة بقوانين جمهورية مصر العربية، وأي خلاف مش بنقدر نحلّه بالكلام بيتحكم فيه محاكم القاهرة.</p>
+<p><a href="https://almahdy-store.pages.dev/" target="_top">رجوع لـ Al-Mahdi yard app</a> · <a href="mailto:aethontechgroup@gmail.com">aethontechgroup@gmail.com</a></p>
+</section>
+<script>document.getElementById('lg').onclick=function(){ window.__toggleLang(); };</script>
+<script>(function(){function sync(){var ar=document.documentElement.dir==="rtl";document.querySelectorAll(".en,.ar").forEach(function(el){el.hidden=(el.classList.contains("en")===ar)});}var mo=new MutationObserver(sync);mo.observe(document.documentElement,{attributes:true,attributeFilter:["dir"]});sync();})();</script></body></html>

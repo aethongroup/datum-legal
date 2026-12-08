@@ -1,0 +1,146 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EON terms</title>
+<style>
+body{margin:0;background:#070b16;color:#e8ecf7;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.65}
+main{max-width:720px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:18px;margin-top:28px}
+p,li{color:#c4cce0;font-size:15px}
+a{color:#8fa4ff}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.lang{border:1px solid #2a3555;background:#0d1426;color:#c9d3ea;border-radius:99px;padding:6px 14px;font-size:13px;cursor:pointer;font-family:inherit}
+.gov{border-inline-start:3px solid #5b7cfa;background:#0d1426;border-radius:8px;padding:10px 14px;margin:16px 0 4px}
+.gov p{margin:0;font-size:14px;color:#aab6d4}
+html[dir="rtl"] .en{display:none}
+html[dir="ltr"] .ar{display:none}
+html[dir="rtl"] .only-ltr{display:none}
+html[dir="ltr"] .only-rtl{display:none}
+[hidden]{display:none!important}
+html[dir="rtl"] body{font-family:system-ui,-apple-system,'Segoe UI','Noto Naskh Arabic',Tahoma,sans-serif}
+html[dir="rtl"] ul{padding-inline-start:20px}
+code{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em;background:#111a2e;border:1px solid #1e2a44;border-radius:4px;padding:0 4px}
+</style>
+<script>
+(function(){
+  var keys=["eon_lang","sx-lang"];
+  var q=new URLSearchParams(location.search).get('lang'), saved=null;
+  function fromKey(k){
+    try{
+      if(k && typeof k==='object' && k.json){
+        var raw=localStorage.getItem(k.json); if(!raw) return null;
+        var o=JSON.parse(raw); return o && o[k.field] ? String(o[k.field]) : null;
+      }
+      return localStorage.getItem(k);
+    }catch(e){ return null }
+  }
+  for(var i=0;i<keys.length;i++){ var v=fromKey(keys[i]); if(v){saved=v;break} }
+  if(!saved){ try{ saved=navigator.language||null }catch(e){} }
+  var ar = q ? q==='ar' : /^ar/i.test(saved||'');
+  function paint(){
+    var h=document.documentElement; h.lang=ar?'ar':'en'; h.dir=ar?'rtl':'ltr';
+    document.title=ar?"شروط استخدام EON":"EON terms of service";
+  }
+  paint();
+  window.__toggleLang=function(){
+    ar=!ar; paint();
+    try{ localStorage.setItem("eon_lang", ar?'ar':'en') }catch(e){}
+  };
+})();
+</script><style id="datum-frame-css">
+html[data-datum-embed] .top,html[data-datum-embed] .bar,html[data-datum-embed] main>nav{display:none!important}
+html[data-datum-embed] main{padding-top:18px}
+html[data-datum-theme="light"]{color-scheme:light}
+html[data-datum-theme="light"] body{background:#ffffff;color:#14161c}
+html[data-datum-theme="light"] h1,html[data-datum-theme="light"] h2,html[data-datum-theme="light"] h3,html[data-datum-theme="light"] strong{color:#14161c}
+html[data-datum-theme="light"] p,html[data-datum-theme="light"] li{color:#2b3040}
+html[data-datum-theme="light"] a{color:#2740c8}
+html[data-datum-theme="light"] #sub{color:#5b6376}
+html[data-datum-theme="light"] .lang,html[data-datum-theme="light"] #lang{background:#fff;color:#2b3040;border-color:#c9cfdd}
+html[data-datum-theme="light"] .gov{background:#f2f4fb;border-inline-start-color:#2740c8}
+html[data-datum-theme="light"] .gov p{color:#3a4157}
+html[data-datum-theme="light"] code{background:#f2f4fb;border-color:#d8ddea;color:#14161c}
+html[data-datum-theme="light"] hr{border-color:#e2e6ef}
+html[data-datum-theme="light"] footer{color:#5b6376}
+</style>
+<script>
+(function(){try{
+ var q=new URLSearchParams(location.search),h=document.documentElement;
+ var e=q.get("embed");
+ if(e==="1"||e==="true"||e==="yes") h.setAttribute("data-datum-embed","");
+ var t=(q.get("theme")||"").toLowerCase();
+ if(t==="light"||t==="dark") h.setAttribute("data-datum-theme",t);
+}catch(x){}})();
+</script>
+</head><body><main>
+<div class="top">
+  <span style="font-size:13px;color:#7d89a8">EON · DATUM</span>
+  <button class="lang" id="lg" type="button"><span class="only-ltr">العربية</span><span class="only-rtl">English</span></button>
+</div>
+<nav style="display:flex;gap:14px;font-size:13px;margin:0 0 18px"><a href="https://datum-legal.pages.dev/eon/privacy"><span class="only-ltr">Privacy</span><span class="only-rtl">الخصوصية</span></a><a href="https://datum-legal.pages.dev/eon/terms"><span class="only-ltr">Terms</span><span class="only-rtl">الشروط</span></a><a href="https://datum-legal.pages.dev/"><span class="only-ltr">All DATUM policies</span><span class="only-rtl">كل سياسات DATUM</span></a></nav>
+<section class="en" lang="en">
+<h1>EON terms of service</h1>
+<p>Last updated: 6 December 2026. Published by DATUM, operated by Abdelrahman Kotb.</p>
+<div class="gov"><p>The English version of this page governs. If the two versions ever differ, the English text applies.</p></div>
+<p>These terms cover your use of EON on the web and in its apps.</p>
+<h2>The service</h2>
+<p>EON gives you entities that hold an identity, a memory and relations, and lets you connect them to other people through federation. What an entity says and does is driven by what you give it and by the AI service behind it.</p>
+<h2>Free of charge, with limits</h2>
+<p>EON is free and we do not take payment. Signed-in accounts get a higher daily message limit than visitors. The app shows the limit that applies to you and we may change it.</p>
+<h2>Your entities</h2>
+<p>You decide what your entities are, what they say and who they connect to. You are responsible for what they publish and send, including anything that reaches another person's node through federation.</p>
+<h2>Federation with other people</h2>
+<p>When you connect to someone, messages travel between your entities and theirs. Only connect to people you are willing to exchange messages with, and do not use federation to spam, to flood someone's node, or to reach a node you were not invited to.</p>
+<h2>Your content</h2>
+<p>What you create stays yours. We do not claim ownership of your entities or their messages. You are responsible for having the right to use anything you feed them.</p>
+<h2>Marketplace</h2>
+<p>Entities you list on the marketplace can be installed by other people. Do not list anything you do not have the right to share, and do not list something that would break the law if other people used it.</p>
+<h2>AI output</h2>
+<p>What an entity says is generated and can be wrong. Check anything that matters before you act on it, especially if an entity is speaking to someone else on your behalf.</p>
+<h2>Changes and availability</h2>
+<p>We may change EON, its limits or its features, and we may pause it. If we stop offering it, we will say so on the site.</p>
+<h2>No warranty</h2>
+<p>EON is provided as it is, free of charge, without warranties of any kind.</p>
+<h2>Liability</h2>
+<p>To the extent the law allows, DATUM is not liable for loss arising from your use of EON, from what your entities send, or from messages you receive through federation.</p>
+<h2>Contact</h2>
+<p>Questions about these terms: aethontechgroup@gmail.com.</p>
+<h2>Marketplace listings and who owns an entity</h2>
+<p>An entity you build is yours. When you install someone else's entity you get a copy to use, not ownership of it, and the person who published it keeps theirs. Listings are published as their author submitted them; we look at one when someone reports it, and we may remove it.</p>
+<h2>Governing law and who you are dealing with</h2>
+<p>These terms are between you and DATUM, operated by Abdelrahman Kotb. DATUM is not yet a registered company; when it becomes one, this paragraph changes to name it and no other part of these terms has to change. These terms are governed by the laws of the Arab Republic of Egypt, and a dispute that we cannot settle by talking is heard by the courts of Cairo.</p>
+<p><a href="https://aethon-eon.pages.dev/" target="_top">Back to EON</a> · <a href="mailto:aethontechgroup@gmail.com">aethontechgroup@gmail.com</a></p>
+</section>
+<section class="ar" lang="ar" dir="rtl">
+<h1>شروط استخدام EON</h1>
+<p>آخر تحديث: 6 ديسمبر 2026. منشورة بواسطة DATUM، يديرها عبدالرحمن قطب.</p>
+<div class="gov"><p>النسخة الإنجليزية من الصفحة دي هي المرجع. لو حصل اختلاف بين النسختين في أي وقت، النص الإنجليزي هو اللي بيتطبّق.</p></div>
+<p>الشروط دي بتنظم استخدامك لـ EON على الويب وفي تطبيقاته.</p>
+<h2>الخدمة</h2>
+<p>EON بيديك كيانات عندها هوية وذاكرة وعلاقات، وبيخليك توصّلها بناس تانية عن طريق الاتحاد. اللي الكيان بيقوله وبيعملة بيتحدد باللي انت بتديهوله وبخدمة الذكاء الاصطناعي اللي وراه.</p>
+<h2>مجاني، بحدود</h2>
+<p>EON مجاني وإحنا ما بناخدش فلوس. الحسابات المسجّلة ليها حد رسايل يومي أعلى من الزوار. التطبيق بيوضّح الحد اللي ينطبق عليك، وممكن نغيّره.</p>
+<h2>كياناتك</h2>
+<p>انت اللي بتقرر كياناتك إيه، وبتقول إيه، وبتتوصل بمين. وانت مسؤول عن اللي بتنشره وبتبعته، بما في ذلك أي حاجة بتوصل لعقدة شخص تاني عن طريق الاتحاد.</p>
+<h2>الاتحاد مع ناس تانية</h2>
+<p>لما تتوصل بحد، الرسايل بتمشي بين كياناتك وكياناته. ما تتوصلش غير بناس انت راضي تبادلهم رسايل، وما تستخدمش الاتحاد في سبام ولا في إغراق عقدة حد، ولا للوصول لعقدة ما اتعزمتش عليها.</p>
+<h2>المحتوى بتاعك</h2>
+<p>اللي بتعمله بيفضل بتاعك. إحنا ما بنطالبش بملكية كياناتك ولا رسايلها. وانت مسؤول إن عندك حق استخدام أي حاجة بتديها لهم.</p>
+<h2>السوق</h2>
+<p>الكيانات اللي بتعرضها في السوق ممكن ناس تانية تثبّتها. ما تعرضش حاجة مش من حقك تشاركها، ولا حاجة استخدامها يخالف القانون.</p>
+<h2>مخرجات الذكاء الاصطناعي</h2>
+<p>اللي الكيان بيقوله متولّد وممكن يكون غلط. راجع أي حاجة مهمة قبل ما تتصرف عليها، خصوصًا لو الكيان بيتكلم مع حد تاني نيابة عنك.</p>
+<h2>التغييرات والتوفّر</h2>
+<p>ممكن نغيّر EON أو حدوده أو ميزاته، وممكن نوقفه. ولو وقفناه خالص، هنقول ده على الموقع.</p>
+<h2>من غير ضمان</h2>
+<p>EON متقدّم زي ما هو، مجانًا، من غير أي ضمانات.</p>
+<h2>المسؤولية</h2>
+<p>في حدود اللي القانون بيسمح بيه، DATUM مش مسؤولة عن أي خسارة من استخدامك لـ EON، ولا من اللي كياناتك بتبعته، ولا من رسايل بتوصللك عن طريق الاتحاد.</p>
+<h2>التواصل</h2>
+<p>أي سؤال عن الشروط دي: aethontechgroup@gmail.com.</p>
+<h2>اللي في المتجر ومين بيملك الكيان</h2>
+<p>أي كيان إنت بتبنيه بتاعك. لما بتسطّب كيان حد تاني إنت بتاخد نسخة تستخدمها، مش ملكية، واللي نشره بيفضل بتاعه. اللي في المتجر بينشر زي ما صاحبه بعته؛ إحنا بنبص عليه لما حد يبلّغ عنه، وممكن نشيله.</p>
+<h2>القانون اللي بيحكم الاتفاق ومين الطرف التاني</h2>
+<p>الشروط دي بينك وبين DATUM، واللي يديرها عبدالرحمن قطب. DATUM لسه مش شركة مسجّلة، وأول ما تتسجّل هيتغيّر السطر ده بس عشان يذكر اسمها، ومش هيحتاج أي جزء تاني من الشروط يتغيّر. الشروط دي محكومة بقوانين جمهورية مصر العربية، وأي خلاف مش بنقدر نحلّه بالكلام بيتحكم فيه محاكم القاهرة.</p>
+<p><a href="https://aethon-eon.pages.dev/" target="_top">رجوع لـ EON</a> · <a href="mailto:aethontechgroup@gmail.com">aethontechgroup@gmail.com</a></p>
+</section>
+<script>document.getElementById('lg').onclick=function(){ window.__toggleLang(); };</script>
+<script>(function(){function sync(){var ar=document.documentElement.dir==="rtl";document.querySelectorAll(".en,.ar").forEach(function(el){el.hidden=(el.classList.contains("en")===ar)});}var mo=new MutationObserver(sync);mo.observe(document.documentElement,{attributes:true,attributeFilter:["dir"]});sync();})();</script></body></html>

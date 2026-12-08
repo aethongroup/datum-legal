@@ -1,0 +1,136 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IDENT privacy</title>
+<style>
+body{margin:0;background:#070b16;color:#e8ecf7;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.65}
+main{max-width:720px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:18px;margin-top:28px}
+p,li{color:#c4cce0;font-size:15px}
+a{color:#8fa4ff}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.lang{border:1px solid #2a3555;background:#0d1426;color:#c9d3ea;border-radius:99px;padding:6px 14px;font-size:13px;cursor:pointer;font-family:inherit}
+.gov{border-inline-start:3px solid #5b7cfa;background:#0d1426;border-radius:8px;padding:10px 14px;margin:16px 0 4px}
+.gov p{margin:0;font-size:14px;color:#aab6d4}
+html[dir="rtl"] .en{display:none}
+html[dir="ltr"] .ar{display:none}
+html[dir="rtl"] .only-ltr{display:none}
+html[dir="ltr"] .only-rtl{display:none}
+[hidden]{display:none!important}
+html[dir="rtl"] body{font-family:system-ui,-apple-system,'Segoe UI','Noto Naskh Arabic',Tahoma,sans-serif}
+html[dir="rtl"] ul{padding-inline-start:20px}
+code{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em;background:#111a2e;border:1px solid #1e2a44;border-radius:4px;padding:0 4px}
+</style>
+<script>
+(function(){
+  var keys=["sx-lang","sx-lang"];
+  var q=new URLSearchParams(location.search).get('lang'), saved=null;
+  function fromKey(k){
+    try{
+      if(k && typeof k==='object' && k.json){
+        var raw=localStorage.getItem(k.json); if(!raw) return null;
+        var o=JSON.parse(raw); return o && o[k.field] ? String(o[k.field]) : null;
+      }
+      return localStorage.getItem(k);
+    }catch(e){ return null }
+  }
+  for(var i=0;i<keys.length;i++){ var v=fromKey(keys[i]); if(v){saved=v;break} }
+  if(!saved){ try{ saved=navigator.language||null }catch(e){} }
+  var ar = q ? q==='ar' : /^ar/i.test(saved||'');
+  function paint(){
+    var h=document.documentElement; h.lang=ar?'ar':'en'; h.dir=ar?'rtl':'ltr';
+    document.title=ar?"سياسة الخصوصية في IDENT":"IDENT privacy policy";
+  }
+  paint();
+  window.__toggleLang=function(){
+    ar=!ar; paint();
+    try{ localStorage.setItem("sx-lang", ar?'ar':'en') }catch(e){}
+  };
+})();
+</script><style id="datum-frame-css">
+html[data-datum-embed] .top,html[data-datum-embed] .bar,html[data-datum-embed] main>nav{display:none!important}
+html[data-datum-embed] main{padding-top:18px}
+html[data-datum-theme="light"]{color-scheme:light}
+html[data-datum-theme="light"] body{background:#ffffff;color:#14161c}
+html[data-datum-theme="light"] h1,html[data-datum-theme="light"] h2,html[data-datum-theme="light"] h3,html[data-datum-theme="light"] strong{color:#14161c}
+html[data-datum-theme="light"] p,html[data-datum-theme="light"] li{color:#2b3040}
+html[data-datum-theme="light"] a{color:#2740c8}
+html[data-datum-theme="light"] #sub{color:#5b6376}
+html[data-datum-theme="light"] .lang,html[data-datum-theme="light"] #lang{background:#fff;color:#2b3040;border-color:#c9cfdd}
+html[data-datum-theme="light"] .gov{background:#f2f4fb;border-inline-start-color:#2740c8}
+html[data-datum-theme="light"] .gov p{color:#3a4157}
+html[data-datum-theme="light"] code{background:#f2f4fb;border-color:#d8ddea;color:#14161c}
+html[data-datum-theme="light"] hr{border-color:#e2e6ef}
+html[data-datum-theme="light"] footer{color:#5b6376}
+</style>
+<script>
+(function(){try{
+ var q=new URLSearchParams(location.search),h=document.documentElement;
+ var e=q.get("embed");
+ if(e==="1"||e==="true"||e==="yes") h.setAttribute("data-datum-embed","");
+ var t=(q.get("theme")||"").toLowerCase();
+ if(t==="light"||t==="dark") h.setAttribute("data-datum-theme",t);
+}catch(x){}})();
+</script>
+</head><body><main>
+<div class="top">
+  <span style="font-size:13px;color:#7d89a8">IDENT · DATUM</span>
+  <button class="lang" id="lg" type="button"><span class="only-ltr">العربية</span><span class="only-rtl">English</span></button>
+</div>
+<nav style="display:flex;gap:14px;font-size:13px;margin:0 0 18px"><a href="https://datum-legal.pages.dev/sentrix/privacy"><span class="only-ltr">Privacy</span><span class="only-rtl">الخصوصية</span></a><a href="https://datum-legal.pages.dev/sentrix/terms"><span class="only-ltr">Terms</span><span class="only-rtl">الشروط</span></a><a href="https://datum-legal.pages.dev/"><span class="only-ltr">All DATUM policies</span><span class="only-rtl">كل سياسات DATUM</span></a></nav>
+<section class="en" lang="en">
+<h1>IDENT privacy policy</h1>
+<p>Last updated: 6 December 2026. Published by DATUM, operated by Abdelrahman Kotb.</p>
+<div class="gov"><p>The English version of this page governs. If the two versions ever differ, the English text applies.</p></div>
+<p>IDENT is a workflow automation app and web console. This page explains what it stores and why.</p>
+<h2>What we collect</h2>
+<ul>
+<li><b>Account:</b> your name, your email address and a salted hash of your password (we never store the password itself). If you sign in with Google, GitHub or a company login, we receive your verified email and name from that provider.</li>
+<li><b>Your content:</b> the workflows you build, their run history, audit entries, records your workflows save, and the secrets (API keys) you add. Secrets are encrypted and are never shown again after you save them.</li>
+<li><b>Technical data:</b> your network address is used briefly to limit sign-up and login attempts. We do not use analytics, advertising or tracking SDKs.</li></ul>
+<h2>Where it is stored</h2>
+<p>Your account, workflows, run history and secrets are kept in our database on Cloudflare (D1 and KV), so the same account works on every device you sign in from. The desktop apps carry the engine and a database inside the installer and run offline; what they hold stays on that computer. Small preferences, such as the language and the workspace you last opened, are kept in your browser's local storage on your device.</p>
+<h2>What leaves your device</h2>
+<p>Two things, and only when you use the features that need them. The steps you build may send data to services you choose, such as Slack, Discord or an email provider; that sharing is your choice and uses the keys you add. The AI features send the text you give them to a cloud AI service so it can write the automation for you.</p>
+<h2>Sharing</h2>
+<p>We do not sell your data and we do not share it for advertising. Your data is stored on Cloudflare (hosting and database). Each account has its own private workspace and cannot see other accounts.</p>
+<h2>Security</h2>
+<p>All traffic uses HTTPS. Passwords are hashed, secrets are encrypted, and repeated failed logins are locked out.</p>
+<h2>Keeping and deleting data</h2>
+<p>Your data stays while your account exists. You can delete workflows, secrets and runs yourself at any time. You can delete your whole account from Settings; if anything is left behind, email DATUM at aethontechgroup@gmail.com and we remove it.</p>
+<h2>Children</h2>
+<p>IDENT is not meant for children under 13 and we do not knowingly collect their data.</p>
+<h2>Changes</h2>
+<p>If this policy changes, the date above changes with it.</p>
+<h2>AI features and the desktop app</h2>
+<p>When you use a feature that writes or answers with AI, the text you give it leaves your device and is sent to the AI provider that powers that feature so it can produce the answer; that provider's own terms apply to its processing. We do not sell that text and we do not use it to train anything of our own.</p><p>The desktop build keeps its own database on the computer it is installed on. Signing in to the website is separate from that local database, and this policy does not claim the desktop database is uploaded to us. If a future version syncs it, this page is updated before that version ships.</p>
+<p><a href="https://sentrix.aethongroup.workers.dev/" target="_top">Back to IDENT</a> · <a href="mailto:aethontechgroup@gmail.com">aethontechgroup@gmail.com</a></p>
+</section>
+<section class="ar" lang="ar" dir="rtl">
+<h1>سياسة الخصوصية في IDENT</h1>
+<p>آخر تحديث: 6 ديسمبر 2026. منشورة بواسطة DATUM، يديرها عبدالرحمن قطب.</p>
+<div class="gov"><p>النسخة الإنجليزية من الصفحة دي هي المرجع. لو حصل اختلاف بين النسختين في أي وقت، النص الإنجليزي هو اللي بيتطبّق.</p></div>
+<p>IDENT تطبيق أتمتة لسير العمل وكونسول ويب. الصفحة دي بتوضّح إيه اللي بيتخزّن وليه.</p>
+<h2>إيه اللي بنجمعه</h2>
+<ul>
+<li><b>الحساب:</b> اسمك، وبريدك الإلكتروني، وهاش مملّح لكلمة السر (إحنا ما بنخزّنش كلمة السر نفسها أبدًا). لو سجّلت الدخول بجوجل أو GitHub أو بحساب شركة، بيوصلنا بريدك واسمك الموثّق من المزوّد ده.</li>
+<li><b>المحتوى بتاعك:</b> سير العمل اللي بتبنيه، وسجل التشغيل، وسجلات المراجعة، والسجلات اللي سير العمل بيحفظها، والأسرار (مفاتيح API) اللي بتضيفها. الأسرار مشفّرة وما بتظهرش تاني بعد ما تحفظها.</li>
+<li><b>بيانات تقنية:</b> عنوان الشبكة بتاعك بيُستخدم لفترة قصيرة عشان نحدّ محاولات التسجيل والدخول. إحنا ما بنستخدمش تحليلات ولا إعلانات ولا أدوات تتبّع.</li></ul>
+<h2>فين بيتخزّن</h2>
+<p>حسابك وسير العمل وسجل التشغيل والأسرار متخزّنين في قاعدة بياناتنا على Cloudflare (D1 و KV)، عشان نفس الحساب يشتغل على أي جهاز تسجّل منه. تطبيقات سطح المكتب فيها المحرك وقاعدة بيانات جواها وبتشتغل من غير نت؛ اللي فيها بيفضل على الجهاز ده. التفضيلات الصغيرة زي اللغة وآخر مساحة عمل فتحتها بتتخزّن في local storage على جهازك.</p>
+<h2>إيه اللي بيخرج من جهازك</h2>
+<p>حاجتين، وبس لما تستخدم الميزات اللي محتاجاها. الخطوات اللي بتبنيها ممكن تبعت بيانات لخدمات انت اختارتها زي Slack أو Discord أو مزوّد بريد؛ المشاركة دي اختيارك وبتستخدم المفاتيح اللي بتضيفها. ميزات الذكاء الاصطناعي بتبعت النص اللي بتديهولها لخدمة ذكاء اصطناعي سحابية عشان تكتبلك الأتمتة.</p>
+<h2>المشاركة</h2>
+<p>إحنا ما بنبيعش بياناتك، وما بنشاركهاش لأغراض إعلانية. بياناتك متخزّنة على Cloudflare (الاستضافة وقاعدة البيانات). كل حساب ليه مساحة عمل خاصة بيه ومش قادر يشوف حسابات تانية.</p>
+<h2>الأمان</h2>
+<p>كل الترافيك بيمر على HTTPS. كلمات السر مهشّرة، والأسرار مشفّرة، ومحاولات الدخول الفاشلة المتكررة بتتقفل.</p>
+<h2>الاحتفاظ بالبيانات وحذفها</h2>
+<p>بياناتك بتفضل موجودة طول ما حسابك موجود. تقدر تحذف سير العمل والأسرار والتشغيلات بنفسك في أي وقت. وتقدر تحذف حسابك كله من الإعدادات؛ ولو فضل أي حاجة، ابعت إيميل لـ DATUM على aethontechgroup@gmail.com وإحنا بنشيلها.</p>
+<h2>الأطفال</h2>
+<p>IDENT مش مخصص للأطفال تحت 13 سنة، وإحنا ما بنجمعش بياناتهم عن قصد.</p>
+<h2>التغييرات</h2>
+<p>لو السياسة دي اتغيّرت، التاريخ اللي فوق بيتغيّر معاها.</p>
+<h2>خصائص الذكاء الاصطناعي وتطبيق الكمبيوتر</h2>
+<p>لما تستخدم خاصية بتكتب أو بتجاوب بالذكاء الاصطناعي، النص اللي بتديه ليها بيخرج من جهازك وبيتبعت لمزوّد الذكاء الاصطناعي اللي بيشغّل الخاصية دي عشان يقدر يجاوب، وشروط المزوّد نفسه هي اللي بتنطبق على المعالجة بتاعته. إحنا مش بنبيع النص ده ومش بنستخدمه عشان ندرّب أي حاجة عندنا.</p><p>نسخة الكمبيوتر بتحتفظ بقاعدة بياناتها على الجهاز اللي متسطّبة عليه. تسجيل الدخول في الموقع حاجة منفصلة عن قاعدة البيانات المحلية دي، والصفحة دي مش بتقول إن قاعدة بيانات نسخة الكمبيوتر بتترفع لنا. لو نسخة جديدة عملت مزامنة ليها، الصفحة دي هتتحدّث قبل ما النسخة دي تنزل.</p>
+<p><a href="https://sentrix.aethongroup.workers.dev/" target="_top">رجوع لـ IDENT</a> · <a href="mailto:aethontechgroup@gmail.com">aethontechgroup@gmail.com</a></p>
+</section>
+<script>document.getElementById('lg').onclick=function(){ window.__toggleLang(); };</script>
+<script>(function(){function sync(){var ar=document.documentElement.dir==="rtl";document.querySelectorAll(".en,.ar").forEach(function(el){el.hidden=(el.classList.contains("en")===ar)});}var mo=new MutationObserver(sync);mo.observe(document.documentElement,{attributes:true,attributeFilter:["dir"]});sync();})();</script></body></html>

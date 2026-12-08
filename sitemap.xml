@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Legal pages only. Kept on their own host and their own sitemap: a sitemap that mixes
+     hosts needs proof of ownership for every host in it, so the DATUM HQ sitemap lists
+     only datumhq.pages.dev. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://datum-legal.pages.dev/sentrix/privacy</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://datum-legal.pages.dev/sentrix/terms</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://datum-legal.pages.dev/lucid/privacy</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://datum-legal.pages.dev/lucid/terms</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://datum-legal.pages.dev/eon/privacy</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://datum-legal.pages.dev/eon/terms</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://datum-legal.pages.dev/cortex/privacy</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://datum-legal.pages.dev/cortex/terms</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://datum-legal.pages.dev/prism/privacy</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://datum-legal.pages.dev/prism/terms</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://datum-legal.pages.dev/forge/privacy</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://datum-legal.pages.dev/forge/terms</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://datum-legal.pages.dev/redline/privacy</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://datum-legal.pages.dev/redline/terms</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://datum-legal.pages.dev/orion/privacy</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://datum-legal.pages.dev/orion/terms</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://datum-legal.pages.dev/mahdy/privacy</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://datum-legal.pages.dev/mahdy/terms</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://datum-legal.pages.dev/datum-site/privacy</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://datum-legal.pages.dev/datum-site/terms</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
+</urlset>

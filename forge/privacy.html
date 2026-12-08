@@ -1,0 +1,130 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FORGE privacy</title>
+<style>
+body{margin:0;background:#070b16;color:#e8ecf7;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.65}
+main{max-width:720px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:18px;margin-top:28px}
+p,li{color:#c4cce0;font-size:15px}
+a{color:#8fa4ff}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.lang{border:1px solid #2a3555;background:#0d1426;color:#c9d3ea;border-radius:99px;padding:6px 14px;font-size:13px;cursor:pointer;font-family:inherit}
+.gov{border-inline-start:3px solid #5b7cfa;background:#0d1426;border-radius:8px;padding:10px 14px;margin:16px 0 4px}
+.gov p{margin:0;font-size:14px;color:#aab6d4}
+html[dir="rtl"] .en{display:none}
+html[dir="ltr"] .ar{display:none}
+html[dir="rtl"] .only-ltr{display:none}
+html[dir="ltr"] .only-rtl{display:none}
+[hidden]{display:none!important}
+html[dir="rtl"] body{font-family:system-ui,-apple-system,'Segoe UI','Noto Naskh Arabic',Tahoma,sans-serif}
+html[dir="rtl"] ul{padding-inline-start:20px}
+code{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em;background:#111a2e;border:1px solid #1e2a44;border-radius:4px;padding:0 4px}
+</style>
+<script>
+(function(){
+  var keys=["forge-tl","sx-lang"];
+  var q=new URLSearchParams(location.search).get('lang'), saved=null;
+  function fromKey(k){
+    try{
+      if(k && typeof k==='object' && k.json){
+        var raw=localStorage.getItem(k.json); if(!raw) return null;
+        var o=JSON.parse(raw); return o && o[k.field] ? String(o[k.field]) : null;
+      }
+      return localStorage.getItem(k);
+    }catch(e){ return null }
+  }
+  for(var i=0;i<keys.length;i++){ var v=fromKey(keys[i]); if(v){saved=v;break} }
+  if(!saved){ try{ saved=navigator.language||null }catch(e){} }
+  var ar = q ? q==='ar' : /^ar/i.test(saved||'');
+  function paint(){
+    var h=document.documentElement; h.lang=ar?'ar':'en'; h.dir=ar?'rtl':'ltr';
+    document.title=ar?"سياسة الخصوصية في FORGE":"FORGE privacy policy";
+  }
+  paint();
+  window.__toggleLang=function(){
+    ar=!ar; paint();
+    try{ localStorage.setItem("forge-tl", ar?'ar':'en') }catch(e){}
+  };
+})();
+</script><style id="datum-frame-css">
+html[data-datum-embed] .top,html[data-datum-embed] .bar,html[data-datum-embed] main>nav{display:none!important}
+html[data-datum-embed] main{padding-top:18px}
+html[data-datum-theme="light"]{color-scheme:light}
+html[data-datum-theme="light"] body{background:#ffffff;color:#14161c}
+html[data-datum-theme="light"] h1,html[data-datum-theme="light"] h2,html[data-datum-theme="light"] h3,html[data-datum-theme="light"] strong{color:#14161c}
+html[data-datum-theme="light"] p,html[data-datum-theme="light"] li{color:#2b3040}
+html[data-datum-theme="light"] a{color:#2740c8}
+html[data-datum-theme="light"] #sub{color:#5b6376}
+html[data-datum-theme="light"] .lang,html[data-datum-theme="light"] #lang{background:#fff;color:#2b3040;border-color:#c9cfdd}
+html[data-datum-theme="light"] .gov{background:#f2f4fb;border-inline-start-color:#2740c8}
+html[data-datum-theme="light"] .gov p{color:#3a4157}
+html[data-datum-theme="light"] code{background:#f2f4fb;border-color:#d8ddea;color:#14161c}
+html[data-datum-theme="light"] hr{border-color:#e2e6ef}
+html[data-datum-theme="light"] footer{color:#5b6376}
+</style>
+<script>
+(function(){try{
+ var q=new URLSearchParams(location.search),h=document.documentElement;
+ var e=q.get("embed");
+ if(e==="1"||e==="true"||e==="yes") h.setAttribute("data-datum-embed","");
+ var t=(q.get("theme")||"").toLowerCase();
+ if(t==="light"||t==="dark") h.setAttribute("data-datum-theme",t);
+}catch(x){}})();
+</script>
+</head><body><main>
+<div class="top">
+  <span style="font-size:13px;color:#7d89a8">FORGE · DATUM</span>
+  <button class="lang" id="lg" type="button"><span class="only-ltr">العربية</span><span class="only-rtl">English</span></button>
+</div>
+<nav style="display:flex;gap:14px;font-size:13px;margin:0 0 18px"><a href="https://datum-legal.pages.dev/forge/privacy"><span class="only-ltr">Privacy</span><span class="only-rtl">الخصوصية</span></a><a href="https://datum-legal.pages.dev/forge/terms"><span class="only-ltr">Terms</span><span class="only-rtl">الشروط</span></a><a href="https://datum-legal.pages.dev/"><span class="only-ltr">All DATUM policies</span><span class="only-rtl">كل سياسات DATUM</span></a></nav>
+<section class="en" lang="en">
+<h1>FORGE privacy policy</h1>
+<p>Last updated: 6 December 2026. Published by DATUM, operated by Abdelrahman Kotb.</p>
+<div class="gov"><p>The English version of this page governs. If the two versions ever differ, the English text applies.</p></div>
+<p>FORGE builds apps and sites from a description, in the browser and as desktop and Android apps.</p>
+<h2>What stays on your device</h2>
+<p>Your projects, your settings and your AI choice are kept in your browser's local storage on your device. If you sign in, the sign-in token is kept there too. Nothing else about your device is read.</p>
+<h2>What leaves your device</h2>
+<p>What you type, and the text files you attach, go to our API to build your project and to the cloud AI services connected to DATUM to write it. Our API is stateless: the request goes to the model, the answer streams back, and nothing is written to a disk or a log on our side. What the model provider keeps is governed by its own terms, not by a promise of ours. Images are never sent. If you use translation, the text is sent to be translated. If you sign in with a DATUM account, only the sign-in code and token go to the DATUM site.</p>
+<h2>AI is opt-in</h2>
+<p>AI mode is off until you switch it on and agree to the note the app shows you. You can turn it off again at any time, and FORGE keeps working without it.</p>
+<h2>Sites you publish</h2>
+<p>When you publish a project, its files are stored on our publish service and become public at the link it gives you. Anyone with the link can open it. Do not publish anything private or anything you do not have the right to share.</p>
+<h2>What we do not do</h2>
+<p>No advertising, no advertising trackers, no analytics SDKs, and we do not sell your data.</p>
+<h2>Security</h2>
+<p>All traffic uses HTTPS. Your projects sit in your browser's storage, so anyone who can use your unlocked device can open them.</p>
+<h2>Deleting</h2>
+<p>Delete a project inside FORGE and it is removed from your device. A published site comes down too: Settings shows a manage row for every published project, and "Unpublish and delete" asks you once, then removes every file and the site itself, and the link stops working.</p>
+<h2>Children</h2>
+<p>FORGE is not meant for children under 13 and we do not knowingly collect their data.</p>
+<h2>Changes</h2>
+<p>If this policy changes, the date above changes with it.</p>
+<p><a href="https://aethonforge.pages.dev/" target="_top">Back to FORGE</a> · <a href="mailto:aethontechgroup@gmail.com">aethontechgroup@gmail.com</a></p>
+</section>
+<section class="ar" lang="ar" dir="rtl">
+<h1>سياسة الخصوصية في FORGE</h1>
+<p>آخر تحديث: 6 ديسمبر 2026. منشورة بواسطة DATUM، يديرها عبدالرحمن قطب.</p>
+<div class="gov"><p>النسخة الإنجليزية من الصفحة دي هي المرجع. لو حصل اختلاف بين النسختين في أي وقت، النص الإنجليزي هو اللي بيتطبّق.</p></div>
+<p>FORGE بيبني تطبيقات ومواقع من وصف بتكتبه، في المتصفح وكتطبيق على سطح المكتب وأندرويد.</p>
+<h2>إيه اللي بيفضل على جهازك</h2>
+<p>مشاريعك وإعداداتك واختيارك للذكاء الاصطناعي متخزّنين في local storage على جهازك. ولو سجّلت دخول، توكن الدخول بيتخزّن هناك كمان. مفيش أي حاجة تانية عن جهازك بتتقرا.</p>
+<h2>إيه اللي بيخرج من جهازك</h2>
+<p>اللي بتكتبه، وملفات النص اللي بترفقها، بيروحوا للـ API بتاعتنا عشان تبني مشروعك، ولخدمات الذكاء الاصطناعي السحابية المتصلة بـ DATUM عشان تكتبه. الصور ما بتتبعتش أبدًا. ولو استخدمت الترجمة، النص بيتبعت عشان يترجم. ولو سجّلت دخول بحساب DATUM، كود الدخول والتوكن بس هما اللي بيروحوا لموقع DATUM.</p>
+<h2>الذكاء الاصطناعي اختياري</h2>
+<p>وضع الذكاء الاصطناعي مقفول لحد ما تشغّله وتوافق على الملاحظة اللي التطبيق بيعرضها. وتقدر تقفله تاني في أي وقت، وFORGE بيكمّل شغل من غيره.</p>
+<h2>المواقع اللي بتنشرها</h2>
+<p>لما تنشر مشروع، ملفاته بتتخزّن على خدمة النشر بتاعتنا وبتصبح عامة على اللينك اللي بيديهولك. أي حد معاه اللينك يقدر يفتحه. ما تنشرش أي حاجة خاصة ولا حاجة مش من حقك تشاركها.</p>
+<h2>إيه اللي مش بنعمله</h2>
+<p>مفيش إعلانات، ولا أدوات تتبّع إعلانية، ولا أدوات تحليلات، وما بنبيعش بياناتك.</p>
+<h2>الأمان</h2>
+<p>كل الترافيك بيمر على HTTPS. مشاريعك في تخزين متصفحك، فأي حد يقدر يستخدم جهازك المفتوح يقدر يفتحها.</p>
+<h2>الحذف</h2>
+<p>احذف المشروع من جوا FORGE وهيتشال من جهازك. والموقع المنشور بينزل كمان: الإعدادات فيها سطر إدارة لكل مشروع منشور، و«إلغاء النشر والحذف» بيسألك مرة، وبعدها بيشيل كل ملف والموقع نفسه، واللينك بيبطّل يشتغل.</p>
+<h2>الأطفال</h2>
+<p>FORGE مش مخصص للأطفال تحت 13 سنة، وإحنا ما بنجمعش بياناتهم عن قصد.</p>
+<h2>التغييرات</h2>
+<p>لو السياسة دي اتغيّرت، التاريخ اللي فوق بيتغيّر معاها.</p>
+<p><a href="https://aethonforge.pages.dev/" target="_top">رجوع لـ FORGE</a> · <a href="mailto:aethontechgroup@gmail.com">aethontechgroup@gmail.com</a></p>
+</section>
+<script>document.getElementById('lg').onclick=function(){ window.__toggleLang(); };</script>
+<script>(function(){function sync(){var ar=document.documentElement.dir==="rtl";document.querySelectorAll(".en,.ar").forEach(function(el){el.hidden=(el.classList.contains("en")===ar)});}var mo=new MutationObserver(sync);mo.observe(document.documentElement,{attributes:true,attributeFilter:["dir"]});sync();})();</script></body></html>

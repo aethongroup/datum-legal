@@ -1,0 +1,138 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lucid terms</title>
+<style>
+body{margin:0;background:#070b16;color:#e8ecf7;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.65}
+main{max-width:720px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:18px;margin-top:28px}
+p,li{color:#c4cce0;font-size:15px}
+a{color:#8fa4ff}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.lang{border:1px solid #2a3555;background:#0d1426;color:#c9d3ea;border-radius:99px;padding:6px 14px;font-size:13px;cursor:pointer;font-family:inherit}
+.gov{border-inline-start:3px solid #5b7cfa;background:#0d1426;border-radius:8px;padding:10px 14px;margin:16px 0 4px}
+.gov p{margin:0;font-size:14px;color:#aab6d4}
+html[dir="rtl"] .en{display:none}
+html[dir="ltr"] .ar{display:none}
+html[dir="rtl"] .only-ltr{display:none}
+html[dir="ltr"] .only-rtl{display:none}
+[hidden]{display:none!important}
+html[dir="rtl"] body{font-family:system-ui,-apple-system,'Segoe UI','Noto Naskh Arabic',Tahoma,sans-serif}
+html[dir="rtl"] ul{padding-inline-start:20px}
+code{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em;background:#111a2e;border:1px solid #1e2a44;border-radius:4px;padding:0 4px}
+</style>
+<script>
+(function(){
+  var keys=[{"json":"lucid.v1","field":"lang"},"sx-lang"];
+  var q=new URLSearchParams(location.search).get('lang'), saved=null;
+  function fromKey(k){
+    try{
+      if(k && typeof k==='object' && k.json){
+        var raw=localStorage.getItem(k.json); if(!raw) return null;
+        var o=JSON.parse(raw); return o && o[k.field] ? String(o[k.field]) : null;
+      }
+      return localStorage.getItem(k);
+    }catch(e){ return null }
+  }
+  for(var i=0;i<keys.length;i++){ var v=fromKey(keys[i]); if(v){saved=v;break} }
+  if(!saved){ try{ saved=navigator.language||null }catch(e){} }
+  var ar = q ? q==='ar' : /^ar/i.test(saved||'');
+  function paint(){
+    var h=document.documentElement; h.lang=ar?'ar':'en'; h.dir=ar?'rtl':'ltr';
+    document.title=ar?"شروط استخدام Lucid":"Lucid terms of service";
+  }
+  paint();
+  window.__toggleLang=function(){
+    ar=!ar; paint();
+    try{ localStorage.setItem("sx-lang", ar?'ar':'en') }catch(e){}
+  };
+})();
+</script><style id="datum-frame-css">
+html[data-datum-embed] .top,html[data-datum-embed] .bar,html[data-datum-embed] main>nav{display:none!important}
+html[data-datum-embed] main{padding-top:18px}
+html[data-datum-theme="light"]{color-scheme:light}
+html[data-datum-theme="light"] body{background:#ffffff;color:#14161c}
+html[data-datum-theme="light"] h1,html[data-datum-theme="light"] h2,html[data-datum-theme="light"] h3,html[data-datum-theme="light"] strong{color:#14161c}
+html[data-datum-theme="light"] p,html[data-datum-theme="light"] li{color:#2b3040}
+html[data-datum-theme="light"] a{color:#2740c8}
+html[data-datum-theme="light"] #sub{color:#5b6376}
+html[data-datum-theme="light"] .lang,html[data-datum-theme="light"] #lang{background:#fff;color:#2b3040;border-color:#c9cfdd}
+html[data-datum-theme="light"] .gov{background:#f2f4fb;border-inline-start-color:#2740c8}
+html[data-datum-theme="light"] .gov p{color:#3a4157}
+html[data-datum-theme="light"] code{background:#f2f4fb;border-color:#d8ddea;color:#14161c}
+html[data-datum-theme="light"] hr{border-color:#e2e6ef}
+html[data-datum-theme="light"] footer{color:#5b6376}
+</style>
+<script>
+(function(){try{
+ var q=new URLSearchParams(location.search),h=document.documentElement;
+ var e=q.get("embed");
+ if(e==="1"||e==="true"||e==="yes") h.setAttribute("data-datum-embed","");
+ var t=(q.get("theme")||"").toLowerCase();
+ if(t==="light"||t==="dark") h.setAttribute("data-datum-theme",t);
+}catch(x){}})();
+</script>
+</head><body><main>
+<div class="top">
+  <span style="font-size:13px;color:#7d89a8">Lucid · DATUM</span>
+  <button class="lang" id="lg" type="button"><span class="only-ltr">العربية</span><span class="only-rtl">English</span></button>
+</div>
+<nav style="display:flex;gap:14px;font-size:13px;margin:0 0 18px"><a href="https://datum-legal.pages.dev/lucid/privacy"><span class="only-ltr">Privacy</span><span class="only-rtl">الخصوصية</span></a><a href="https://datum-legal.pages.dev/lucid/terms"><span class="only-ltr">Terms</span><span class="only-rtl">الشروط</span></a><a href="https://datum-legal.pages.dev/"><span class="only-ltr">All DATUM policies</span><span class="only-rtl">كل سياسات DATUM</span></a></nav>
+<section class="en" lang="en">
+<h1>Lucid terms of service</h1>
+<p>Last updated: 6 December 2026. Published by DATUM, operated by Abdelrahman Kotb.</p>
+<div class="gov"><p>The English version of this page governs. If the two versions ever differ, the English text applies.</p></div>
+<p>These terms cover your use of Lucid on the web and in its apps.</p>
+<h2>The service</h2>
+<p>Lucid answers questions, writes text, makes images, reads pictures you send and speaks its replies. The answers come from AI models; Lucid is not a person and does not verify what it says.</p>
+<h2>Free of charge</h2>
+<p>Lucid is free and we do not take payment. Free models have daily limits at the providers behind them; if a model is busy, Lucid moves to the next one, and occasionally you may have to wait or try again.</p>
+<h2>Your content</h2>
+<p>What you write and what Lucid writes for you stay yours. You are responsible for what you send and for how you use the answers, including anything you publish or hand in as your own work.</p>
+<h2>Acceptable use</h2>
+<p>Do not use Lucid to break the law, to harass or deceive people, to build malware, or to make sexual images of real people. Do not try to break the service or get around its limits.</p>
+<h2>AI output</h2>
+<p>Answers can be wrong, out of date or made up, including citations and code. Check anything that matters before you rely on it. Do not use Lucid as the only source for medical, legal, financial or safety decisions.</p>
+<h2>Images and voice</h2>
+<p>Only send pictures you have the right to send. Voice features use your microphone only while you are using them, and the call screen needs your permission to record.</p>
+<h2>Changes and availability</h2>
+<p>We may change Lucid, swap the models behind it or pause it. If we stop offering it, we will say so on the site.</p>
+<h2>No warranty</h2>
+<p>Lucid is provided as it is, free of charge, without warranties of any kind.</p>
+<h2>Liability</h2>
+<p>To the extent the law allows, DATUM is not liable for loss or damage arising from your use of Lucid or from reliance on its answers.</p>
+<h2>Contact</h2>
+<p>Questions about these terms: aethontechgroup@gmail.com.</p>
+<h2>Governing law and who you are dealing with</h2>
+<p>These terms are between you and DATUM, operated by Abdelrahman Kotb. DATUM is not yet a registered company; when it becomes one, this paragraph changes to name it and no other part of these terms has to change. These terms are governed by the laws of the Arab Republic of Egypt, and a dispute that we cannot settle by talking is heard by the courts of Cairo.</p>
+<p><a href="https://lucid-aethon.pages.dev/" target="_top">Back to Lucid</a> · <a href="mailto:aethontechgroup@gmail.com">aethontechgroup@gmail.com</a></p>
+</section>
+<section class="ar" lang="ar" dir="rtl">
+<h1>شروط استخدام Lucid</h1>
+<p>آخر تحديث: 6 ديسمبر 2026. منشورة بواسطة DATUM، يديرها عبدالرحمن قطب.</p>
+<div class="gov"><p>النسخة الإنجليزية من الصفحة دي هي المرجع. لو حصل اختلاف بين النسختين في أي وقت، النص الإنجليزي هو اللي بيتطبّق.</p></div>
+<p>الشروط دي بتنظم استخدامك لـ Lucid على الويب وفي تطبيقاته.</p>
+<h2>الخدمة</h2>
+<p>Lucid بيرد على الأسئلة، وبيكتب نص، وبيرسم صور، وبقرا الصور اللي بتبعتها، وبيقرا ردوده بصوت. الردود جاية من موديلات ذكاء اصطناعي؛ Lucid مش إنسان وما بيتحققش من اللي بيقوله.</p>
+<h2>مجاني</h2>
+<p>Lucid مجاني وإحنا ما بناخدش فلوس. الموديلات المجانية عندها حدود يومية عند المزوّدين؛ ولو موديل مشغول، Lucid بينتقل لغيره، وممكن أحيانًا تستنى أو تجرّب تاني.</p>
+<h2>المحتوى بتاعك</h2>
+<p>اللي بتكتبه واللي Lucid بيكتبه لك بيفضل بتاعك. انت مسؤول عن اللي بتبعته وعن طريقة استخدامك للردود، بما في ذلك أي حاجة بتنشرها أو بتسلّمها على إنها شغلك.</p>
+<h2>الاستخدام المقبول</h2>
+<p>ما تستخدمش Lucid في حاجة مخالفة للقانون، ولا لمضايقة أو خداع الناس، ولا لعمل برمجيات ضارة، ولا لعمل صور جنسية لناس حقيقيين. وما تحاولش تكسر الخدمة ولا تتخطى حدودها.</p>
+<h2>مخرجات الذكاء الاصطناعي</h2>
+<p>الردود ممكن تطلع غلط أو قديمة أو مخترعة، بما في ذلك المصادر والكود. راجع أي حاجة مهمة قبل ما تعتمد عليها. وما تستخدمش Lucid كمصدر وحيد في قرارات طبية أو قانونية أو مالية أو متعلقة بالسلامة.</p>
+<h2>الصور والصوت</h2>
+<p>ابعت بس صور من حقك تبعتّها. ميزات الصوت بتستخدم الميكروفون بس وقت ما انت بتستخدمها، وشاشة المكالمة محتاجة إذنك عشان تسجّل.</p>
+<h2>التغييرات والتوفّر</h2>
+<p>ممكن نغيّر Lucid أو نبدّل الموديلات اللي وراه أو نوقفه. ولو وقفناه خالص، هنقول ده على الموقع.</p>
+<h2>من غير ضمان</h2>
+<p>Lucid متقدّم زي ما هو، مجانًا، من غير أي ضمانات.</p>
+<h2>المسؤولية</h2>
+<p>في حدود اللي القانون بيسمح بيه، DATUM مش مسؤولة عن أي خسارة أو ضرر من استخدامك لـ Lucid أو من اعتمادك على ردوده.</p>
+<h2>التواصل</h2>
+<p>أي سؤال عن الشروط دي: aethontechgroup@gmail.com.</p>
+<h2>القانون اللي بيحكم الاتفاق ومين الطرف التاني</h2>
+<p>الشروط دي بينك وبين DATUM، واللي يديرها عبدالرحمن قطب. DATUM لسه مش شركة مسجّلة، وأول ما تتسجّل هيتغيّر السطر ده بس عشان يذكر اسمها، ومش هيحتاج أي جزء تاني من الشروط يتغيّر. الشروط دي محكومة بقوانين جمهورية مصر العربية، وأي خلاف مش بنقدر نحلّه بالكلام بيتحكم فيه محاكم القاهرة.</p>
+<p><a href="https://lucid-aethon.pages.dev/" target="_top">رجوع لـ Lucid</a> · <a href="mailto:aethontechgroup@gmail.com">aethontechgroup@gmail.com</a></p>
+</section>
+<script>document.getElementById('lg').onclick=function(){ window.__toggleLang(); };</script>
+<script>(function(){function sync(){var ar=document.documentElement.dir==="rtl";document.querySelectorAll(".en,.ar").forEach(function(el){el.hidden=(el.classList.contains("en")===ar)});}var mo=new MutationObserver(sync);mo.observe(document.documentElement,{attributes:true,attributeFilter:["dir"]});sync();})();</script></body></html>
