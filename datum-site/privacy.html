@@ -37,7 +37,7 @@ code{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:ui-mono
   var ar = q ? q==='ar' : /^ar/i.test(saved||'');
   function paint(){
     var h=document.documentElement; h.lang=ar?'ar':'en'; h.dir=ar?'rtl':'ltr';
-    document.title=ar?"سياسة الخصوصية في DATUM":"DATUM privacy policy";
+    document.title=ar?"سياسة خصوصية DATUM":"DATUM privacy policy";
   }
   paint();
   window.__toggleLang=function(){
@@ -72,7 +72,7 @@ html[data-datum-theme="light"] footer{color:#5b6376}
 </script>
 </head><body><main>
 <div class="top">
-  <span style="font-size:13px;color:#7d89a8">DATUM · DATUM</span>
+  <span style="font-size:13px;color:#7d89a8"><span class="only-ltr">DATUM · Privacy</span><span class="only-rtl">DATUM · الخصوصية</span></span>
   <button class="lang" id="lg" type="button"><span class="only-ltr">العربية</span><span class="only-rtl">English</span></button>
 </div>
 <nav style="display:flex;gap:14px;font-size:13px;margin:0 0 18px"><a href="https://datum-legal.pages.dev/datum-site/privacy"><span class="only-ltr">Privacy</span><span class="only-rtl">الخصوصية</span></a><a href="https://datum-legal.pages.dev/datum-site/terms"><span class="only-ltr">Terms</span><span class="only-rtl">الشروط</span></a><a href="https://datum-legal.pages.dev/"><span class="only-ltr">All DATUM policies</span><span class="only-rtl">كل سياسات DATUM</span></a></nav>
@@ -113,8 +113,8 @@ html[data-datum-theme="light"] footer{color:#5b6376}
 <p><a href="https://aethongroup.pages.dev/" target="_top">Back to DATUM</a></p>
 </section>
 <section class="ar" lang="ar" dir="rtl">
-<h1>سياسة الخصوصية في DATUM</h1>
-<div class="gov"><p>مسودة للمراجعة. بتوصف الموقع كما يعمل حالياً. وليست استشارة قانونية. الكيان القانوني المسجّل وعنوانه لسه مش مكتوبين هنا، وبيتضافوا قبل النسخة النهائية.</p></div>
+<h1>سياسة خصوصية DATUM</h1>
+<div class="gov"><p>مسودة للمراجعة. تصف هذه الصفحة الموقع كما يعمل اليوم، وليست استشارة قانونية. لم يُكتب الكيان القانوني المسجّل وعنوانه بعد، وسيُضافان هنا قبل النسخة النهائية.</p></div>
 <p id="sub-ar">آخر تحديث: 9 ديسمبر 2026. منشورة بواسطة DATUM، يديرها عبدالرحمن قطب.</p>
 <p>السياسة دي بتوضّح إيه اللي DATUM Technology Group («DATUM»، «إحنا») بتجمعه لما تستخدم موقع DATUM على aethongroup.pages.dev أو datumgroup.pages.dev أو datumhq.pages.dev أو datum-dl.pages.dev (مع بعض، «الموقع») وإزاي بتستخدمه.</p>
 <p>النسخة الإنجليزية من الصفحة دي هي المرجع. لو حصل اختلاف بين النسختين في أي وقت، النص الإنجليزي هو اللي بيتطبّق.</p>
