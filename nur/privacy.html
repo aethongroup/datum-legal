@@ -1,0 +1,131 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nur privacy</title>
+<style>
+body{margin:0;background:#070b16;color:#e8ecf7;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.65}
+main{max-width:720px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:18px;margin-top:28px}
+p,li{color:#c4cce0;font-size:15px}
+a{color:#8fa4ff}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.lang{border:1px solid #2a3555;background:#0d1426;color:#c9d3ea;border-radius:99px;padding:6px 14px;font-size:13px;cursor:pointer;font-family:inherit}
+.gov{border-inline-start:3px solid #5b7cfa;background:#0d1426;border-radius:8px;padding:10px 14px;margin:16px 0 4px}
+.gov p{margin:0;font-size:14px;color:#aab6d4}
+html[dir="rtl"] .en{display:none}
+html[dir="ltr"] .ar{display:none}
+html[dir="rtl"] .only-ltr{display:none}
+html[dir="ltr"] .only-rtl{display:none}
+[hidden]{display:none!important}
+html[dir="rtl"] body{font-family:system-ui,-apple-system,'Segoe UI','Noto Naskh Arabic',Tahoma,sans-serif}
+html[dir="rtl"] ul{padding-inline-start:20px}
+code{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em;background:#111a2e;border:1px solid #1e2a44;border-radius:4px;padding:0 4px}
+</style>
+<script>
+(function(){
+  var keys=["sx-lang","sx-lang"];
+  var q=new URLSearchParams(location.search).get('lang'), saved=null;
+  function fromKey(k){
+    try{
+      if(k && typeof k==='object' && k.json){
+        var raw=localStorage.getItem(k.json); if(!raw) return null;
+        var o=JSON.parse(raw); return o && o[k.field] ? String(o[k.field]) : null;
+      }
+      return localStorage.getItem(k);
+    }catch(e){ return null }
+  }
+  for(var i=0;i<keys.length;i++){ var v=fromKey(keys[i]); if(v){saved=v;break} }
+  if(!saved){ try{ saved=navigator.language||null }catch(e){} }
+  var ar = q ? q==='ar' : /^ar/i.test(saved||'');
+  function paint(){
+    var h=document.documentElement; h.lang=ar?'ar':'en'; h.dir=ar?'rtl':'ltr';
+    document.title=ar?"سياسة الخصوصية في IDENT":"IDENT privacy policy";
+  }
+  paint();
+  window.__toggleLang=function(){
+    ar=!ar; paint();
+    try{ localStorage.setItem("sx-lang", ar?'ar':'en') }catch(e){}
+  };
+})();
+</script><style id="datum-frame-css">
+html[data-datum-embed] .top,html[data-datum-embed] .bar,html[data-datum-embed] main>nav{display:none!important}
+html[data-datum-embed] main{padding-top:18px}
+html[data-datum-theme="light"]{color-scheme:light}
+html[data-datum-theme="light"] body{background:#ffffff;color:#14161c}
+html[data-datum-theme="light"] h1,html[data-datum-theme="light"] h2,html[data-datum-theme="light"] h3,html[data-datum-theme="light"] strong{color:#14161c}
+html[data-datum-theme="light"] p,html[data-datum-theme="light"] li{color:#2b3040}
+html[data-datum-theme="light"] a{color:#2740c8}
+html[data-datum-theme="light"] #sub{color:#5b6376}
+html[data-datum-theme="light"] .lang,html[data-datum-theme="light"] #lang{background:#fff;color:#2b3040;border-color:#c9cfdd}
+html[data-datum-theme="light"] .gov{background:#f2f4fb;border-inline-start-color:#2740c8}
+html[data-datum-theme="light"] .gov p{color:#3a4157}
+html[data-datum-theme="light"] code{background:#f2f4fb;border-color:#d8ddea;color:#14161c}
+html[data-datum-theme="light"] hr{border-color:#e2e6ef}
+html[data-datum-theme="light"] footer{color:#5b6376}
+</style>
+<script>
+(function(){try{
+ var q=new URLSearchParams(location.search),h=document.documentElement;
+ var e=q.get("embed");
+ if(e==="1"||e==="true"||e==="yes") h.setAttribute("data-datum-embed","");
+ var t=(q.get("theme")||"").toLowerCase();
+ if(t==="light"||t==="dark") h.setAttribute("data-datum-theme",t);
+}catch(x){}})();
+</script>
+</head></head><body><main>
+<div class="top">
+  <span style="font-size:13px;color:#7d89a8">Nur · DATUM</span>
+  <button class="lang" id="lg" type="button"><span class="only-ltr">العربية</span><span class="only-rtl">English</span></button>
+</div>
+<nav style="display:flex;gap:14px;font-size:13px;margin:0 0 18px"><a href="/nur/privacy"><span class="only-ltr">Privacy</span><span class="only-rtl">الخصوصية</span></a><a href="/nur/terms"><span class="only-ltr">Terms</span><span class="only-rtl">الشروط</span></a><a href="/"><span class="only-ltr">All DATUM policies</span><span class="only-rtl">كل سياسات DATUM</span></a></nav>
+<section class="en" lang="en">
+<h1>Nur privacy</h1>
+<p>Last updated: 9 December 2026. Published by DATUM.</p>
+<p>Nur is a Quran reader for the browser and for Android. This page says what it stores and what leaves your device. It is short because Nur does very little with your data.</p>
+<h2>No account</h2>
+<p>Nur has no sign-up and no sign-in. There is no email field and no login page. Nothing identifies you: the app sets no cookie, and it creates no identifier of any kind, so two people using Nur look identical to us.</p>
+<h2>What stays on your device</h2>
+<p>Everything Nur remembers is kept in your browser's local storage on the device you are using: your favourites, where you stopped reading, your memorisation records, your adhkar counts, the city you chose and your prayer settings, the reciter you picked, download progress, your language and your theme. The app's own files and any audio you download for offline listening are kept in the browser's cache. None of it is sent to us.</p>
+<h2>What leaves your device</h2>
+<p><b>Recitation audio.</b> When you play a verse or download a surah for offline listening, the audio is fetched from <code>everyayah.com</code>, a third-party host. That host sees the request: your IP address, the file path, the time and your browser's User-Agent. The path names the reciter and the verse (surah and ayah number), so it shows which verse was asked for. It receives no name, no account, no cookie and no identifier, because Nur has none to send. Nur does not set a referrer policy, so your browser sends only this site's origin with that request. That is how browsers behave, not a setting Nur controls.</p>
+<p><b>Everything else.</b> The Quran text, translations, tafsir, hadith, search and prayer times are files served from this site. Prayer times are calculated in your browser from a city table built into the app, so nothing is fetched and your location is never requested.</p>
+<h2>No analytics and no tracking</h2>
+<p>Nur loads no third-party script of any kind: no analytics, no crash reporting, no advertising pixel, no tracking beacon, no WebSocket and no background requests. Fonts, icons and the app manifest come from this site. There is no embedded frame, no preconnect and no DNS prefetch.</p>
+<h2>Hosting</h2>
+<p>The site is served by Cloudflare Pages. As with any host, Cloudflare sees the IP address and User-Agent of each request and its edge caches responses. That is hosting rather than something Nur asks for, but a page that lists who receives your requests should list the host too.</p>
+<h2>Sharing</h2>
+<p>When you share a verse, Nur hands the text to your operating system's share sheet. Nur makes no request of its own for that.</p>
+<h2>Keeping and deleting data</h2>
+<p>We store nothing about you, so there is nothing on our side to keep or to delete. What is on your device stays until you clear this site's data in your browser or uninstall the app, and you can do either whenever you want.</p>
+<h2>Children</h2>
+<p>Nur is not directed at children under 13, and because it collects nothing at all, it collects nothing about them either.</p>
+<h2>Changes</h2>
+<p>If this policy changes, the date above changes with it.</p>
+<p><a href="https://mishkatquran.pages.dev/" target="_top">Back to Nur</a> · <a href="mailto:aethontechgroup@gmail.com">aethontechgroup@gmail.com</a></p>
+</section>
+<section class="ar" lang="ar" dir="rtl">
+<h1>سياسة الخصوصية في Nur</h1>
+<p>آخر تحديث: 9 ديسمبر 2026. منشورة بواسطة DATUM.</p>
+<div class="gov"><p>النسخة الإنجليزية من الصفحة دي هي المرجع. لو حصل اختلاف بين النسختين في أي وقت، النص الإنجليزي هو اللي بيتطبّق.</p></div>
+<p>Nur تطبيق لقراءة القرآن في المتصفح وعلى أندرويد. الصفحة دي بتوضّح إيه اللي بيتخزّن وإيه اللي بيخرج من جهازك، وهي قصيرة لأن Nur ما بيعملش حاجة كبيرة ببياناتك.</p>
+<h2>مفيش حساب</h2>
+<p>Nur مافيهوش تسجيل ولا دخول. مافيش خانة بريد ولا صفحة دخول. مافيش حاجة بتعرّفك: التطبيق ما بيحطّش كوكيز، وما بيعملش أي معرّف من أي نوع، فشخصين بيستخدموا Nur بيبقوا بالنسبالنا زي بعض بالظبط.</p>
+<h2>إيه اللي بيفضل على جهازك</h2>
+<p>كل حاجة Nur بيفتكرها متخزّنة في local storage بتاع المتصفح على الجهاز اللي بتستخدمه: المفضلة، وآخر مكان وقفت فيه، وسجلات الحفظ، وعدّ الأذكار، والمدينة اللي اخترتها وإعدادات الصلاة، والقارئ اللي اخترته، وتقدّم التنزيل، واللغة والثيم. ملفات التطبيق وأي صوت بتنزّله للسمع من غير نت بيتخزّنوا في cache المتصفح. ولا حاجة من دي بتتبعتلنا.</p>
+<h2>إيه اللي بيخرج من جهازك</h2>
+<p><b>الصوت.</b> لما تشغّل آية أو تنزّل سورة للسمع من غير نت، الصوت بييجي من <code>everyayah.com</code>، وهو مضيف خارجي. المضيف ده بيشوف الطلب: عنوان الشبكة بتاعك، ومسار الملف، والوقت، وUser-Agent بتاع متصفحك. والمسار فيه اسم القارئ ورقم السورة والآية، يعني بيبان أي آية اتطلبت. وما بيوصلوش اسم ولا حساب ولا كوكي ولا أي معرّف، لأن Nur ماعندهوش حاجة يبعتها. وNur ما بيحدّدش referrer policy، فالمتصفح بيبعت أصل الموقع ده بس مع الطلب. ده سلوك المتصفحات، مش إعداد Nur بيتحكم فيه.</p>
+<p><b>أي حاجة تانية.</b> نص القرآن والترجمات والتفسير والحديث والبحث ومواقيت الصلاة كلها ملفات بتتخدم من الموقع ده. ومواقيت الصلاة بتتحسب في متصفحك من جدول مدن مبني جوّا التطبيق، فمافيش أي طلب ولا أي سؤال عن موقعك.</p>
+<h2>مفيش تحليلات ولا تتبّع</h2>
+<p>Nur ما بيحمّلش أي سكربت من طرف تالت من أي نوع: لا تحليلات، ولا تقارير أعطال، ولا بكسل إعلانات، ولا أداة تتبّع، ولا WebSocket، ولا طلبات في الخلفية. الخطوط والأيقونات وملف التطبيق كلها من الموقع ده. ومافيش إطار مضمّن ولا preconnect ولا DNS prefetch.</p>
+<h2>الاستضافة</h2>
+<p>الموقع مستضاف على Cloudflare Pages. وزي أي مستضيف، Cloudflare بيشوف عنوان الشبكة وUser-Agent لكل طلب، والـ edge بيعمل cache للردود. دي استضافة مش حاجة Nur بيطلبها، بس صفحة بتعدّ اللي بيستلم طلباتك لازم تعدّ المستضيف كمان.</p>
+<h2>المشاركة</h2>
+<p>لما تشارك آية، Nur بيسلّم النص لشيت المشاركة بتاع نظام التشغيل، وما بيعملش أي طلب لوحده عشان كده.</p>
+<h2>الاحتفاظ بالبيانات وحذفها</h2>
+<p>إحنا ما بنخزّنش عنك حاجة، فمافيش عندنا حاجة نحتفظ بيها أو نمسحها. اللي على جهازك بيفضل لحد ما تمسح بيانات الموقع من المتصفح أو تشيل التطبيق، وتقدر تعمل أي واحد فيهم وقت ما تحب.</p>
+<h2>الأطفال</h2>
+<p>Nur مش موجّه للأطفال تحت 13 سنة، وبما إنه ما بيجمعش أي حاجة خالص، فهو ما بيجمعش عنهم حاجة كمان.</p>
+<h2>التغييرات</h2>
+<p>لو السياسة دي اتغيّرت، التاريخ اللي فوق بيتغيّر معاها.</p>
+<p><a href="https://mishkatquran.pages.dev/" target="_top">رجوع لـ Nur</a> · <a href="mailto:aethontechgroup@gmail.com">aethontechgroup@gmail.com</a></p>
+</section>
+<script>document.getElementById('lg').onclick=function(){ window.__toggleLang(); };</script>
+<script>(function(){function sync(){var ar=document.documentElement.dir==="rtl";document.querySelectorAll(".en,.ar").forEach(function(el){el.hidden=(el.classList.contains("en")===ar)});}var mo=new MutationObserver(sync);mo.observe(document.documentElement,{attributes:true,attributeFilter:["dir"]});sync();})();</script></body></html>

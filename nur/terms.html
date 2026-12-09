@@ -1,0 +1,133 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nur terms</title>
+<style>
+body{margin:0;background:#070b16;color:#e8ecf7;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.65}
+main{max-width:720px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:18px;margin-top:28px}
+p,li{color:#c4cce0;font-size:15px}
+a{color:#8fa4ff}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.lang{border:1px solid #2a3555;background:#0d1426;color:#c9d3ea;border-radius:99px;padding:6px 14px;font-size:13px;cursor:pointer;font-family:inherit}
+.gov{border-inline-start:3px solid #5b7cfa;background:#0d1426;border-radius:8px;padding:10px 14px;margin:16px 0 4px}
+.gov p{margin:0;font-size:14px;color:#aab6d4}
+html[dir="rtl"] .en{display:none}
+html[dir="ltr"] .ar{display:none}
+html[dir="rtl"] .only-ltr{display:none}
+html[dir="ltr"] .only-rtl{display:none}
+[hidden]{display:none!important}
+html[dir="rtl"] body{font-family:system-ui,-apple-system,'Segoe UI','Noto Naskh Arabic',Tahoma,sans-serif}
+html[dir="rtl"] ul{padding-inline-start:20px}
+code{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em;background:#111a2e;border:1px solid #1e2a44;border-radius:4px;padding:0 4px}
+</style>
+<script>
+(function(){
+  var keys=["sx-lang","sx-lang"];
+  var q=new URLSearchParams(location.search).get('lang'), saved=null;
+  function fromKey(k){
+    try{
+      if(k && typeof k==='object' && k.json){
+        var raw=localStorage.getItem(k.json); if(!raw) return null;
+        var o=JSON.parse(raw); return o && o[k.field] ? String(o[k.field]) : null;
+      }
+      return localStorage.getItem(k);
+    }catch(e){ return null }
+  }
+  for(var i=0;i<keys.length;i++){ var v=fromKey(keys[i]); if(v){saved=v;break} }
+  if(!saved){ try{ saved=navigator.language||null }catch(e){} }
+  var ar = q ? q==='ar' : /^ar/i.test(saved||'');
+  function paint(){
+    var h=document.documentElement; h.lang=ar?'ar':'en'; h.dir=ar?'rtl':'ltr';
+    document.title=ar?"شروط استخدام IDENT":"IDENT terms of service";
+  }
+  paint();
+  window.__toggleLang=function(){
+    ar=!ar; paint();
+    try{ localStorage.setItem("sx-lang", ar?'ar':'en') }catch(e){}
+  };
+})();
+</script><style id="datum-frame-css">
+html[data-datum-embed] .top,html[data-datum-embed] .bar,html[data-datum-embed] main>nav{display:none!important}
+html[data-datum-embed] main{padding-top:18px}
+html[data-datum-theme="light"]{color-scheme:light}
+html[data-datum-theme="light"] body{background:#ffffff;color:#14161c}
+html[data-datum-theme="light"] h1,html[data-datum-theme="light"] h2,html[data-datum-theme="light"] h3,html[data-datum-theme="light"] strong{color:#14161c}
+html[data-datum-theme="light"] p,html[data-datum-theme="light"] li{color:#2b3040}
+html[data-datum-theme="light"] a{color:#2740c8}
+html[data-datum-theme="light"] #sub{color:#5b6376}
+html[data-datum-theme="light"] .lang,html[data-datum-theme="light"] #lang{background:#fff;color:#2b3040;border-color:#c9cfdd}
+html[data-datum-theme="light"] .gov{background:#f2f4fb;border-inline-start-color:#2740c8}
+html[data-datum-theme="light"] .gov p{color:#3a4157}
+html[data-datum-theme="light"] code{background:#f2f4fb;border-color:#d8ddea;color:#14161c}
+html[data-datum-theme="light"] hr{border-color:#e2e6ef}
+html[data-datum-theme="light"] footer{color:#5b6376}
+</style>
+<script>
+(function(){try{
+ var q=new URLSearchParams(location.search),h=document.documentElement;
+ var e=q.get("embed");
+ if(e==="1"||e==="true"||e==="yes") h.setAttribute("data-datum-embed","");
+ var t=(q.get("theme")||"").toLowerCase();
+ if(t==="light"||t==="dark") h.setAttribute("data-datum-theme",t);
+}catch(x){}})();
+</script>
+</head></head><body><main>
+<div class="top">
+  <span style="font-size:13px;color:#7d89a8">Nur · DATUM</span>
+  <button class="lang" id="lg" type="button"><span class="only-ltr">العربية</span><span class="only-rtl">English</span></button>
+</div>
+<nav style="display:flex;gap:14px;font-size:13px;margin:0 0 18px"><a href="/nur/privacy"><span class="only-ltr">Privacy</span><span class="only-rtl">الخصوصية</span></a><a href="/nur/terms"><span class="only-ltr">Terms</span><span class="only-rtl">الشروط</span></a><a href="/"><span class="only-ltr">All DATUM policies</span><span class="only-rtl">كل سياسات DATUM</span></a></nav>
+<section class="en" lang="en">
+<h1>Nur terms</h1>
+<p>Last updated: 9 December 2026. Published by DATUM.</p>
+<p>These terms cover your use of Nur, a Quran reader for the browser and for Android. By using it you accept them.</p>
+<h2>The app</h2>
+<p>Nur reads the Quran, plays recitation, keeps your place and your memorisation records, and shows prayer times for a city you choose. It runs in your browser or on your phone. What it keeps is kept on your device, as the privacy page describes.</p>
+<h2>No account, nothing to lose access to</h2>
+<p>There is no account to create and no password to keep. Because your data lives on your device and not with us, clearing your browser's data or uninstalling the app removes it and we cannot restore it. If a memorisation record matters to you, keep your own copy of it somewhere else.</p>
+<h2>The Quran text and the translations</h2>
+<p>The Quran text, the translations, the tafsir and the hadith that Nur shows come from the sources the app includes. We do not claim to own them, and we do not charge for them. We have not altered the Arabic text. A translation is a human work with its own translator, and a meaning can be lost or changed in translation: where a ruling matters, go back to the Arabic and to people who know.</p>
+<h2>Recitation audio</h2>
+<p>Recitation audio is streamed or downloaded from <code>everyayah.com</code>, a third party, and that host's own terms and privacy practices apply to those requests. If it is unreachable, or a reciter is removed, the audio stops working and the rest of the app keeps working.</p>
+<h2>Acceptable use</h2>
+<p>Use Nur to read, listen and memorise. Do not use it to break the law, to attack or overload the hosts it reads from, or to redistribute the audio in a way that breaks that host's terms.</p>
+<h2>Names and marks</h2>
+<p>Nur and DATUM are our names. Do not use them to suggest that we endorse something we have not endorsed.</p>
+<h2>Changes and availability</h2>
+<p>We may add, change or remove features, and the app may be unavailable while it is updated. If we stop publishing Nur, the app on your device keeps working as far as it does not depend on a host, and we will say so on this site.</p>
+<h2>No warranty</h2>
+<p>Nur is provided as it is, without warranties of any kind. We do not promise that it will always be available, that every recitation will stream, or that prayer times are correct for your exact location: they are calculated from a city table and a calculation method, and a local mosque may differ. Check with your mosque where it matters.</p>
+<h2>Liability</h2>
+<p>To the extent the law allows, DATUM is not liable for indirect or consequential loss arising from your use of Nur, including lost memorisation records that were only stored on your device.</p>
+<h2>Governing law and who you are dealing with</h2>
+<p>These terms are between you and DATUM Technology Group. These terms are governed by the laws of the Arab Republic of Egypt, and a dispute that we cannot settle by talking is heard by the courts of Cairo.</p>
+<p><a href="https://mishkatquran.pages.dev/" target="_top">Back to Nur</a> · <a href="mailto:aethontechgroup@gmail.com">aethontechgroup@gmail.com</a></p>
+</section>
+<section class="ar" lang="ar" dir="rtl">
+<h1>شروط استخدام Nur</h1>
+<p>آخر تحديث: 9 ديسمبر 2026. منشورة بواسطة DATUM.</p>
+<div class="gov"><p>النسخة الإنجليزية من الصفحة دي هي المرجع. لو حصل اختلاف بين النسختين في أي وقت، النص الإنجليزي هو اللي بيتطبّق.</p></div>
+<p>الشروط دي بتغطّي استخدامك لـ Nur، وهو تطبيق لقراءة القرآن في المتصفح وعلى أندرويد. باستخدامك ليه انت بتقبلها.</p>
+<h2>التطبيق</h2>
+<p>Nur بيقرا القرآن، وبيشغّل التلاوة، وبيحفظ مكانك وسجلات حفظك، وبيوريك مواقيت الصلاة لمدينة انت بتختارها. بيشتغل في متصفحك أو على تليفونك. واللي بيحتفظ بيه بيكون على جهازك، زي ما صفحة الخصوصية بتقول.</p>
+<h2>مفيش حساب، فمافيش حاجة تتفقد الوصول ليها</h2>
+<p>مافيش حساب تعمله ولا كلمة سر تحفظها. وبما إن بياناتك على جهازك مش عندنا، فمسح بيانات المتصفح أو شيل التطبيق بيمسحها وإحنا ما نقدرش نرجّعها. لو سجل حفظ مهم بالنسبالك، خد نسخة منه في مكان تاني.</p>
+<h2>نص القرآن والترجمات</h2>
+<p>نص القرآن والترجمات والتفسير والحديث اللي Nur بيعرضها جايّة من المصادر اللي التطبيق شاملها. إحنا ما بنقولش إننا بنملكها، وما بنتقاضاش فلوس عليها. والنص العربي ما اتغيّرش. والترجمة شغل بشري وليه مترجم صاحبه، والمعنى ممكن يضيع أو يتغيّر في الترجمة: ولو الحكم مهم، ارجع للنص العربي وللناس اللي بتفهم.</p>
+<h2>التسجيلات الصوتية</h2>
+<p>التلاوة بتتخدم أو بتتنزّل من <code>everyayah.com</code>، وهو طرف تالت، وشروطه وممارساته في الخصوصية بتتطبّق على الطلبات دي. ولو مش متاح، أو قارئ اتشال، الصوت بيقف والباقي في التطبيق بيفضل شغال.</p>
+<h2>الاستخدام المقبول</h2>
+<p>استخدم Nur للقراءة والسمع والحفظ. وما تستخدمهوش إنك تكسر القانون، أو تهاجم أو تزحم المضيفين اللي بيقرا منهم، أو تعيد توزيع الصوت بشكل يخالف شروط المضيف ده.</p>
+<h2>الأسماء والعلامات</h2>
+<p>Nur وDATUM أسماء بتاعتنا. ما تستخدمهاش بشكل يوحّي إننا بنأيّد حاجة إحنا ما أيّدناهاش.</p>
+<h2>التغييرات والتوفّر</h2>
+<p>ممكن نضيف أو نغيّر أو نشيل ميزات، وممكن التطبيق ما يبقاش متاح وقت التحديث. ولو وقفنا نشر Nur، التطبيق اللي على جهازك بيفضل شغال بالقد اللي ما بيعتمدش على مضيف، وهنقول ده على الموقع.</p>
+<h2>من غير ضمان</h2>
+<p>Nur بيتقدّم زي ما هو، من غير أي ضمانات. إحنا ما بنوعدش إنه هيبقى متاح دايمًا، ولا إن كل تلاوة هتشتغل، ولا إن مواقيت الصلاة مظبوطة لمكانك بالظبط: هي بتتحسب من جدول مدن وطريقة حساب، والمسجد اللي جنبك ممكن يختلف. اسأل مسجدك لو الموضوع مهم.</p>
+<h2>المسؤولية</h2>
+<p>بالقد اللي القانون بيسمح، DATUM مش مسؤولة عن أي خسارة غير مباشرة أو تبعية من استخدامك لـ Nur، ومنها سجلات الحفظ اللي كانت متخزّنة على جهازك بس.</p>
+<h2>القانون اللي بيحكم الاتفاق ومين الطرف التاني</h2>
+<p>الشروط دي بينك وبين DATUM Technology Group. وبيحكمها قانون جمهورية مصر العربية، وأي خلاف ما نقدرش نحلّه بالكلام بيتحكم فيه محاكم القاهرة.</p>
+<p><a href="https://mishkatquran.pages.dev/" target="_top">رجوع لـ Nur</a> · <a href="mailto:aethontechgroup@gmail.com">aethontechgroup@gmail.com</a></p>
+</section>
+<script>document.getElementById('lg').onclick=function(){ window.__toggleLang(); };</script>
+<script>(function(){function sync(){var ar=document.documentElement.dir==="rtl";document.querySelectorAll(".en,.ar").forEach(function(el){el.hidden=(el.classList.contains("en")===ar)});}var mo=new MutationObserver(sync);mo.observe(document.documentElement,{attributes:true,attributeFilter:["dir"]});sync();})();</script></body></html>

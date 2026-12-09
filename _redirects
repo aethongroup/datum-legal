@@ -16,3 +16,8 @@
 /datum-site/terms https://datumhq.pages.dev/terms 301
 /datum-site https://datumhq.pages.dev/ 301
 /datum-site/* https://datumhq.pages.dev/ 301
+
+# /mahdy/ is withdrawn on purpose, not by omission (2026-12-09). Al Mahdy is a private app for one
+# yard: distributed by hand to a handful of phones, no store listing, no sign-up. A public legal
+# page for it would describe a service nobody can reach, so there is none. If it is ever published
+# in a store, it gets its own pair then, and that is the moment this note stops being true.
