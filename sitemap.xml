@@ -3,8 +3,8 @@
      hosts needs proof of ownership for every host in it, so the DATUM HQ sitemap lists
      only datumhq.pages.dev. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://datum-legal.pages.dev/sentrix/privacy</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://datum-legal.pages.dev/sentrix/terms</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://datum-legal.pages.dev/ident/privacy</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://datum-legal.pages.dev/ident/terms</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
   <url><loc>https://datum-legal.pages.dev/lucid/privacy</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
   <url><loc>https://datum-legal.pages.dev/lucid/terms</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
   <url><loc>https://datum-legal.pages.dev/eon/privacy</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
@@ -21,6 +21,6 @@
   <url><loc>https://datum-legal.pages.dev/orion/terms</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
   <url><loc>https://datum-legal.pages.dev/mahdy/privacy</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
   <url><loc>https://datum-legal.pages.dev/mahdy/terms</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://datum-legal.pages.dev/datum-site/privacy</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://datum-legal.pages.dev/datum-site/terms</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://datumhq.pages.dev/privacy</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://datumhq.pages.dev/terms</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
 </urlset>

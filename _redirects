@@ -1,5 +1,18 @@
-# The IDENT page was renamed from SENTRIX and still links to /ident/privacy and /ident/terms,
-# while the pages live under /sentrix/. A permanent redirect keeps every old-name link working
-# instead of editing the page. Added 2026-12-08.
-/ident /sentrix 301
-/ident/* /sentrix/:splat 301
+# The product is IDENT. It was called SENTRIX, and the pages still lived under /sentrix/ with a
+# redirect pointing the new name at the old path, so the canonical legal URL for IDENT was the
+# name it no longer uses while the page body said IDENT twelve times and SENTRIX not once. The
+# site has always treated IDENT as the public name (datumhq 301s /sentrix/ to /ident/), so the
+# pages moved to /ident/ on 2026-12-09 and the old name redirects here instead. The app host
+# sentrix.aethongroup.workers.dev is unchanged: that is where the product runs, not what it is
+# called.
+/sentrix /ident 301
+/sentrix/* /ident/:splat 301
+
+# The company's own pair lived here at /datum-site/ while the hub served a shorter English-only
+# privacy page and no terms at all. Two copies of one policy is how a policy drifts, so the pair
+# moved to the hub on 2026-12-09 and these URLs point at it. The hub is where a visitor meets the
+# company; the legal site is where each product's policy lives.
+/datum-site/privacy https://datumhq.pages.dev/privacy 301
+/datum-site/terms https://datumhq.pages.dev/terms 301
+/datum-site https://datumhq.pages.dev/ 301
+/datum-site/* https://datumhq.pages.dev/ 301
