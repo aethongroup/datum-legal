@@ -21,3 +21,12 @@
 # yard: distributed by hand to a handful of phones, no store listing, no sign-up. A public legal
 # page for it would describe a service nobody can reach, so there is none. If it is ever published
 # in a store, it gets its own pair then, and that is the moment this note stops being true.
+
+# Those withdrawn URLs are still in strangers' hands: a saved link, a store-review note, a message
+# to a friend. Until 2026-12-09 they answered with a real policy, so a link to one now must land
+# somewhere that explains itself rather than on a not-found that reads like the policy was pulled.
+# A 302, not a 301: the note above says Al Mahdy gets its own pair if it is ever published, and a
+# permanent redirect would be a promise this file cannot keep.
+/mahdy/privacy / 302
+/mahdy/terms / 302
+/mahdy/* / 302
