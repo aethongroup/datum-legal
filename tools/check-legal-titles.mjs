@@ -66,93 +66,120 @@ for (const p of PRODUCTS) {
 }
 
 const PAGES = Object.keys(TEMPLATES);
-const dirs = readdirSync(ROOT).filter((d) => {
-  const p = join(ROOT, d);
-  return statSync(p).isDirectory() && !d.startsWith(".") && d !== "functions" && d !== "node_modules" && d !== "tools";
-});
-const products = dirs.filter((d) => PAGES.some((pg) => existsSync(join(ROOT, d, pg + ".html"))));
+
+/* The tree is enumerated, not listed. Every .html file under a product directory is a page, and a
+   page's path has to resolve to a registry entry - so a directory for a product that is not DATUM's
+   turns this red because /kelmo/privacy resolves to nothing, not because somebody remembered to ban
+   the word. The rule is structural: a product page lives under a product directory, so only files
+   below the root are pages. The root's own index.html and 404.html are the shell, and the shell is
+   skipped by depth rather than by name, which is the same reason no name list is needed here. */
+const SKIP_DIRS = new Set([".git", ".github", ".wrangler", "node_modules", "functions", "tools"]);
+function walk(dir, rel) {
+  const out = [];
+  for (const entry of readdirSync(dir)) {
+    if (SKIP_DIRS.has(entry)) continue;
+    const abs = join(dir, entry);
+    const relPath = rel ? rel + "/" + entry : entry;
+    const st = statSync(abs);
+    if (st.isDirectory()) out.push(...walk(abs, relPath));
+    else if (entry.endsWith(".html")) out.push(relPath);
+  }
+  return out;
+}
+const allPages = walk(ROOT, "");
+if (!allPages.length) {
+  console.log("LEGAL TITLES COULD NOT RUN: the tree holds no .html files");
+  process.exit(3);
+}
+const pagePaths = allPages.map((f) => "/" + f.replace(/\.html$/, "").replace(/(^|\/)index$/, "$1"));
+const products = [...new Set(allPages.filter((f) => f.includes("/")).map((f) => f.split("/")[0]))];
 if (!products.length) {
-  console.log("LEGAL TITLES COULD NOT RUN: no product directory holds a privacy.html or terms.html");
+  console.log("LEGAL TITLES COULD NOT RUN: no page sits under a product directory");
   process.exit(3);
 }
 
 const problems = [];
 let checked = 0;
 
-/* A directory whose pages exist but whose prefix is not in the registry is a page that will keep
-   whatever title it carries. Said once, as its own problem. */
-for (const product of products) {
-  if (!byPrefix.has(product)) {
-    problems.push(`${product}/: no registry entry has this path prefix, so its pages cannot derive a title`);
+for (const relPath of allPages) {
+  /* A page below the root is a product page; its path is what the browser will ask for. */
+  if (!relPath.includes("/")) continue;
+  checked++;
+  const segs = relPath.replace(/\.html$/, "").split("/");
+  const urlPath = "/" + segs.join("/");
+  const entry = byPrefix.get(segs[0]);
+  const page = segs[segs.length - 1];
+
+  /* Direction 1, at the level of paths: every page's path must resolve to a registry entry. This is
+     what turns a directory for a product that is not DATUM's red without a list of names to keep in
+     step - the path resolves to nothing, and a page whose title cannot be derived is a page that
+     will keep whatever title it carries. */
+  if (!entry) {
+    problems.push(`${relPath}: its path ${urlPath} resolves to no registry entry, so this page cannot derive a title - a directory here is a product this site does not serve`);
+    continue;
   }
-}
+  if (!TEMPLATES[page]) {
+    problems.push(`${relPath}: its path ${urlPath} names no known page type (${Object.keys(TEMPLATES).join(", ")}), so no title can be derived`);
+    continue;
+  }
 
-for (const product of products) {
-  const entry = byPrefix.get(product);
-  if (!entry) continue;
-  for (const page of PAGES) {
-    const file = join(ROOT, product, page + ".html");
-    if (!existsSync(file)) continue;
-    checked++;
-    const html = readFileSync(file, "utf8");
+  const html = readFileSync(join(ROOT, relPath), "utf8");
 
-    /* Direction 0: a page that writes its own title is the defect's shape, whatever it says today.
-       Its two strings are still read and named, because "this page carries a literal" is a weaker
-       report than "this page says IDENT and it is Nur's" - and the second is what happened. */
-    const lit = /document\.title\s*=\s*ar\s*\?\s*(["'])([^"']*)\1\s*:\s*(["'])([^"']*)\3/.exec(html)
-      || /document\.title\s*=\s*(["'])([^"']*)\1/.exec(html);
-    if (lit) {
-      const said = lit[4] !== undefined
-        ? [{ lang: "ar", text: lit[2] }, { lang: "en", text: lit[4] }]
-        : [{ lang: "en", text: lit[2] }];
-      const wrong = said.filter((x) => !x.text.includes(entry.name));
-      if (wrong.length) {
-        problems.push(`${product}/${page}.html: writes its own title literal, and it says ${wrong.map((w) => `${w.lang} "${w.text}"`).join(" and ")} - not ${entry.name}`);
-      } else {
-        problems.push(`${product}/${page}.html: writes its own title literal, which is how a copied product name comes back`);
-      }
-      continue;
-    }
-    if (!/legal-title\.js/.test(html)) {
-      problems.push(`${product}/${page}.html: does not load legal-title.js, so its title cannot follow its path`);
-      continue;
-    }
-
-    for (const ar of [false, true]) {
-      const lang = ar ? "ar" : "en";
-      const title = legalTitle(`/${product}/${page}`, ar);
-      if (!title) {
-        problems.push(`${product}/${page}.html (${lang}): resolved no title for its own path`);
-        continue;
-      }
-      /* Direction 1: exactly the registry's template for this product. */
-      const tpl = TEMPLATES[page][lang];
-      const expected = tpl.pre + entry.name + tpl.post;
-      if (title !== expected) {
-        problems.push(`${product}/${page}.html (${lang}): resolved "${title}", expected "${expected}"`);
-        continue;
-      }
-      /* Direction 2: the variable part must be a registry name. Taken from the title itself rather
-         than from the registry, so this reads what a person would read. */
-      let said = title;
-      if (tpl.pre && said.startsWith(tpl.pre)) said = said.slice(tpl.pre.length);
-      if (tpl.post && said.endsWith(tpl.post)) said = said.slice(0, -tpl.post.length);
-      if (!registryNames.has(said)) {
-        problems.push(`${product}/${page}.html (${lang}): resolved "${title}", whose product name "${said}" is not in the registry`);
-      }
-    }
-
-    /* The document's own static title: what a crawler reads, and what shows before the script runs. */
-    const stat = /<title>([^<]*)<\/title>/i.exec(html);
-    if (!stat) {
-      problems.push(`${product}/${page}.html: carries no static <title>`);
-    } else if (!stat[1].includes(entry.name)) {
-      problems.push(`${product}/${page}.html: static <title> is "${stat[1]}", which does not name ${entry.name}`);
+  /* Direction 0: a page that writes its own title is the defect's shape, whatever it says today.
+     Its two strings are still read and named, because "this page carries a literal" is a weaker
+     report than "this page says IDENT and it is Nur's" - and the second is what happened. */
+  const lit = /document\.title\s*=\s*ar\s*\?\s*(["'])([^"']*)\1\s*:\s*(["'])([^"']*)\3/.exec(html)
+    || /document\.title\s*=\s*(["'])([^"']*)\1/.exec(html);
+  if (lit) {
+    const said = lit[4] !== undefined
+      ? [{ lang: "ar", text: lit[2] }, { lang: "en", text: lit[4] }]
+      : [{ lang: "en", text: lit[2] }];
+    const wrong = said.filter((x) => !x.text.includes(entry.name));
+    if (wrong.length) {
+      problems.push(`${relPath}: writes its own title literal, and it says ${wrong.map((w) => `${w.lang} "${w.text}"`).join(" and ")} - not ${entry.name}`);
     } else {
-      for (const other of registryNames) {
-        if (other !== entry.name && stat[1].includes(other)) {
-          problems.push(`${product}/${page}.html: static <title> "${stat[1]}" also names ${other}`);
-        }
+      problems.push(`${relPath}: writes its own title literal, which is how a copied product name comes back`);
+    }
+    continue;
+  }
+  if (!/legal-title\.js/.test(html)) {
+    problems.push(`${relPath}: does not load legal-title.js, so its title cannot follow its path`);
+    continue;
+  }
+
+  for (const ar of [false, true]) {
+    const lang = ar ? "ar" : "en";
+    const title = legalTitle(urlPath, ar);
+    if (!title) {
+      problems.push(`${relPath} (${lang}): resolved no title for its own path`);
+      continue;
+    }
+    const tpl = TEMPLATES[page][lang];
+    const expected = tpl.pre + entry.name + tpl.post;
+    if (title !== expected) {
+      problems.push(`${relPath} (${lang}): resolved "${title}", expected "${expected}"`);
+      continue;
+    }
+    /* Direction 2: the variable part must be a registry name. Taken from the title itself rather
+       than from the registry, so this reads what a person would read. */
+    let said = title;
+    if (tpl.pre && said.startsWith(tpl.pre)) said = said.slice(tpl.pre.length);
+    if (tpl.post && said.endsWith(tpl.post)) said = said.slice(0, -tpl.post.length);
+    if (!registryNames.has(said)) {
+      problems.push(`${relPath} (${lang}): resolved "${title}", whose product name "${said}" is not in the registry`);
+    }
+  }
+
+  /* The document's own static title: what a crawler reads, and what shows before the script runs. */
+  const stat = /<title>([^<]*)<\/title>/i.exec(html);
+  if (!stat) {
+    problems.push(`${relPath}: carries no static <title>`);
+  } else if (!stat[1].includes(entry.name)) {
+    problems.push(`${relPath}: static <title> is "${stat[1]}", which does not name ${entry.name}`);
+  } else {
+    for (const other of registryNames) {
+      if (other !== entry.name && stat[1].includes(other)) {
+        problems.push(`${relPath}: static <title> "${stat[1]}" also names ${other}`);
       }
     }
   }
