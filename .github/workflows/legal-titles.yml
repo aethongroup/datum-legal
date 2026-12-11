@@ -1,0 +1,32 @@
+name: Legal titles name their own product
+
+# Every legal page's tab title must name the product whose path it is under, in both languages.
+#
+# Why this exists: on 2026-12-11 Nur's privacy and terms pages announced themselves as IDENT in the
+# browser tab - right Arabic, right heading, wrong product - because the title was a literal copied
+# from the first pair that was written. Third template placeholder to surface wearing another
+# product's name, so it is a check now, on every push rather than on whoever remembers to look.
+#
+# This is one of the two places it runs. The other is tools/deploy.sh, immediately before the
+# upload, because a check that only runs on push does not stop a deploy made from a laptop with the
+# check skipped - and this project has no git integration, so every deploy is made from a laptop.
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  legal-titles:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Every page names its own product, in both languages
+        run: node tools/check-legal-titles.mjs
