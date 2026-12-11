@@ -1,0 +1,32 @@
+name: Deploy datum-legal
+
+# This project had no deploy route at all: it is a Pages project with `source.type = none`, so a
+# push published nothing and the only way a policy page changed was somebody running
+# `tools/deploy.sh` from a machine. That is how the IDENT privacy page stayed wrong after its fix
+# was pushed on 2026-12-11.
+#
+# The workflow below calls the shared one, which runs this repo's own `tools/deploy.sh`: the secret
+# scan and the legal-title check run again immediately before the upload, and a non-zero exit from
+# either refuses the deploy. Nothing here duplicates those checks; the point is that they are in
+# front of the upload instead of beside it.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# One deploy at a time, and never cancel one that is mid-upload: a half-written deployment is the
+# failure this project's own script is written to avoid.
+concurrency:
+  group: pages-deploy-datum-legal
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    uses: aethongroup/.github/.github/workflows/pages-deploy.yml@main
+    with:
+      project: datum-legal
+      live_url: https://datum-legal.pages.dev
+    secrets: inherit
