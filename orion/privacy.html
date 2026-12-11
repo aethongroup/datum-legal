@@ -19,6 +19,7 @@ html[dir="rtl"] body{font-family:system-ui,-apple-system,'Segoe UI','Noto Naskh 
 html[dir="rtl"] ul{padding-inline-start:20px}
 code{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em;background:#111a2e;border:1px solid #1e2a44;border-radius:4px;padding:0 4px}
 </style>
+<script src="/legal-title.js"></script>
 <script>
 (function(){
   var keys=["sx-lang","prism-lang","omni.lang","forge-tl","redline-tl","lang"];
@@ -37,7 +38,7 @@ code{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:ui-mono
   var ar = q ? q==='ar' : /^ar/i.test(saved||'');
   function paint(){
     var h=document.documentElement; h.lang=ar?'ar':'en'; h.dir=ar?'rtl':'ltr';
-    document.title=ar?"سياسة الخصوصية في ORION":"ORION privacy policy";
+    var tt=legalTitle(location.pathname,ar); if(tt) document.title=tt;
   }
   paint();
   window.__toggleLang=function(){
