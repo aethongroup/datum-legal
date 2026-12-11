@@ -1,4 +1,4 @@
-name: Legal titles name their own product
+name: Legal pages: no secrets, and titles that name their own product
 
 # Every legal page's tab title must name the product whose path it is under, in both languages.
 #
@@ -21,7 +21,23 @@ permissions:
   contents: read
 
 jobs:
+  # First, because this repository is public: a credential committed here is permanent and
+  # world-readable the moment it is pushed. The scan that cleared the tree for publication was a
+  # hand-run pass over 14 commits, and a hand-run pass is not a control.
+  secret-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # a shallow clone cannot scan history, and says so instead of passing
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Nothing credential-shaped in the tree or the history
+        run: node tools/check-no-secrets.mjs
+
   legal-titles:
+    needs: secret-scan
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

@@ -39,3 +39,27 @@ path on this site is IDENT's. Worth knowing before anyone links the two, and wor
 `cortex`, `eon`, `forge`, `ident`, `lucid`, `nur`, `orion`, `prism`, `redline`. Kelmo and Al-Hayat are
 not DATUM's, carry no DATUM credit and have no legal pages here; a directory for either would be a
 defect, and `tools/check-legal-titles.mjs` fails on it because its path resolves to no registry entry.
+
+## Two things that look like something else
+
+Both cost time on 2026-12-11; neither is a defect.
+
+**A 403 straight after the repository was made public.** The first `git push` after the visibility
+flip was refused with `remote: Please ask the owner to check their account` and a 403. That reads
+like an account or billing problem and it is neither: it is the visibility change propagating. The
+same push went through on a retry seconds later, with the same token, unchanged.
+
+**A job that never starts because of billing.** On a private repository, a workflow whose account
+has a payment problem fails with a job that has zero steps and one annotation: "The job was not
+started because recent account payments have failed or your spending limit needs to be increased."
+From the run list it is indistinguishable from a broken workflow file - the YAML is fine, the
+trigger fired, and nothing ran. If a workflow here fails with no steps, look at the annotation
+before the YAML.
+
+## What runs, and where
+
+- `.github/workflows/legal-titles.yml` on every push: `check-no-secrets` first, then
+  `check-legal-titles`.
+- `tools/deploy.sh` runs both again immediately before the upload and refuses on any non-zero exit,
+  including 3 ("could not run"). This project has no git integration, so a deploy is a command
+  someone runs from a laptop, and a laptop can hold a tree that was never pushed.

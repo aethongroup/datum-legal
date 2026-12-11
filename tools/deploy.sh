@@ -18,6 +18,17 @@
 set -eu
 cd "$(dirname "$0")/.."
 
+# The scan runs here as well as in CI, for the same reason the title check does: a push that skips
+# CI still cannot publish, and this repository is public, so a credential is permanent the moment
+# it is committed.
+echo "== no secrets"
+node tools/check-no-secrets.mjs
+rc=$?
+if [ "$rc" -ne 0 ]; then
+  echo "DEPLOY REFUSED: the secret scan exited $rc, so nothing was uploaded"
+  exit "$rc"
+fi
+
 echo "== legal titles"
 node tools/check-legal-titles.mjs
 rc=$?
