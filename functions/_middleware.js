@@ -74,6 +74,36 @@ async function withCsp(response) {
 
 export { withCsp };
 
+/* The document declares its language, not just its sections.
+ *
+ * Both languages ship in the same bytes: an English section and an Arabic one, and a stylesheet rule
+ * that hides whichever does not match html[dir]. That rule only works once dir is right, and dir was
+ * only ever set by a client script - so the served document said lang="en" dir="ltr" for every reader,
+ * and the first h1 in it was "Nur privacy" on a page whose body was Arabic. A store reviewer reading
+ * the page before its script ran saw an Arabic policy whose first line was English (measured
+ * 2026-12-12 on datum-legal.pages.dev/nur/privacy?lang=ar).
+ *
+ * So the request's own language decides the document's attributes, here, before anything runs. The
+ * client script still flips them when someone switches language in place; this only makes the served
+ * document say what it is.
+ */
+const ARABIC = /[?&]lang=ar(?:&|=|$)/i;
+
+function declareLanguage(html, arabic) {
+  if (!arabic) return html;
+  return html.replace(/<html lang="en" dir="ltr">/i, '<html lang="ar" dir="rtl">');
+}
+
 export async function onRequest(context) {
-  return withCsp(await context.next());
+  const res = await context.next();
+  const ct = res.headers.get("content-type") || "";
+  if (!ct.includes("text/html")) return withCsp(res);
+  const arabic = ARABIC.test(new URL(context.request.url).search);
+  if (!arabic) return withCsp(res);
+  /* Read the body once, declare the language, then let withCsp compute its hashes over the bytes that
+     are actually served - the same order the CSP needs, since a rewritten body is a new digest. */
+  const body = await res.text();
+  const headers = new Headers(res.headers);
+  headers.delete("content-length");
+  return withCsp(new Response(declareLanguage(body, true), { status: res.status, statusText: res.statusText, headers }));
 }
