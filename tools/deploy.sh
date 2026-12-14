@@ -38,4 +38,29 @@ if [ "$rc" -ne 0 ]; then
 fi
 
 echo "== upload"
-exec npx --yes wrangler@latest pages deploy . --project-name=datum-legal --branch=main --commit-dirty=true
+COMMIT=$(git rev-parse HEAD)
+DIRTY=$([ -z "$(git status --porcelain)" ] && echo false || echo true)
+npx --yes wrangler@latest pages deploy . --project-name=datum-legal --branch=main \
+  --commit-hash "$COMMIT" --commit-dirty="$DIRTY"
+rc=$?
+[ "$rc" -eq 0 ] || { echo "DEPLOY FAILED: wrangler exited $rc, so this run cannot say what it published"; exit "$rc"; }
+# The host's own record of what it just took. A deployment that cannot name its commit, or that says the
+# tree was dirty, is not evidence of what it published. This line and the flag above are one change:
+# until 2026-12-14 these scripts told the host the tree was dirty whatever was true, so no readback could
+# have caught anything, and the fix without this check would be the same defect with better manners.
+REC=$(curl -sS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+  "https://api.cloudflare.com/client/v4/accounts/958e5017e0e74e6858938ea978382ae9/pages/projects/datum-legal/deployments?per_page=1")
+python3 - "$REC" "$COMMIT" <<'PYCHK'
+import json, sys
+d = json.loads(sys.argv[1])
+m = (d["result"][0]["deployment_trigger"]["metadata"] if d.get("result") else {})
+bad = []
+if (m.get("commit_hash") or "") != sys.argv[2]:
+    bad.append("the host records commit %s and this tree is %s" % (m.get("commit_hash") or "none", sys.argv[2]))
+if m.get("commit_dirty") not in (False, "false"):
+    bad.append("the host says the tree this deployment published was dirty (%s)" % (m.get("commit_dirty"),))
+if bad:
+    sys.exit("DEPLOY RECORD FAILED: " + "; ".join(bad))
+print("host record: commit %s, tree clean" % sys.argv[2])
+PYCHK
+
