@@ -36,9 +36,18 @@ path on this site is IDENT's. Worth knowing before anyone links the two, and wor
 
 ## The nine products here
 
-`cortex`, `eon`, `forge`, `ident`, `lucid`, `nur`, `orion`, `prism`, `redline`. Kelmo and Al-Hayat are
-not DATUM's, carry no DATUM credit and have no legal pages here; a directory for either would be a
-defect, and `tools/check-legal-titles.mjs` fails on it because its path resolves to no registry entry.
+`cortex`, `eon`, `forge`, `ident`, `lucid`, `nur`, `orion`, `prism`, `redline`, and - since 2026-12-22 -
+`alhayat`. Kelmo is not DATUM's, carries no DATUM credit and has no legal pages here; a directory for it
+would be a defect, and `tools/check-legal-titles.mjs` fails on it because its path resolves to no registry
+entry.
+
+Al-Hayat is the exception, and it is an exception on purpose rather than an oversight. It is still not a
+DATUM product and its pages carry no DATUM credit - the label on them says الحياة, not DATUM. The Al-Hayat
+Centre for Vocational Training commissioned its own privacy policy and terms, written from the room
+program's code rather than from a template, and a store listing needs a URL for them. There was nowhere
+else for that URL to live, so `/alhayat/` exists here with its entry in `legal-title.js`. The text is the
+centre's: it says who stores what, that fourteen of seventeen languages run on the server, and that the
+code editor fetches Pyodide from a CDN the first time someone runs Python.
 
 ## Two things that look like something else
 

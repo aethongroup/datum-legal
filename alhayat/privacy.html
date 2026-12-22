@@ -1,0 +1,164 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Al-Hayat privacy policy</title>
+<style>
+body{margin:0;background:#070b16;color:#e8ecf7;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.65}
+main{max-width:720px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:18px;margin-top:28px}
+p,li{color:#c4cce0;font-size:15px}
+a{color:#8fa4ff}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.lang{border:1px solid #2a3555;background:#0d1426;color:#c9d3ea;border-radius:99px;padding:6px 14px;font-size:13px;cursor:pointer;font-family:inherit}
+.gov{border-inline-start:3px solid #5b7cfa;background:#0d1426;border-radius:8px;padding:10px 14px;margin:16px 0 4px}
+.gov p{margin:0;font-size:14px;color:#aab6d4}
+html[dir="rtl"] .en{display:none}
+html[dir="ltr"] .ar{display:none}
+html[dir="rtl"] .only-ltr{display:none}
+html[dir="ltr"] .only-rtl{display:none}
+[hidden]{display:none!important}
+html[dir="rtl"] body{font-family:system-ui,-apple-system,'Segoe UI','Noto Naskh Arabic',Tahoma,sans-serif}
+html[dir="rtl"] ul{padding-inline-start:20px}
+code{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em;background:#111a2e;border:1px solid #1e2a44;border-radius:4px;padding:0 4px}
+</style>
+<script src="/legal-title.js"></script>
+<script>
+(function(){
+  var keys=["alhayat-lang","sx-lang"];
+  var q=new URLSearchParams(location.search).get('lang'), saved=null;
+  function fromKey(k){
+    try{
+      if(k && typeof k==='object' && k.json){
+        var raw=localStorage.getItem(k.json); if(!raw) return null;
+        var o=JSON.parse(raw); return o && o[k.field] ? String(o[k.field]) : null;
+      }
+      return localStorage.getItem(k);
+    }catch(e){ return null }
+  }
+  for(var i=0;i<keys.length;i++){ var v=fromKey(keys[i]); if(v){saved=v;break} }
+  if(!saved){ try{ saved=navigator.language||null }catch(e){} }
+  var ar = q ? q==='ar' : /^ar/i.test(saved||'');
+  function paint(){
+    var h=document.documentElement; h.lang=ar?'ar':'en'; h.dir=ar?'rtl':'ltr';
+    var tt=legalTitle(location.pathname,ar); if(tt) document.title=tt;
+  }
+  paint();
+  window.__toggleLang=function(){
+    ar=!ar; paint();
+    try{ localStorage.setItem("sx-lang", ar?'ar':'en') }catch(e){}
+  };
+})();
+</script><style id="datum-frame-css">
+html[data-datum-embed] .top,html[data-datum-embed] .bar,html[data-datum-embed] main>nav{display:none!important}
+html[data-datum-embed] main{padding-top:18px}
+html[data-datum-theme="light"]{color-scheme:light}
+html[data-datum-theme="light"] body{background:#ffffff;color:#14161c}
+html[data-datum-theme="light"] h1,html[data-datum-theme="light"] h2,html[data-datum-theme="light"] h3,html[data-datum-theme="light"] strong{color:#14161c}
+html[data-datum-theme="light"] p,html[data-datum-theme="light"] li{color:#2b3040}
+html[data-datum-theme="light"] a{color:#2740c8}
+html[data-datum-theme="light"] #sub{color:#5b6376}
+html[data-datum-theme="light"] .lang,html[data-datum-theme="light"] #lang{background:#fff;color:#2b3040;border-color:#c9cfdd}
+html[data-datum-theme="light"] .gov{background:#f2f4fb;border-inline-start-color:#2740c8}
+html[data-datum-theme="light"] .gov p{color:#3a4157}
+html[data-datum-theme="light"] code{background:#f2f4fb;border-color:#d8ddea;color:#14161c}
+html[data-datum-theme="light"] hr{border-color:#e2e6ef}
+html[data-datum-theme="light"] footer{color:#5b6376}
+</style>
+<script>
+(function(){try{
+ var q=new URLSearchParams(location.search),h=document.documentElement;
+ var e=q.get("embed");
+ if(e==="1"||e==="true"||e==="yes") h.setAttribute("data-datum-embed","");
+ var t=(q.get("theme")||"").toLowerCase();
+ if(t==="light"||t==="dark") h.setAttribute("data-datum-theme",t);
+}catch(x){}})();
+</script>
+</head></head><body><main>
+<div class="top">
+  <span style="font-size:13px;color:#7d89a8">الحياة</span>
+  <button class="lang" id="lg" type="button"><span class="only-ltr">العربية</span><span class="only-rtl">English</span></button>
+</div>
+<nav style="display:flex;gap:14px;font-size:13px;margin:0 0 18px"><a href="https://datum-legal.pages.dev/alhayat/privacy"><span class="only-ltr">Privacy</span><span class="only-rtl">الخصوصية</span></a><a href="https://datum-legal.pages.dev/alhayat/terms"><span class="only-ltr">Terms</span><span class="only-rtl">الشروط</span></a><a href="https://datum-legal.pages.dev/"><span class="only-ltr">All DATUM policies</span><span class="only-rtl">كل سياسات DATUM</span></a></nav>
+<section class="en" lang="en">
+<h1>Privacy — Al-Hayat</h1>
+<p>Al-Hayat Centre for Vocational Training, licensed by the Ministry of Labour. Last updated: 22 December 2026.</p>
+<p>This page says what the program actually does with your data. It was written from the code, not from a template. It is written by us, not by a lawyer, and it is not a claim of full legal coverage.</p>
+<h2>What is kept on your device</h2>
+<ul>
+<li>Your account name and a session token that stays after you sign in.</li>
+<li>Your progress: which exercises you answered in which lesson.</li>
+<li>The last lessons you opened, the interface language, light or dark, the colour choice, and the last screen and scroll position.</li>
+<li>Your picture, if you chose to add one. It is stored as a small square image.</li>
+<li>A device identifier the program makes up itself. It is not your phone's hardware id and it comes from nothing on the device.</li></ul>
+<p><b>The PIN is never kept on the device.</b> When you sign in it is sent to the server and checked there.</p>
+<h2>What is kept on the server</h2>
+<ul>
+<li>One account per student: the name as typed, a random salt, the PIN in a form it cannot be read back from, a session token, your progress, your last screen, and your picture if there is one.</li>
+<li>The room's messages while a circle is running.</li>
+<li>The program does <b>not</b> ask for or store an email address, a phone number, an address, a date of birth, or any payment data.</li></ul>
+<p><b>The PIN is stored with a deliberately slow one-way function</b> (PBKDF2-SHA256, 210,000 iterations, with a separate random salt per account). Someone who could read the store cannot walk a four-digit space cheaply, and the PIN itself cannot be recovered from what is stored.</p>
+<h2>Who can read it</h2>
+<ul>
+<li>Anyone who knows your name and your PIN. The PIN is the only door on an account.</li>
+<li>The centre, through its own Cloudflare account, which is where the data is stored.</li>
+<li>The program has <b>no</b> advertising tracking and no third-party analytics. The fonts and icons ship inside the program.</li>
+<li>One exception: the first time you run Python, the program downloads the Pyodide library from the jsDelivr host. jsDelivr sees the request and your IP address; it does not see the code you write. After that first time, Python runs without a connection.</li></ul>
+<h2>The code you write in the code section</h2>
+<ul>
+<li>JavaScript, HTML and TypeScript run <b>inside the program, on your device</b>. That code is not sent anywhere.</li>
+<li><b>Fourteen other languages</b> (Bash, SQL, PHP, Ruby, Java, C, C++, C#, Go, Rust, Kotlin, Swift, Dart, R) are sent <b>to the server</b> to run, because the device cannot run them. Code you write in those languages is sent to the centre's server when you press run, it runs there, and the centre's program sees it.</li>
+<li>Python runs inside the program, after downloading the Pyodide library from jsDelivr the first time (above).</li></ul>
+<h2>Your picture</h2>
+<p>If you add a picture it is stored on your account and shown in the room and the chat. If you would rather not, add none; the program works with the first letter of your name.</p>
+<h2>The centre's office (talk to the centre)</h2>
+<p>Not switched on in the build you have. When it is, a message you write to the centre is stored so someone at the centre can answer it, and that will be described here before it starts.</p>
+<h2>Deleting your data</h2>
+<p>There is no delete button in the program. To have your account, progress and picture removed, ask the centre and we will remove them. Nothing is deleted automatically, and no retention period is applied today — if we set one, it will be stated here before it is applied.</p>
+<h2>If this changes</h2>
+<p>Any change to this page is published here with a new date above. If a change affects data already stored about you, the centre tells you.</p>
+<h2>Contact</h2>
+<p>Al-Hayat Centre for Vocational Training. Ask about your data from inside the program or from the centre directly.</p>
+<p><a href="https://alhayat-room.aethongroup.workers.dev/" target="_top"><span class="only-ltr">Back to Al-Hayat</span><span class="only-rtl">رجوع لـ الحياة</span></a> · <a href="mailto:aethontechgroup@gmail.com">aethontechgroup@gmail.com</a></p>
+</section>
+<section class="ar" lang="ar" dir="rtl">
+<h1>الخصوصية — برنامج الحياة</h1>
+<p>مركز الحياة للتدريب المهني، مرخّص من وزارة العمل. آخر تحديث: ٢٢ ديسمبر ٢٠٢٦.</p>
+<p>هذه الصفحة تقول ما يفعله البرنامج فعلًا ببياناتك، مكتوبة من الكود نفسه لا من نموذج جاهز. كتبناها نحن لا محامٍ، وهي ليست وعدًا بالتغطية القانونية الكاملة.</p>
+<h2>إيه اللي بنحفظه على جهازك</h2>
+<ul>
+<li>اسم الحساب، ورمز الجلسة اللي بيفضل معاك بعد الدخول.</li>
+<li>تقدّمك: أي تمرين جاوبته في أي درس.</li>
+<li>آخر الدروس اللي فتحتها، واللغة، والوضع الليلي أو النهاري، واللون، وآخر شاشة ووقفت عندها.</li>
+<li>صورتك، لو أنت اللي ضفتها. بنحفظها صورة صغيرة مربّعة.</li>
+<li>معرّف للجهاز البرنامج بيعمله بنفسه. ده مش رقم جهازك ولا أي حاجة من الموبايل.</li></ul>
+<p><b>الـ PIN مش بيتحفظ على الجهاز خالص.</b> لما بتدخل، البرنامج بيبعته للسيرفر ويتأكد منه هناك.</p>
+<h2>إيه اللي بنحفظه على السيرفر</h2>
+<ul>
+<li>حساب لكل طالب: الاسم زي ما كتبته، ورقم عشوائي (salt)، والـ PIN بعد ما بيتحوّل لصيغة مش ممكن ترجع منه للرقم الأصلي، ورمز الجلسة، وتقدّمك، وآخر شاشة، وصورتك لو فيه.</li>
+<li>رسايل الحلقة (الغرفة) وقت ما تكون شغالة.</li>
+<li>البرنامج <b>مش</b> بيطلب ولا بيحفظ: إيميل، ولا رقم موبايل، ولا عنوان، ولا تاريخ ميلاد، ولا أي بيانات دفع.</li></ul>
+<p><b>الـ PIN بيتحفظ بصيغة بطيئة ومقصودة البطء</b> (PBKDF2-SHA256، ٢١٠ آلاف خطوة، مع رقم عشوائي لكل حساب). يعني اللي يقدر يقرأ المخزن مش هيقدر يطلع منه أرقام الـ PIN بسهولة، والـ PIN نفسه مش ممكن يترجع من المخزن.</p>
+<h2>مين يقدر يقرأ بياناتك</h2>
+<ul>
+<li>أي حد يعرف اسمك والـ PIN بتاعك. الـ PIN هو الباب الوحيد على الحساب.</li>
+<li>المركز، من خلال حساب كلاودفلير بتاعه، لأن البيانات متخزّنة هناك.</li>
+<li>البرنامج <b>مفيش فيه</b> أي تتبّع إعلاني ولا أي خدمة تحليلات. الخطوط والأيقونات جوّه البرنامج نفسه.</li>
+<li>استثناء واحد: أول مرة تشغّل بايثون، البرنامج بينزّل مكتبة Pyodide من سيرفر jsDelivr. jsDelivr بيشوف الطلب والـ IP بتاعك، ومش بيشوف الكود اللي بتكتبه. بعد أول مرة، بايثون بيشتغل من غير نت.</li></ul>
+<h2>الكود اللي بتكتبه في قسم الكود</h2>
+<ul>
+<li>JavaScript و HTML و TypeScript بيشتغلوا <b>جوّه البرنامج على جهازك</b>، والكود مش بيتبعت لحتة.</li>
+<li><b>١٤ لغة تانية</b> (Bash, SQL, PHP, Ruby, Java, C, C++, C#, Go, Rust, Kotlin, Swift, Dart, R) بتتبعت <b>للسيرفر</b> عشان يتشغّل، لأن جهازك مش بيقدر يشغّلها. يعني الكود اللي بتكتبه في الأربعتاشر لغة دي بيتبعت لمخزن المركز وقت التشغيل، وبيتشغّل هناك، وبرنامج المركز هو اللي بيشوفه.</li>
+<li>بايثون بيتشغّل جوّه البرنامج، بعد ما بينزّل مكتبة Pyodide من jsDelivr أول مرة (شوف فوق).</li></ul>
+<h2>صورتك</h2>
+<p>لو ضفت صورة، بتتحفظ على حسابك وبتبان في الغرفة والشات. لو مش عايز، مضّفش صورة، والبرنامج بيشتغل عادي بالحرف الأول من اسمك.</p>
+<h2>مكتب المركز (كلّم المركز)</h2>
+<p>لسه مش مفعّل في النسخة اللي معاك. لما يشتغل، الرسالة اللي بتكتبها للمركز بتتحفظ عشان حد من المركز يرد عليك، ودي هتتكتب هنا قبل ما تشتغل.</p>
+<h2>حذف بياناتك</h2>
+<p>مفيش في البرنامج زرار حذف. عشان نمسح حسابك وتقدّمك وصورتك، كلّم المركز واطلب كده، وهنمسحهم. البرنامج مش بيمسح حاجة لوحده، ومفيش مدة انتهاء متطبّقة لحد دلوقتي — ولو حطّينا مدة، هتتكتب هنا قبل ما تتطبّق.</p>
+<h2>لو غيّرنا حاجة</h2>
+<p>أي تغيير في الصفحة دي بيتنشر هنا بتاريخ جديد فوق. لو التغيير بيأثر على بيانات محفوظة عندك، المركز بيقولك.</p>
+<h2>كلّمنا</h2>
+<p>مركز الحياة للتدريب المهني. تقدر تسأل عن بياناتك من داخل البرنامج أو من المركز مباشرة.</p>
+<p><a href="https://alhayat-room.aethongroup.workers.dev/" target="_top"><span class="only-ltr">Back to Al-Hayat</span><span class="only-rtl">رجوع لـ الحياة</span></a> · <a href="mailto:aethontechgroup@gmail.com">aethontechgroup@gmail.com</a></p>
+</section>
+</section>
+<script>document.getElementById('lg').onclick=function(){ window.__toggleLang(); };</script>
+<script>(function(){function sync(){var ar=document.documentElement.dir==="rtl";document.querySelectorAll(".en,.ar").forEach(function(el){el.hidden=(el.classList.contains("en")===ar)});}var mo=new MutationObserver(sync);mo.observe(document.documentElement,{attributes:true,attributeFilter:["dir"]});sync();})();</script></body></html>

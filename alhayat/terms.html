@@ -1,0 +1,146 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Al-Hayat terms of service</title>
+<style>
+body{margin:0;background:#070b16;color:#e8ecf7;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.65}
+main{max-width:720px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:26px;margin:0 0 6px}
+h2{font-size:18px;margin-top:28px}
+p,li{color:#c4cce0;font-size:15px}
+a{color:#8fa4ff}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.lang{border:1px solid #2a3555;background:#0d1426;color:#c9d3ea;border-radius:99px;padding:6px 14px;font-size:13px;cursor:pointer;font-family:inherit}
+.gov{border-inline-start:3px solid #5b7cfa;background:#0d1426;border-radius:8px;padding:10px 14px;margin:16px 0 4px}
+.gov p{margin:0;font-size:14px;color:#aab6d4}
+html[dir="rtl"] .en{display:none}
+html[dir="ltr"] .ar{display:none}
+html[dir="rtl"] .only-ltr{display:none}
+html[dir="ltr"] .only-rtl{display:none}
+[hidden]{display:none!important}
+html[dir="rtl"] body{font-family:system-ui,-apple-system,'Segoe UI','Noto Naskh Arabic',Tahoma,sans-serif}
+html[dir="rtl"] ul{padding-inline-start:20px}
+code{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em;background:#111a2e;border:1px solid #1e2a44;border-radius:4px;padding:0 4px}
+</style>
+<script src="/legal-title.js"></script>
+<script>
+(function(){
+  var keys=["alhayat-lang","sx-lang"];
+  var q=new URLSearchParams(location.search).get('lang'), saved=null;
+  function fromKey(k){
+    try{
+      if(k && typeof k==='object' && k.json){
+        var raw=localStorage.getItem(k.json); if(!raw) return null;
+        var o=JSON.parse(raw); return o && o[k.field] ? String(o[k.field]) : null;
+      }
+      return localStorage.getItem(k);
+    }catch(e){ return null }
+  }
+  for(var i=0;i<keys.length;i++){ var v=fromKey(keys[i]); if(v){saved=v;break} }
+  if(!saved){ try{ saved=navigator.language||null }catch(e){} }
+  var ar = q ? q==='ar' : /^ar/i.test(saved||'');
+  function paint(){
+    var h=document.documentElement; h.lang=ar?'ar':'en'; h.dir=ar?'rtl':'ltr';
+    var tt=legalTitle(location.pathname,ar); if(tt) document.title=tt;
+  }
+  paint();
+  window.__toggleLang=function(){
+    ar=!ar; paint();
+    try{ localStorage.setItem("sx-lang", ar?'ar':'en') }catch(e){}
+  };
+})();
+</script><style id="datum-frame-css">
+html[data-datum-embed] .top,html[data-datum-embed] .bar,html[data-datum-embed] main>nav{display:none!important}
+html[data-datum-embed] main{padding-top:18px}
+html[data-datum-theme="light"]{color-scheme:light}
+html[data-datum-theme="light"] body{background:#ffffff;color:#14161c}
+html[data-datum-theme="light"] h1,html[data-datum-theme="light"] h2,html[data-datum-theme="light"] h3,html[data-datum-theme="light"] strong{color:#14161c}
+html[data-datum-theme="light"] p,html[data-datum-theme="light"] li{color:#2b3040}
+html[data-datum-theme="light"] a{color:#2740c8}
+html[data-datum-theme="light"] #sub{color:#5b6376}
+html[data-datum-theme="light"] .lang,html[data-datum-theme="light"] #lang{background:#fff;color:#2b3040;border-color:#c9cfdd}
+html[data-datum-theme="light"] .gov{background:#f2f4fb;border-inline-start-color:#2740c8}
+html[data-datum-theme="light"] .gov p{color:#3a4157}
+html[data-datum-theme="light"] code{background:#f2f4fb;border-color:#d8ddea;color:#14161c}
+html[data-datum-theme="light"] hr{border-color:#e2e6ef}
+html[data-datum-theme="light"] footer{color:#5b6376}
+</style>
+<script>
+(function(){try{
+ var q=new URLSearchParams(location.search),h=document.documentElement;
+ var e=q.get("embed");
+ if(e==="1"||e==="true"||e==="yes") h.setAttribute("data-datum-embed","");
+ var t=(q.get("theme")||"").toLowerCase();
+ if(t==="light"||t==="dark") h.setAttribute("data-datum-theme",t);
+}catch(x){}})();
+</script>
+</head></head><body><main>
+<div class="top">
+  <span style="font-size:13px;color:#7d89a8">الحياة</span>
+  <button class="lang" id="lg" type="button"><span class="only-ltr">العربية</span><span class="only-rtl">English</span></button>
+</div>
+<nav style="display:flex;gap:14px;font-size:13px;margin:0 0 18px"><a href="https://datum-legal.pages.dev/alhayat/privacy"><span class="only-ltr">Privacy</span><span class="only-rtl">الخصوصية</span></a><a href="https://datum-legal.pages.dev/alhayat/terms"><span class="only-ltr">Terms</span><span class="only-rtl">الشروط</span></a><a href="https://datum-legal.pages.dev/"><span class="only-ltr">All DATUM policies</span><span class="only-rtl">كل سياسات DATUM</span></a></nav>
+<section class="en" lang="en">
+<h1>Terms — Al-Hayat</h1>
+<p>Al-Hayat Centre for Vocational Training, licensed by the Ministry of Labour. Last updated: 22 December 2026.</p>
+<h2>What the program is</h2>
+<p>Al-Hayat is a training program: lessons and exercises, a room for the study circle, a code editor, and progress kept on your account. The program is offered by the centre, and the centre decides who has an account.</p>
+<h2>Your account</h2>
+<ul>
+<li>You are responsible for your PIN. Anyone who knows your name and your PIN can enter your account, and we cannot recover a PIN — if you forget it, the centre makes you a new one.</li>
+<li>The name you write is visible to the other students in the room.</li>
+<li>One account per person. Nobody may hold another person's account to see their progress.</li></ul>
+<h2>What is not allowed</h2>
+<ul>
+<li>Sending abuse, threats or incitement in the chat or to the centre.</li>
+<li>Sharing your account with anyone outside your circle.</li>
+<li>Trying to open another person's account, disrupt the program, or take another person's data.</li>
+<li>Using the code editor to run something harmful.</li></ul>
+<p>The centre may close an account that breaks these rules, and will tell its owner why.</p>
+<h2>Lessons and content</h2>
+<p>The lessons belong to the centre. Use them for your own learning; do not sell them or publish them as your own.</p>
+<h2>What the program does not promise</h2>
+<ul>
+<li>The program runs on the internet. If the connection drops or the server stops, the room and progress may not arrive, and the program tells you when that happens rather than looking as if it is working.</li>
+<li>The editor runs JavaScript, HTML and TypeScript on your own device, and <b>sends fourteen other languages to the server</b> to run there. Do not write a password, personal data, or anything you would not want seen in the editor, because code in those languages runs on the centre's server. The result is your responsibility.</li>
+<li>The program keeps being developed, so something may change or be removed. What changes is written in the updates.</li></ul>
+<h2>Your data</h2>
+<p>What is stored, why, and who can read it is on the privacy page: <code>/alhayat/privacy</code>.</p>
+<h2>If there is a dispute</h2>
+<p>Speak to the centre first. We are in Egypt, and Egyptian law applies.</p>
+<h2>Contact</h2>
+<p>Al-Hayat Centre for Vocational Training. Reach us from inside the program or from the centre directly.</p>
+<p><a href="https://alhayat-room.aethongroup.workers.dev/" target="_top"><span class="only-ltr">Back to Al-Hayat</span><span class="only-rtl">رجوع لـ الحياة</span></a> · <a href="mailto:aethontechgroup@gmail.com">aethontechgroup@gmail.com</a></p>
+</section>
+<section class="ar" lang="ar" dir="rtl">
+<h1>الشروط — برنامج الحياة</h1>
+<p>مركز الحياة للتدريب المهني، مرخّص من وزارة العمل. آخر تحديث: ٢٢ ديسمبر ٢٠٢٦.</p>
+<h2>البرنامج إيه</h2>
+<p>برنامج الحياة أداة تدريب: دروس وتمارين، وغرفة للحلقة، ومحرّر كود، وتقدّم بيتحفظ على حسابك. البرنامج بيتقدّم من المركز، والمركز هو اللي بيقرّر مين عنده حساب.</p>
+<h2>حسابك</h2>
+<ul>
+<li>أنت مسؤول عن الـ PIN بتاعك. اللي يعرف اسمك والـ PIN بتاعك بيدخل حسابك، ومش بنقدر نرجّع الـ PIN — لو نسيته، المركز بيعمل لك واحد جديد.</li>
+<li>الاسم اللي بتكتبه بيبان لزمايلك في الغرفة.</li>
+<li>حساب واحد للشخص. مفيش حساب باسم حد تاني عشان تشوف تقدّمه.</li></ul>
+<h2>اللي مينفعش</h2>
+<ul>
+<li>ترسل كلام فيه إساءة أو تهديد أو تحريض في الشات أو للمركز.</li>
+<li>تشارك حسابك مع حد برّه الحلقة.</li>
+<li>تحاول تفتح حساب حد تاني، أو تعطّل البرنامج، أو تسحب بيانات حد من غيره.</li>
+<li>تستخدم الكود اللي في المحرّر في حاجة مؤذية.</li></ul>
+<p>المركز يقدر يقفل أي حساب يخالف ده، ويقول لصاحبه ليه.</p>
+<h2>الدروس والمحتوى</h2>
+<p>الدروس ملك المركز. تقدر تستخدمها في تعلّمك، ومينفعش تبيعها أو تنشرها على إنها بتاعتك.</p>
+<h2>اللي البرنامج مش بيضمنه</h2>
+<ul>
+<li>البرنامج بيشتغل على النت. لو النت قطع أو السيرفر وقف، الغرفة والتقدّم ممكن ما يوصلوش، والبرنامج بيقولك لما ده يحصل بدل ما يبان كأنه شغال.</li>
+<li>المحرّر بيشغّل JavaScript و HTML و TypeScript على جهازك، و<b>بيبعت ١٤ لغة تانية للسيرفر</b> عشان يتشغّلوا. متكتبش في المحرّر أي كلمة سر أو بيانات شخصية أو حاجة مش عايز حد يشوفها، لأن الكود في اللغات دي بيتشغّل على سيرفر المركز. النتيجة مسؤوليتك.</li>
+<li>بنطوّر البرنامج باستمرار، فممكن حاجة تتغيّر أو تتشال. اللي بيتغيّر بيتكتب في التحديثات.</li></ul>
+<h2>بياناتك</h2>
+<p>اللي بنحفظه وليه ومين يقراه، مكتوب في صفحة الخصوصية: <code>/alhayat/privacy</code>.</p>
+<h2>لو حصل خلاف</h2>
+<p>كلّم المركز الأول. إحنا في مصر، والقانون المصري هو اللي بيحكم.</p>
+<h2>كلّمنا</h2>
+<p>مركز الحياة للتدريب المهني. تقدر تكلمنا من داخل البرنامج أو من المركز مباشرة.</p>
+<p><a href="https://alhayat-room.aethongroup.workers.dev/" target="_top"><span class="only-ltr">Back to Al-Hayat</span><span class="only-rtl">رجوع لـ الحياة</span></a> · <a href="mailto:aethontechgroup@gmail.com">aethontechgroup@gmail.com</a></p>
+</section>
+</section>
+<script>document.getElementById('lg').onclick=function(){ window.__toggleLang(); };</script>
+<script>(function(){function sync(){var ar=document.documentElement.dir==="rtl";document.querySelectorAll(".en,.ar").forEach(function(el){el.hidden=(el.classList.contains("en")===ar)});}var mo=new MutationObserver(sync);mo.observe(document.documentElement,{attributes:true,attributeFilter:["dir"]});sync();})();</script></body></html>

@@ -29,7 +29,12 @@
     { key: "nur",     prefix: "nur",     name: "Nur" },
     { key: "orion",   prefix: "orion",   name: "ORION" },
     { key: "prism",   prefix: "prism",   name: "PRISM" },
-    { key: "redline", prefix: "redline", name: "REDLINE" }
+    { key: "redline", prefix: "redline", name: "REDLINE" },
+    /* Al-Hayat is not a DATUM product and its pages carry no DATUM credit: the Al-Hayat Centre for
+       Vocational Training commissioned its own pair, written from the room program's code. It is here
+       because a store listing needs a URL and there is nowhere else for it to live; its label on the
+       page says الحياة, not DATUM. Added 2026-12-22. */
+    { key: "alhayat", prefix: "alhayat", name: "Al-Hayat" }
   ];
 
   /* The sentence around the name, per page type and language. The name is the only variable part,
