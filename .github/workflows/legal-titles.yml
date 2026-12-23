@@ -46,3 +46,25 @@ jobs:
           node-version: "22"
       - name: Every page names its own product, in both languages
         run: node tools/check-legal-titles.mjs
+
+  # The upload's own gate, proved in CI rather than trusted. tools/deploy.sh runs tools/handoff-guard.mjs
+  # immediately before wrangler; this job is the case that must fail it. A refusal nobody has watched fire is a
+  # refusal that may not work, and this one is between the checks and the upload in every deploy from here.
+  handoff-guard:
+    needs: secret-scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: A bad name, a build that is not the file, a missing build and a missing file are all refused
+        run: node tools/handoff-guard.mjs --self-test
+      - name: tools/deploy.sh still runs the guard before the upload, with both arguments
+        run: |
+          grep -q 'handoff-guard.mjs "sha256:\$ENTRY_SHA" index.html' tools/deploy.sh \
+            || { echo "FAIL: tools/deploy.sh no longer runs the handoff guard before the upload"; exit 1; }
+          grep -q 'ENTRY_SHA=\$(sha256sum index.html' tools/deploy.sh \
+            || { echo "FAIL: tools/deploy.sh no longer records the entry page digest before the checks"; exit 1; }
+          echo "the guard is wired into tools/deploy.sh before the upload"

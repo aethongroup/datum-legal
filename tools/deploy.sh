@@ -18,6 +18,13 @@
 set -eu
 cd "$(dirname "$0")/.."
 
+# WHAT THE CHECKS READ IS WHAT SHIPS. The two checks below read the tree and the upload publishes the tree, and
+# the window between them is where a page can be half-written, replaced, or swapped for a renamed copy - the
+# failure this guard was written for is a file called "index (3).html" sitting where "index.html" should be.
+# The entry page's digest is taken here, before either check reads anything, and compared at the door: a tree
+# that changed after it was checked cannot be uploaded as if it had not.
+ENTRY_SHA=$(sha256sum index.html | cut -d' ' -f1)
+
 # The scan runs here as well as in CI, for the same reason the title check does: a push that skips
 # CI still cannot publish, and this repository is public, so a credential is permanent the moment
 # it is committed.
@@ -35,6 +42,15 @@ rc=$?
 if [ "$rc" -ne 0 ]; then
   echo "DEPLOY REFUSED: the legal title check exited $rc, so nothing was uploaded"
   exit "$rc"
+fi
+
+# The guard is the last thing before the upload and the only thing between the checks and wrangler: exit 0 pass,
+# 1 refuse (it prints why, one line per reason). It refuses rather than warns, so a refusal here is the deploy
+# not happening, which is the direction this project's other checks already take.
+echo "== handoff"
+if ! node tools/handoff-guard.mjs "sha256:$ENTRY_SHA" index.html; then
+  echo "DEPLOY REFUSED: the handoff guard refused, so nothing was uploaded"
+  exit 1
 fi
 
 echo "== upload"
